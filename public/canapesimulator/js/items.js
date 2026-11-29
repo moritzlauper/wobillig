@@ -98,6 +98,12 @@ export class SpreadLayer {
     });
     this.clip.closePath();
     this.poly = pts.map(([x, y]) => [(x - minX) / this.w * this.W, (maxY - y) / this.d * this.H]);
+    // Randmaske: die Dicke läuft zum Brotrand hin auf null aus, damit man nirgends unter den Aufstrich sieht
+    this.edge = T.canvas(this.W, this.H);
+    { const e = this.edge.getContext('2d'), fade = this.pxPerCm * 0.35;
+      e.fillStyle = '#000'; e.fillRect(0, 0, this.W, this.H); e.fillStyle = '#fff'; e.fill(this.clip);
+      e.lineJoin = 'round'; e.strokeStyle = 'rgba(0,0,0,0.28)';
+      for (let i = 0; i < 7; i++) { e.lineWidth = fade * 2 * (1 - i / 7); e.stroke(this.clip); } }
     this.map = T.tex(this.cv); this.bump = T.tex(this.hcv, { srgb: false }); this.thick = T.tex(this.tcv, { srgb: false });
     this.maxThick = 0.6;
     const mat = new THREE.MeshPhysicalMaterial({ map: this.map, bumpMap: this.bump, bumpScale: 5, displacementMap: this.thick, displacementScale: this.maxThick, transparent: true, alphaTest: 0.05, roughness: 0.3, clearcoat: 0, clearcoatRoughness: 0.08, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
@@ -215,6 +221,7 @@ export class SpreadLayer {
       const pts = c.p.slice(c.chunk);
       if (pts.length >= 2) this.drawChunk(ctx, hctx, c.s, pts, this.strokes.length * 31 + c.chunk, t);
     }
+    t.globalAlpha = 1; t.globalCompositeOperation = 'multiply'; t.drawImage(this.edge, 0, 0); t.globalCompositeOperation = 'source-over';
     this.map.needsUpdate = true; this.bump.needsUpdate = true; this.thick.needsUpdate = true;
   }
   // hook(i) läuft vor Strich i und einmal am Schluss: dort malt main.js Spuren in der richtigen Reihenfolge
@@ -297,18 +304,35 @@ function sphereish(id, r, scale, color, opt = {}) {
   const g = new THREE.SphereGeometry(r, 48, 32); g.scale(...scale);
   return mesh(g, mat);
 }
-function folded(id, w, d, amp, texFn, seed) {
+// Gefalteter Lappen mit echter Dicke: Ober- und Unterseite plus Rand entlang der Alpha-Kante
+function folded(id, w, d, amp, texFn, seed, opt = {}) {
   const r = T.makeRng(seed);
   const variant = Math.floor(r() * 3);
+  const thick = opt.thick ?? 0.1;
   const mat = once(`mat:${id}:${variant}`, () => P({ map: T.tex(texFn(variant * 5.3)), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.35, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color(1, 0.85, 0.8) }));
+  const ph = r() * 6, ph2 = r() * 6;
+  const fold = (x, z) => amp * Math.sin(x * 2.3 + ph) + amp * 0.4 * Math.sin(z * 3.1 + ph2) + (T.fbm(x + seed, z, 2) - 0.5) * amp * 0.6;
   const g = new THREE.PlaneGeometry(w, d, 64, 44); g.rotateX(-Math.PI / 2);
-  const pos = g.attributes.position, ph = r() * 6, ph2 = r() * 6;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), z = pos.getZ(i);
-    pos.setY(i, amp * Math.sin(x * 2.3 + ph) + amp * 0.4 * Math.sin(z * 3.1 + ph2) + (T.fbm(x + seed, z, 2) - 0.5) * amp * 0.6);
-  }
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, fold(pos.getX(i), pos.getZ(i)) + thick / 2);
   g.computeVertexNormals();
-  return mesh(g, mat);
+  const bottom = g.clone(); bottom.translate(0, -thick, 0);
+  const grp = new THREE.Group();
+  grp.add(mesh(g, mat), mesh(bottom, mat));
+  // Rand: Streifen entlang des Umrisses
+  const outline = once(`outline:${id}:${variant}`, () => T.blobOutline(variant * 5.3, opt.sx ?? 0.47, opt.sy ?? 0.44, opt.wob ?? 0.25));
+  const verts = [], idx = [];
+  outline.forEach(([u, v], i) => {
+    const x = (u - 0.5) * w, z = (v - 0.5) * d, y = fold(x, z);
+    verts.push(x, y + thick / 2, z, x, y - thick / 2, z);
+    const j = (i + 1) % outline.length;
+    idx.push(i * 2, j * 2, i * 2 + 1, j * 2, j * 2 + 1, i * 2 + 1);
+  });
+  const rim = new THREE.BufferGeometry();
+  rim.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); rim.setIndex(idx); rim.computeVertexNormals();
+  const rimMat = once(`rim:${id}`, () => P({ color: rgb(opt.rim ?? [228, 120, 80]), roughness: 0.5, clearcoat: 0.3, side: THREE.DoubleSide }));
+  grp.add(mesh(rim, rimMat));
+  return grp;
 }
 function seg(a, b, r, sides = 5) {
   const dir = new THREE.Vector3().subVectors(b, a); const len = dir.length();
@@ -323,12 +347,12 @@ export const TOPPINGS = [
   // Fisch & Fleisch
   { id: 'lachs', name: 'Rauchlachs', cat: 'Fisch & Fleisch', build(seed) {
     const r = T.makeRng(seed), s = 0.9 + r() * 0.2;
-    const obj = folded('lachs', 3.3 * s, 2.2 * s, 0.2, T.salmonTexture, seed);
+    const obj = folded('lachs', 3.3 * s, 2.2 * s, 0.2, T.salmonTexture, seed, { thick: 0.13, rim: [236, 128, 86] });
     return { obj, shapes: [{ s: new CANNON.Box(V(1.35 * s, 0.18, 0.85 * s)) }], mass: 0.5, h: 0.22 };
   } },
   { id: 'schinken', name: 'Rohschinken', cat: 'Fisch & Fleisch', build(seed) {
     const r = T.makeRng(seed), s = 0.9 + r() * 0.2;
-    const obj = folded('schinken', 3.6 * s, 2.5 * s, 0.26, T.hamTexture, seed + 3);
+    const obj = folded('schinken', 3.6 * s, 2.5 * s, 0.26, T.hamTexture, seed + 3, { thick: 0.09, rim: [196, 78, 88], sy: 0.45, wob: 0.35 });
     return { obj, shapes: [{ s: new CANNON.Box(V(1.45 * s, 0.22, 0.95 * s)) }], mass: 0.5, h: 0.28 };
   } },
   { id: 'salami', name: 'Salami', cat: 'Fisch & Fleisch', build(seed) {
@@ -585,12 +609,17 @@ export const TOPPINGS = [
     return { obj: toothpick(3.2, seed % FRILLS.length), shapes: [], mass: 0, h: 0 };
   } },
   { id: 'kruemel', name: 'Krümel', cat: 'intern', hidden: true, build(seed) {
-    const r = T.makeRng(seed), s = 0.16 + r() * 0.2;
+    const r = T.makeRng(seed), s = 0.1 + r() * 0.14;
     const crust = r() > 0.7;
-    const mat = once('mat:kruemel' + crust, () => M({ color: rgb(crust ? [206, 146, 78] : [244, 228, 192]), roughness: 0.95 }));
-    const g = new THREE.IcosahedronGeometry(s, 1);
-    const pos = g.attributes.position;
-    for (let i = 0; i < pos.count; i++) { const k = 0.75 + r() * 0.45; pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k); }
+    const mat = once('mat:kruemel' + crust, () => M({ color: rgb(crust ? [196, 132, 66] : [240, 224, 186]), roughness: 0.95 }));
+    // rundliche Brocken: Kugel mit verbeulter Oberfläche (zusammenhängende Ecken, keine Splitter)
+    const g = new THREE.SphereGeometry(s, 9, 7);
+    const pos = g.attributes.position, off = r() * 10;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const k = 0.8 + T.vnoise(x / s * 1.3 + off, (y + z) / s * 1.3) * 0.4;
+      pos.setXYZ(i, x * k, y * k * 0.75, z * k);
+    }
     g.computeVertexNormals(); g.scale(1, 0.7 + r() * 0.5, 0.8 + r() * 0.4);
     return { obj: mesh(g, mat), shapes: [{ s: new CANNON.Box(V(s * 0.8, s * 0.6, s * 0.7)) }], mass: 0.005, h: s * 0.6 };
   } },

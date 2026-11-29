@@ -136,12 +136,13 @@ export function woodGrain(size, light, dark, ringCol, { rings = 7, seed = 0 } = 
     const late = smooth(0.62, 0.8, ring) * smooth(1.0, 0.86, ring);
     const fiber = fbmP(uu * 6, v * 180, 6, 3);
     const streak = Math.pow(Math.abs(Math.sin((v * 140 + warp * 30) * Math.PI)), 18);
-    const pore = vnoiseP(uu * 320, v * 90, 320) > 0.82 ? 1 : 0;
+    // feine Poren, entlang der Faser gestreckt und weich auslaufend
+    const pore = smooth(0.72, 0.92, vnoiseP(uu * 40, v * 600, 40)) * (0.6 + 0.4 * fiber);
     let c = mix(light, dark, fbmP(uu * 1.5, v * 3, 2, 3) * 0.6 + fiber * 0.25);
     c = mix(c, ringCol, late * 0.55 + streak * 0.18);
-    c = mix(c, ringCol, pore * 0.35);
+    c = mix(c, ringCol, pore * 0.22);
     set(o, c);
-    o[4] = 0.55 - late * 0.2 - pore * 0.25 + fiber * 0.15;
+    o[4] = 0.55 - late * 0.12 - pore * 0.06 + fiber * 0.1;
   }, true);
 }
 
@@ -408,6 +409,17 @@ export const figTexture = () => circular(512, (r, a, x, y, o) => {
 function blob(u, v, seed, sx = 0.47, sy = 0.44, wob = 0.25) {
   const dx = (u - 0.5) / sx, dy = (v - 0.5) / sy;
   return Math.hypot(dx, dy) + (fbm(u * 3 + seed, v * 3, 3) - 0.5) * wob;
+}
+// Umriss eines Lappens in Texturkoordinaten (u nach rechts, v nach unten), passend zur Alpha-Kante
+export function blobOutline(seed, sx = 0.47, sy = 0.44, wob = 0.25, n = 72) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+    let lo = 0, hi = 0.75;
+    for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (blob(0.5 + ca * m, 0.5 + sa * m, seed, sx, sy, wob) > 1) hi = m; else lo = m; }
+    out.push([0.5 + ca * lo, 0.5 + sa * lo]);
+  }
+  return out;
 }
 export const salmonTexture = (seed = 0) => paint(512, 384, (u, v, o) => {
   const b = blob(u, v, seed);

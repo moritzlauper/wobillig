@@ -61,10 +61,11 @@ export function buildPlatter(id) {
   let h = 1.2;
   if (id === 'brett') {
     h = 1.6;
-    const w = oak(), wood = M({ map: T.tex(w.color), bumpMap: T.tex(w.bump, { srgb: false }), bumpScale: 1.2, roughness: 0.55 });
+    const w = oak(), wood = M({ map: T.tex(w.color), bumpMap: T.tex(w.bump, { srgb: false }), bumpScale: 0.4, roughness: 0.55 });
     g.add(roundedBox(20, 12.5, h, 1.2, wood));
-    const handle = roundedBox(6, 3.6, h, 1.2, wood); handle.position.x = 12; g.add(handle);
-    shapes.push({ s: new CANNON.Box(V(10, h / 2, 6.25)), o: V(0, -h / 2, 0) }, { s: new CANNON.Box(V(3, h / 2, 1.8)), o: V(12, -h / 2, 0) });
+    // Griff minimal tiefer, sonst flimmern die übereinanderliegenden Oberseiten
+    const handle = roundedBox(6, 3.6, h - 0.04, 1.2, wood); handle.position.set(12.4, -0.04, 0); g.add(handle);
+    shapes.push({ s: new CANNON.Box(V(10, h / 2, 6.25)), o: V(0, -h / 2, 0) }, { s: new CANNON.Box(V(3, h / 2, 1.8)), o: V(12.4, -h / 2 - 0.02, 0) });
   } else if (id === 'teller') {
     h = 0.6;
     g.add(mesh(plateGeo(9.6), porcelain()));
@@ -97,7 +98,7 @@ export function buildRoom() {
   // Tisch: Platte 160 × 100 cm, Oberseite bei y = 0 (die ganze Gruppe wird unter die Platte geschoben)
   const wt = walnut(), tmap = T.tex(wt.color), tbump = T.tex(wt.bump, { srgb: false });
   for (const t of [tmap, tbump]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 3); }
-  const table = mesh(new THREE.BoxGeometry(160, 4, 100), P({ map: tmap, bumpMap: tbump, bumpScale: 1.5, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.25 }), false);
+  const table = mesh(new THREE.BoxGeometry(160, 4, 100), P({ map: tmap, bumpMap: tbump, bumpScale: 0.4, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.25 }), false);
   table.position.y = -2; room.add(table);
   const legMat = M({ color: rgb([52, 34, 22]), roughness: 0.6 });
   for (const [x, z] of [[-74, -44], [74, -44], [-74, 44], [74, 44]]) { const l = mesh(new THREE.BoxGeometry(5, 72, 5), legMat, false); l.position.set(x, -40, z); room.add(l); }

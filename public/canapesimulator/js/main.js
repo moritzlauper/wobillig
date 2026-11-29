@@ -275,9 +275,19 @@ function spreadFxHook(i, last) {
 }
 
 // ---------- Beläge ----------
+// Beläge etwas kleiner als in echt, damit auf dem Brot Platz für mehr ist
+const ITEM_SCALE = 0.8;
+function scaleShape(s, f) {
+  if (s instanceof CANNON.Sphere) return new CANNON.Sphere(s.radius * f);
+  if (s instanceof CANNON.Box) return new CANNON.Box(new CANNON.Vec3(s.halfExtents.x * f, s.halfExtents.y * f, s.halfExtents.z * f));
+  if (s instanceof CANNON.Cylinder && s.radiusTop !== undefined) return new CANNON.Cylinder(s.radiusTop * f, s.radiusBottom * f, s.height * f, s.numSegments || 12);
+  return new CANNON.ConvexPolyhedron({ vertices: s.vertices.map((v) => v.scale(f)), faces: s.faces.map((x) => x.slice()) });
+}
 function createItem(idx, seed) {
-  const def = TOPPINGS[idx], b = def.build(seed);
-  const it = { idx, def, seed, obj: b.obj, shapes: b.shapes, mass: b.mass, h: b.h, round: !!b.round, body: null, pinned: 0, squash: 1, burn: 0, wet: 0, wd: -1, gl: 0 };
+  const def = TOPPINGS[idx], b = def.build(seed), f = def.id === 'kruemel' ? 1 : ITEM_SCALE;
+  b.obj.scale.multiplyScalar(f);
+  const shapes = b.shapes.map((sh) => ({ s: scaleShape(sh.s, f), o: sh.o ? sh.o.scale(f) : undefined, q: sh.q }));
+  const it = { idx, def, seed, obj: b.obj, shapes, mass: b.mass, h: b.h * f, base: f, round: !!b.round, body: null, pinned: 0, squash: 1, burn: 0, wet: 0, wd: -1, gl: 0 };
   b.obj.userData.item = it;
   it.rad = new THREE.Box3().setFromObject(b.obj).getBoundingSphere(new THREE.Sphere()).radius;
   return it;
@@ -325,6 +335,9 @@ function coatItem(it) {
   const inv = it.obj.matrixWorld.clone().invert();
   it.obj.traverse((m) => {
     if (!m.isMesh || m.isInstancedMesh || m.userData.jelly) return;
+    // Lappen mit Alpha-Kante (Lachs, Schinken, Zwiebel, Gold) bekommen nur Glanz, keine Hülle
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    if (mats.some((x) => x.alphaTest > 0)) return;
     const c = new THREE.Mesh(m.geometry, jellyMat);
     c.userData.jelly = true;
     // Lage relativ zum Belag selbst, sonst landet die Hülle doppelt verschoben
@@ -375,8 +388,8 @@ function itemLook(it) {
 }
 function setSquash(it, s) {
   it.squash = s;
-  const k = 1 + (1 - s) * 0.45;
-  it.obj.scale.set(k, s, k);
+  const k = 1 + (1 - s) * 0.28, f = it.base || 1;
+  it.obj.scale.set(k * f, s * f, k * f);
   const p = it.obj.position.clone(), q = it.obj.quaternion.clone();
   it.obj.position.set(0, 0, 0); it.obj.quaternion.identity(); it.obj.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(it.obj);
@@ -976,7 +989,7 @@ canvas.addEventListener('pointermove', (e) => {
     let da = Math.atan2(b.y - a.y, b.x - a.x) - pinch.ang;
     da = Math.atan2(Math.sin(da), Math.cos(da));
     cam.az = pinch.az - da;
-    cam.pol = THREE.MathUtils.clamp(pinch.pol + ((a.y + b.y) / 2 - pinch.my) * 0.006, 0.02, 1.45);
+    cam.pol = THREE.MathUtils.clamp(pinch.pol - ((a.y + b.y) / 2 - pinch.my) * 0.006, 0.02, 1.45);
     return;
   }
   if (painting && e.pointerId === painting.id) {
@@ -993,7 +1006,7 @@ canvas.addEventListener('pointermove', (e) => {
   }
   if (orbit && e.pointerId === orbit.id) {
     cam.az = orbit.az - (e.clientX - orbit.x) * 0.008;
-    cam.pol = THREE.MathUtils.clamp(orbit.pol + (e.clientY - orbit.y) * 0.006, 0.02, 1.45);
+    cam.pol = THREE.MathUtils.clamp(orbit.pol - (e.clientY - orbit.y) * 0.006, 0.02, 1.45);
     return;
   }
   if (e.pointerType === 'mouse' && !hold && !photo) hover(e);
