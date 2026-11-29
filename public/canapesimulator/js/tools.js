@@ -6,6 +6,7 @@ const M = (o) => new THREE.MeshStandardMaterial(o);
 const rgb = (c) => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace);
 function mesh(geo, mat, shadow = true) { const m = new THREE.Mesh(geo, mat); m.castShadow = shadow; m.receiveShadow = shadow; return m; }
 
+export const GLAZE = { id: 'gelee', name: 'Gelee', c: [236, 196, 112], kind: 'cup' };
 export const DRINKS = [
   { id: 'limo', name: 'Orangenlimo', c: [247, 132, 14], kind: 'pet', cap: [236, 92, 20], fizz: true, label: 'ORANGE' },
   { id: 'cola', name: 'Cola', c: [58, 24, 12], kind: 'pet', cap: [206, 30, 36], fizz: true, label: 'COLA' },
@@ -210,6 +211,23 @@ export class Smoke {
 }
 
 // Pfützen-Textur: unregelmässiger Fleck
+// Vorschaubild fürs Gelee: glänzender, durchsichtiger Klecks
+export function glazeSwatch(size = 160) {
+  const c = T.canvas(size, size), x = c.getContext('2d');
+  x.translate(size / 2, size / 2);
+  x.beginPath();
+  for (let i = 0; i <= 30; i++) { const a = (i / 30) * Math.PI * 2, r = size * (0.34 + Math.sin(a * 3) * 0.03 + Math.cos(a * 5) * 0.02); i ? x.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.8) : x.moveTo(Math.cos(a) * r, Math.sin(a) * r * 0.8); }
+  x.closePath();
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.3)'; x.shadowBlur = 10; x.shadowOffsetY = 4;
+  const g = x.createRadialGradient(-size * 0.1, -size * 0.1, 4, 0, 0, size * 0.4);
+  g.addColorStop(0, 'rgba(255,236,180,0.95)'); g.addColorStop(0.6, 'rgba(232,180,90,0.85)'); g.addColorStop(1, 'rgba(196,130,50,0.9)');
+  x.fillStyle = g; x.fill(); x.restore();
+  x.fillStyle = 'rgba(255,255,255,0.75)';
+  x.beginPath(); x.ellipse(-size * 0.12, -size * 0.12, size * 0.1, size * 0.04, -0.5, 0, Math.PI * 2); x.fill();
+  x.beginPath(); x.ellipse(size * 0.12, size * 0.06, size * 0.03, size * 0.015, -0.5, 0, Math.PI * 2); x.fill();
+  return c;
+}
+
 export function puddleTexture(seed) {
   const c = T.paint(128, 128, (u, v, o) => {
     const dx = u - 0.5, dy = v - 0.5, a = Math.atan2(dy, dx);

@@ -71,6 +71,7 @@ export const BASES = [
   { id: 'toast', name: 'Toast-Dreieck', pts: () => roundPoly([[-2.0, -2.0], [3.0, -2.0], [-2.0, 3.0]].map(([x, y]) => [x - 0.33, y - 0.33]), 0.28), h: 0.95, b: 0.12 },
   { id: 'blini', name: 'Blini', pts: () => ellipsePts(2.05, 2.05), h: 0.62, b: 0.22 },
   { id: 'cracker', name: 'Cracker', pts: () => wavy(roundPoly(rect(4.4, 3.5), 0.35), 0.09, 26), phys: () => roundPoly(rect(4.55, 3.65), 0.4), h: 0.42, b: 0.07 },
+  { id: 'canapebrot', name: 'Canapébrot', pts: () => roundPoly(rect(4.4, 4.4), 0.22), h: 1.8, b: 0.16 },
   { id: 'pumpernickel', name: 'Pumpernickel', pts: () => roundPoly(rect(4.2, 4.2), 0.12), h: 0.9, b: 0.05 },
   { id: 'gurke', name: 'Gurkenscheibe', pts: () => ellipsePts(2.0, 2.0), h: 0.85, b: 0.08 },
 ];
@@ -86,6 +87,8 @@ export class SpreadLayer {
     const mk = () => { const c = T.canvas(this.W, this.H); return [c, c.getContext('2d')]; };
     [this.cv, this.ctx] = mk(); [this.hcv, this.hctx] = mk();
     [this.ccv, this.cctx] = mk(); [this.chcv, this.chctx] = mk();
+    // Dicke des Aufstrichs: wird als Verschiebung auf das Netz gelegt, damit man aufhäufen kann
+    [this.tcv, this.tctx] = mk(); [this.ctcv, this.ctctx] = mk();
     // Umriss leicht nach innen versetzt als Clip
     const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, k = 0.975;
     this.clip = new Path2D();
@@ -95,9 +98,11 @@ export class SpreadLayer {
     });
     this.clip.closePath();
     this.poly = pts.map(([x, y]) => [(x - minX) / this.w * this.W, (maxY - y) / this.d * this.H]);
-    this.map = T.tex(this.cv); this.bump = T.tex(this.hcv, { srgb: false });
-    const mat = M({ map: this.map, bumpMap: this.bump, bumpScale: 5, transparent: true, alphaTest: 0.05, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(this.w, this.d), mat);
+    this.map = T.tex(this.cv); this.bump = T.tex(this.hcv, { srgb: false }); this.thick = T.tex(this.tcv, { srgb: false });
+    this.maxThick = 1.1;
+    const mat = new THREE.MeshPhysicalMaterial({ map: this.map, bumpMap: this.bump, bumpScale: 5, displacementMap: this.thick, displacementScale: this.maxThick, transparent: true, alphaTest: 0.05, roughness: 0.3, clearcoat: 0, clearcoatRoughness: 0.08, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(this.w, this.d, 160, Math.max(8, Math.round(160 * this.d / this.w))), mat);
+    this.mesh.castShadow = true;
     this.mesh.rotation.x = -Math.PI / 2;
     this.mesh.position.set(cx, top + 0.012, -cy);
     this.mesh.receiveShadow = true;
@@ -136,11 +141,11 @@ export class SpreadLayer {
   chunkLen(c) { let l = 0; for (let i = c.chunk + 2; i < c.p.length; i += 2) l += Math.hypot(c.p[i] - c.p[i - 2], c.p[i + 1] - c.p[i - 1]); return l; }
   commitChunk(c, last = false) {
     const pts = c.p.slice(c.chunk);
-    if (pts.length >= 2) this.drawChunk(this.cctx, this.chctx, c.s, pts, this.strokes.length * 31 + c.chunk);
+    if (pts.length >= 2) this.drawChunk(this.cctx, this.chctx, c.s, pts, this.strokes.length * 31 + c.chunk, this.ctctx);
     c.chunk = Math.max(0, c.p.length - 2);
     if (last) c.chunk = c.p.length;
   }
-  drawChunk(ctx, hctx, s, pts, seed) {
+  drawChunk(ctx, hctx, s, pts, seed, tctx) {
     const sp = T.SPREADS[s], r = T.makeRng(seed + 7), bw = this.pxPerCm * 1.45;
     const path = (off) => {
       ctx.beginPath(); hctx.beginPath();
@@ -176,21 +181,41 @@ export class SpreadLayer {
       hctx.globalAlpha = 0.25 + r() * 0.2; hctx.strokeStyle = light ? '#fff' : '#000'; hctx.lineWidth = 1 + r() * 2; hctx.stroke();
     }
     for (const c of [ctx, hctx]) c.restore();
+    // Dicke: viele feine Abstufungen ergeben ein rundes Profil, jeder Strich legt etwas drauf
+    if (tctx) {
+      tctx.save(); tctx.clip(this.clip); tctx.lineCap = 'round'; tctx.lineJoin = 'round'; tctx.strokeStyle = '#fff';
+      tctx.beginPath(); tctx.moveTo(pts[0], pts[1]);
+      for (let i = 2; i < pts.length; i += 2) tctx.lineTo(pts[i], pts[i + 1]);
+      if (pts.length === 2) tctx.lineTo(pts[0] + 0.1, pts[1]);
+      tctx.globalAlpha = 0.034;
+      for (let k = 0; k < 9; k++) { tctx.lineWidth = bw * (1.05 - k * 0.11); tctx.stroke(); }
+      tctx.restore();
+    }
+  }
+  // mittlere Dicke der bestrichenen Fläche in cm (für die Physik)
+  thickness() {
+    const c = T.canvas(48, 48), x = c.getContext('2d');
+    x.drawImage(this.tcv, 0, 0, 48, 48);
+    const d = x.getImageData(0, 0, 48, 48).data;
+    let sum = 0, n = 0, max = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 6) { sum += d[i]; n++; max = Math.max(max, d[i]); }
+    return n ? { mean: (sum / n / 255) * this.maxThick, max: (max / 255) * this.maxThick, cover: n / (48 * 48) } : { mean: 0, max: 0, cover: 0 };
   }
   render() {
     const { ctx, hctx } = this;
     ctx.clearRect(0, 0, this.W, this.H); ctx.drawImage(this.ccv, 0, 0);
     hctx.globalAlpha = 1; hctx.fillStyle = '#000'; hctx.fillRect(0, 0, this.W, this.H); hctx.drawImage(this.chcv, 0, 0);
+    const t = this.tctx; t.globalAlpha = 1; t.fillStyle = '#000'; t.fillRect(0, 0, this.W, this.H); t.drawImage(this.ctcv, 0, 0);
     const c = this.cur;
     if (c) {
       const pts = c.p.slice(c.chunk);
-      if (pts.length >= 2) this.drawChunk(ctx, hctx, c.s, pts, this.strokes.length * 31 + c.chunk);
+      if (pts.length >= 2) this.drawChunk(ctx, hctx, c.s, pts, this.strokes.length * 31 + c.chunk, t);
     }
-    this.map.needsUpdate = true; this.bump.needsUpdate = true;
+    this.map.needsUpdate = true; this.bump.needsUpdate = true; this.thick.needsUpdate = true;
   }
   // hook(i) läuft vor Strich i und einmal am Schluss: dort malt main.js Spuren in der richtigen Reihenfolge
   replay(strokes, hook) {
-    this.cctx.clearRect(0, 0, this.W, this.H); this.chctx.clearRect(0, 0, this.W, this.H);
+    this.cctx.clearRect(0, 0, this.W, this.H); this.chctx.clearRect(0, 0, this.W, this.H); this.ctctx.clearRect(0, 0, this.W, this.H);
     this.strokes = []; this.used = new Set();
     for (const st of strokes) {
       hook?.(this.strokes.length);
@@ -205,7 +230,7 @@ export class SpreadLayer {
     hook?.(this.strokes.length, true);
     this.render();
   }
-  dispose() { this.mesh.geometry.dispose(); this.mesh.material.dispose(); this.map.dispose(); this.bump.dispose(); }
+  dispose() { this.mesh.geometry.dispose(); this.mesh.material.dispose(); this.map.dispose(); this.bump.dispose(); this.thick.dispose(); }
 }
 
 export function buildBase(def) {
@@ -226,7 +251,7 @@ export function buildBase(def) {
   const topMap = T.tex(topCanvas), topBump = T.tex(top.bump, { srgb: false });
   for (const t of [topMap, topBump]) { t.repeat.set(1 / w, 1 / d); t.offset.set(-minX / w, -minY / d); }
   const sideMap = T.tex(side.color, { repeat: 0.7 }), sideBump = T.tex(side.bump, { srgb: false, repeat: 0.7 });
-  const capMat = M({ map: topMap, bumpMap: topBump, bumpScale: 2.2, roughness: def.id === 'gurke' ? 0.45 : 0.9 });
+  const capMat = new THREE.MeshPhysicalMaterial({ map: topMap, bumpMap: topBump, bumpScale: 2.2, roughness: def.id === 'gurke' ? 0.45 : 0.9, clearcoat: 0, clearcoatRoughness: 0.08 });
   const sideMat = M({ map: sideMap, bumpMap: sideBump, bumpScale: 1.5, roughness: def.id === 'gurke' ? 0.4 : 0.85 });
   const m = mesh(geo, [capMat, sideMat]);
   // Physik: Umriss um die Fase erweitert
@@ -564,6 +589,19 @@ export const TOPPINGS = [
     for (let i = 0; i < pos.count; i++) { const k = 0.75 + r() * 0.45; pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k); }
     g.computeVertexNormals(); g.scale(1, 0.7 + r() * 0.5, 0.8 + r() * 0.4);
     return { obj: mesh(g, mat), shapes: [{ s: new CANNON.Box(V(s * 0.8, s * 0.6, s * 0.7)) }], mass: 0.005, h: s * 0.6 };
+  } },
+  { id: 'essiggurke', name: 'Essiggurke', cat: 'Gemüse & Obst', build(seed) {
+    const s = 0.9 + T.makeRng(seed)() * 0.2;
+    return { ...slice('essiggurke', 0.85 * s, 0.24, T.pickleTexture, [96, 104, 36], { rough: 0.3, clear: 1, seed }), mass: 0.12 };
+  } },
+  { id: 'zwiebel', name: 'Rote Zwiebel', cat: 'Gemüse & Obst', build(seed) {
+    const r = T.makeRng(seed), s = 0.9 + r() * 0.2;
+    const mat = once('mat:zwiebel', () => { const t = T.onionTexture(); return P({ map: T.tex(t.color), bumpMap: T.tex(t.bump, { srgb: false }), bumpScale: 1, alphaTest: 0.5, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, side: THREE.DoubleSide }); });
+    const g = new THREE.CylinderGeometry(1.15 * s, 1.15 * s, 0.1, 64, 1);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); pos.setY(i, pos.getY(i) + Math.sin(x * 1.5 + seed) * 0.08); void z; }
+    g.computeVertexNormals();
+    return { obj: mesh(g, mat), shapes: [{ s: new CANNON.Cylinder(1.1 * s, 1.1 * s, 0.14, 12) }], mass: 0.05, h: 0.08 };
   } },
 ];
 

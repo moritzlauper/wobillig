@@ -38,7 +38,7 @@ it('allows one entry per person and round, never a vote on the own entry', async
   await expect(submitEntry(store, 3, 'anna', '1.1.1.1', input, 'secret')).rejects.toMatchObject({ code: 'already' });
   await submitEntry(store, 3, 'ben', '2.2.2.2', { ...input, setting: 'Mond' }, 'secret', 2000);
   const [a, b] = (await store.readRound(3)).state.entries;
-  expect(b.setting).toBe('Marmor');
+  expect(b.setting).toBe('Apéro');
   await expect(voteEntry(store, 3, 'anna', a.id, 1)).rejects.toMatchObject({ code: 'own' });
   await voteEntry(store, 3, 'anna', b.id, 1);
   await voteEntry(store, 3, 'carla', b.id, -1);

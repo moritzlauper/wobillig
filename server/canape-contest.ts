@@ -6,7 +6,7 @@ export const CANAPE_EPOCH = Date.UTC(2026, 10, 27, 23, 0, 0); // 28. November 20
 export const CANAPE_ROUND_MS = 3 * 24 * 3600 * 1000;
 export const canapeRound = (now = Date.now()) => Math.floor((now - CANAPE_EPOCH) / CANAPE_ROUND_MS);
 export const canapeRoundEnd = (round: number) => CANAPE_EPOCH + (round + 1) * CANAPE_ROUND_MS;
-export const CANAPE_SETTINGS = ['Marmor', 'Spital', 'Hochzeit', 'Sterneküche', 'Kantine', 'Hundenapf'];
+export const CANAPE_SETTINGS = ['Apéro', 'Marmor', 'Spital', 'Hochzeit', 'Sterneküche', 'Kantine', 'Hundenapf'];
 const MAX_ENTRIES = 300, MAX_PER_IP = 3, PHOTO_SIZE = 420, MAX_PHOTO_BYTES = 160_000, MAX_CODE = 30_000;
 
 export type CanapeEntry = { id: string; owner: string; ip: string; name: string; code: string; verdict: string; setting: string; ts: number; hidden?: boolean };
@@ -152,7 +152,7 @@ export async function submitEntry(store: CanapeStore, round: number, owner: stri
   const photo = parsePhoto(input.photo);
   const code = typeof input.code === 'string' && input.code.length <= MAX_CODE && /^[zj][A-Za-z0-9-]+$/.test(input.code) ? input.code : '';
   if (!code) throw new CanapeError('Das Canapé fehlt.', 400, 'code');
-  const setting = CANAPE_SETTINGS.includes(String(input.setting)) ? String(input.setting) : 'Marmor';
+  const setting = CANAPE_SETTINGS.includes(String(input.setting)) ? String(input.setting) : 'Apéro';
   const entry: CanapeEntry = { id: entryId(owner, round, secret), owner, ip: canapeIp(ip, round, secret), name: cleanText(input.name, 24) || 'Anonym',
     code, verdict: cleanText(input.verdict, 160), setting, ts: now };
   for (let attempt = 0; attempt < 5; attempt++) {

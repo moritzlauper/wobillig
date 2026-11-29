@@ -157,7 +157,7 @@ function hundenapf() {
 }
 
 export const SETTINGS = [
-  { id: 'marmor', name: 'Marmor', build: null },
+  { id: 'marmor', name: 'Apéro', build: null },
   { id: 'spital', name: 'Spital', build: spital },
   { id: 'hochzeit', name: 'Hochzeit', build: hochzeit },
   { id: 'sterne', name: 'Sterneküche', build: sternekueche },

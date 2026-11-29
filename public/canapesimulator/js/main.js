@@ -1,10 +1,15 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import * as T from './textures.js';
 import { BASES, TOPPINGS, buildBase, toothpick, makeKnife, FRILLS, prismShape } from './items.js';
-import { DRINKS, makeVessel, makePourRig, makeStream, makeHammer, makeTorch, Particles, Smoke, puddleTexture } from './tools.js';
+import { DRINKS, GLAZE, glazeSwatch, makeVessel, makePourRig, makeStream, makeHammer, makeTorch, Particles, Smoke, puddleTexture } from './tools.js';
 import { SETTINGS } from './settings.js';
+import { PLATTERS, buildPlatter, buildRoom } from './room.js';
 import * as S from './sound.js';
 import { encodeState, decodeState, loadCollection, saveToCollection, nextNumber, clearCollection, formatWhen } from './share.js';
 import { Contest, ApiContest, mountContestUI, roundEnd, roundLabel } from './contest.js';
@@ -28,24 +33,37 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color();
-scene.fog = new THREE.Fog(0x131915, 70, 170);
+scene.fog = new THREE.Fog(0x131915, 400, 1000);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 const camera = new THREE.PerspectiveCamera(28, 1, 0.5, 500);
+// Weiche Kontaktschatten (Ambient Occlusion). Fällt auf das normale Rendern zurück, falls etwas fehlt.
+let composer = null;
+try {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const ao = new GTAOPass(scene, camera, 1, 1);
+  ao.updateGtaoMaterial({ radius: 1.6, distanceExponent: 1.6, thickness: 1.5, scale: 1.25, samples: 12 });
+  ao.blendIntensity = 0.9;
+  composer.addPass(ao);
+  composer.addPass(new OutputPass());
+} catch (err) { console.warn('Ohne Ambient Occlusion', err); composer = null; }
+const draw = () => (composer ? composer.render() : renderer.render(scene, camera));
 const hemi = new THREE.HemisphereLight();
 const sun = new THREE.DirectionalLight();
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 2, far: 70 });
+Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 2, far: 70 });
 sun.shadow.bias = -0.0003;
 sun.shadow.normalBias = 0.015;
 const fill = new THREE.DirectionalLight();
 fill.position.set(9, 7, 10);
 scene.add(hemi, sun, fill);
-const DEFAULT_LOOK = { bg: [19, 25, 21], hemi: [0xfff7ec, 0x3d342b, 0.95], sun: [0xfff0dc, 2.7, [-7, 18, -6]], fill: [0xe2ebff, 0.45], exposure: 1.05, env: 0.42 };
+const DEFAULT_LOOK = { bg: [214, 202, 184], fog: [400, 1000], hemi: [0xfff4e6, 0x5a4636, 1.05], sun: [0xfff0dc, 2.6, [-7, 18, -6]], fill: [0xe2ebff, 0.5], exposure: 1.05, env: 0.45 };
 function applyLook(cfg) {
   scene.background.copy(col(cfg.bg)); scene.fog.color.copy(scene.background);
+  scene.fog.near = cfg.fog ? cfg.fog[0] : 70; scene.fog.far = cfg.fog ? cfg.fog[1] : 170;
   hemi.color.set(cfg.hemi[0]); hemi.groundColor.set(cfg.hemi[1]); hemi.intensity = cfg.hemi[2];
   sun.color.set(cfg.sun[0]); sun.intensity = cfg.sun[1]; sun.position.set(...cfg.sun[2]);
   fill.color.set(cfg.fill[0]); fill.intensity = cfg.fill[1];
@@ -61,9 +79,9 @@ world.solver.iterations = 20;
 world.defaultContactMaterial.friction = 0.7;
 world.defaultContactMaterial.restitution = 0.03;
 const itemMat = new CANNON.Material('belag'), baseMat = new CANNON.Material('brot'), slickMat = new CANNON.Material('matsch');
-world.addContactMaterial(new CANNON.ContactMaterial(itemMat, baseMat, { friction: 0.75, restitution: 0.02 }));
+world.addContactMaterial(new CANNON.ContactMaterial(itemMat, baseMat, { friction: 0.95, restitution: 0.01 }));
 world.addContactMaterial(new CANNON.ContactMaterial(itemMat, slickMat, { friction: 0.04, restitution: 0 }));
-world.addContactMaterial(new CANNON.ContactMaterial(itemMat, itemMat, { friction: 0.65, restitution: 0.03 }));
+world.addContactMaterial(new CANNON.ContactMaterial(itemMat, itemMat, { friction: 0.92, restitution: 0.01 }));
 // Gestapelte dünne Teile zittern sonst endlos und halten sich gegenseitig wach.
 // Langsame Restbewegung wird weggedämpft; wer frei fällt oder rutscht, ist schnell genug und bleibt unberührt.
 world.addEventListener('postStep', () => {
@@ -82,35 +100,36 @@ world.addEventListener('postStep', () => {
   }
 });
 
-const SLAB = { w: 34, d: 26, h: 1.6 };
-let slabMesh, tableMesh;
+let slabMesh, room, platter = null, platterBody = null, tableBody = null;
 function buildTable() {
-  const marble = T.tex(T.marbleTexture());
-  slabMesh = new THREE.Mesh(new THREE.BoxGeometry(SLAB.w, SLAB.h, SLAB.d), new THREE.MeshStandardMaterial({ map: marble, roughness: 0.24 }));
-  slabMesh.position.y = -SLAB.h / 2;
-  slabMesh.receiveShadow = true;
-  scene.add(slabMesh);
-  tableMesh = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ map: T.tex(T.woodTexture(), { repeat: 12 }), roughness: 0.7 }));
-  tableMesh.rotation.x = -Math.PI / 2; tableMesh.position.y = -SLAB.h; tableMesh.receiveShadow = true;
-  scene.add(tableMesh);
-  const sb = new CANNON.Body({ mass: 0, material: baseMat });
-  sb.addShape(new CANNON.Box(new CANNON.Vec3(SLAB.w / 2, SLAB.h / 2, SLAB.d / 2)));
-  sb.position.set(0, -SLAB.h / 2, 0);
-  world.addBody(sb);
-  const tb = new CANNON.Body({ mass: 0, material: baseMat });
-  tb.addShape(new CANNON.Plane());
-  tb.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
-  tb.position.y = -SLAB.h;
-  world.addBody(tb);
+  room = buildRoom();
+  scene.add(room.group);
+  tableBody = new CANNON.Body({ mass: 0, material: baseMat });
+  tableBody.addShape(new CANNON.Plane());
+  tableBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+  world.addBody(tableBody);
+  setPlatter('marmor');
 }
-
+function setPlatter(id) {
+  if (platter && platter.id === id) return;
+  if (platter) { scene.remove(platter.group); world.removeBody(platterBody); }
+  const p = buildPlatter(id); p.id = id; platter = p;
+  scene.add(p.group);
+  platterBody = new CANNON.Body({ mass: 0, material: baseMat });
+  for (const sh of p.shapes) platterBody.addShape(sh.s, sh.o, sh.q);
+  world.addBody(platterBody);
+  room.group.position.y = -p.h; tableBody.position.y = -p.h;
+  slabMesh = p.group;
+  wakeAll();
+  if (typeof markCards === 'function') markCards();
+}
 // ---------- Zustand ----------
 let base = null, baseBody = null;
 const items = [], pins = [], puddles = [], fx = [];
 const undoStack = [];
 const mode = { kind: null, idx: -1 }; // null | 'spread' | 'drink' | 'hammer' | 'torch'
 let viewMode = false, paused = false, photo = null;
-let hold = null, painting = null, orbit = null, pinch = null, pour = null, torch = null, swing = null;
+let hold = null, painting = null, orbit = null, pinch = null, pour = null, torch = null, swing = null, glazing = null;
 let shake = 0;
 const pointers = new Map();
 const stats = { count: 0, fallen: 0, height: 0, crumbs: 0 };
@@ -120,6 +139,7 @@ const hammer = makeHammer(); hammer.scale.setScalar(0.72); hammer.visible = fals
 const torchObj = makeTorch(); torchObj.scale.setScalar(0.7); torchObj.visible = false; scene.add(torchObj);
 const stream = makeStream(); scene.add(stream);
 const rigs = DRINKS.map((d) => { const r = makePourRig(d); r.scale.setScalar(0.6); r.visible = false; scene.add(r); return r; });
+const glazeRig = makePourRig(GLAZE); glazeRig.scale.setScalar(0.6); glazeRig.visible = false; scene.add(glazeRig);
 const particles = new Particles(scene);
 const smoke = new Smoke(scene);
 
@@ -140,13 +160,14 @@ function setBase(id, record = false) {
     disposeBase();
   }
   base = buildBase(def);
-  base.sag = 0; base.lastDrink = -1;
+  base.sag = 0; base.lastDrink = -1; base.glaze = 0; base.spreadH = 0;
   fx.length = 0;
   scene.add(base.mesh, base.spread.mesh);
   makeBaseBody();
   if (strokes.length) {
     const L = base.spread;
     L.replay(strokes.map((st) => ({ s: st.s, p: st.p.map((v, i) => (i % 2 ? v * L.H : v * L.W)) })));
+    updateSpreadHeight(true);
   }
   const dy = base.top - oldTop;
   for (const it of items) if (it.body && it.body.position.y - it.h > oldTop * 0.5) it.body.position.y += Math.max(0, dy) + 0.05;
@@ -168,16 +189,28 @@ function makeBaseBody() {
   base.top = base.h0 * sy;
   base.spread.mesh.position.y = base.top + 0.012;
   baseBody = new CANNON.Body({ mass: 0, material: base.soak > 0.9 ? slickMat : baseMat });
-  baseBody.addShape(prismShape(base.outer, base.top), new CANNON.Vec3(0, base.top / 2, 0));
+  const top = base.top + (base.spreadH || 0);
+  baseBody.addShape(prismShape(base.outer, top), new CANNON.Vec3(0, top / 2, 0));
   world.addBody(baseBody);
   wakeAll();
+}
+// Aufgehäufter Aufstrich hebt die Auflagefläche (gemittelt über die bestrichene Fläche)
+function updateSpreadHeight(force = false) {
+  const t = base.spread.thickness();
+  const h = t.mean * Math.min(1, t.cover * 1.6);
+  if (force || Math.abs(h - (base.spreadH || 0)) > 0.04) { base.spreadH = h; makeBaseBody(); }
 }
 function updateBaseLook() {
   const c = new THREE.Color(1, 1, 1);
   if (base.lastDrink >= 0 && base.soak) c.lerp(col(DRINKS[base.lastDrink].c).multiplyScalar(0.8), Math.min(0.5, base.soak * 0.3));
   if (base.burn) c.lerp(new THREE.Color(0.08, 0.05, 0.03), Math.min(0.75, base.burn * 0.12));
   base.sideMat.color.copy(c);
-  base.capMat.roughness = base.soak > 0.3 ? 0.5 : 0.9;
+  const g = base.glaze || 0;
+  base.capMat.roughness = THREE.MathUtils.lerp(base.soak > 0.3 ? 0.5 : 0.9, 0.22, g);
+  base.capMat.clearcoat = g;
+  base.sideMat.roughness = THREE.MathUtils.lerp(0.85, 0.35, g);
+  base.spread.mesh.material.clearcoat = g;
+  base.spread.mesh.material.roughness = THREE.MathUtils.lerp(0.3, 0.08, g);
   const sag = Math.min(0.28, base.soak * 0.14);
   if (Math.abs(sag - base.sag) > 0.025 || (base.soak > 0.9) !== (baseBody.material === slickMat)) { base.sag = sag; makeBaseBody(); }
 }
@@ -243,7 +276,7 @@ function spreadFxHook(i, last) {
 // ---------- Beläge ----------
 function createItem(idx, seed) {
   const def = TOPPINGS[idx], b = def.build(seed);
-  const it = { idx, def, seed, obj: b.obj, shapes: b.shapes, mass: b.mass, h: b.h, round: !!b.round, body: null, pinned: 0, squash: 1, burn: 0, wet: 0, wd: -1 };
+  const it = { idx, def, seed, obj: b.obj, shapes: b.shapes, mass: b.mass, h: b.h, round: !!b.round, body: null, pinned: 0, squash: 1, burn: 0, wet: 0, wd: -1, gl: 0 };
   b.obj.userData.item = it;
   it.rad = new THREE.Box3().setFromObject(b.obj).getBoundingSphere(new THREE.Sphere()).radius;
   return it;
@@ -278,12 +311,13 @@ function onCollide(e) {
 function ownMaterials(it) {
   if (it.own) return;
   it.own = [];
-  const conv = (m) => { const c = m.clone(); c.userData.c0 = m.color.clone(); c.userData.r0 = m.roughness; it.own.push(c); return c; };
+  const conv = (m) => { const c = m.clone(); c.userData.c0 = m.color.clone(); c.userData.r0 = m.roughness; c.userData.cc0 = m.clearcoat || 0; c.userData.ccr0 = m.clearcoatRoughness ?? 0.3; it.own.push(c); return c; };
   it.obj.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
 }
 const BURNT = new THREE.Color(0.05, 0.03, 0.018);
+const AMBER = new THREE.Color(1, 0.78, 0.4);
 function itemLook(it) {
-  if (!it.burn && !it.wet && !it.own) return;
+  if (!it.burn && !it.wet && !it.gl && !it.own) return;
   ownMaterials(it);
   const dc = it.wd >= 0 ? col(DRINKS[it.wd].c) : null;
   for (const m of it.own) {
@@ -291,6 +325,11 @@ function itemLook(it) {
     if (dc && it.wet) m.color.lerp(dc, Math.min(0.45, it.wet * 0.3));
     if (it.burn) m.color.lerp(BURNT, Math.min(0.93, it.burn));
     m.roughness = it.wet ? Math.max(0.08, m.userData.r0 * (1 - Math.min(0.75, it.wet))) : m.userData.r0;
+    if (it.gl) {
+      m.color.lerp(AMBER, 0.07 * it.gl);
+      m.roughness *= 1 - 0.6 * it.gl;
+      if (m.isMeshPhysicalMaterial) { m.clearcoat = Math.max(m.userData.cc0, it.gl); m.clearcoatRoughness = THREE.MathUtils.lerp(m.userData.ccr0, 0.03, it.gl); }
+    }
   }
 }
 function setSquash(it, s) {
@@ -366,17 +405,17 @@ function removePin(pin) {
 }
 
 // ---------- Pfützen ----------
-function addPuddle(x, z, vol, d, seed = Math.floor(Math.random() * 1000)) {
-  let p = puddles.find((q) => q.d === d && Math.hypot(q.x - x, q.z - z) < q.r * 0.7 + 0.4);
+function addPuddle(x, z, vol, d, seed = Math.floor(Math.random() * 1000), y = 0) {
+  let p = puddles.find((q) => q.d === d && Math.abs(q.y - y) < 0.3 && Math.hypot(q.x - x, q.z - z) < q.r * 0.7 + 0.4);
   if (!p) {
     const dk = DRINKS[d];
     const mat = new THREE.MeshStandardMaterial({ color: col(dk.c), alphaMap: puddleTexture(seed), transparent: true, opacity: dk.kind === 'carton' ? 0.96 : 0.82, roughness: 0.04, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
     m.rotation.x = -Math.PI / 2; m.rotation.z = (seed % 628) / 100;
-    m.position.set(x, 0.012 + puddles.length * 0.0006, z);
+    m.position.set(x, y + 0.012 + puddles.length * 0.0006, z);
     m.receiveShadow = true;
     scene.add(m);
-    p = { x, z, d, vol: 0, r: 0.3, mesh: m, seed };
+    p = { x, z, y, d, vol: 0, r: 0.3, mesh: m, seed };
     puddles.push(p);
   }
   p.vol += vol;
@@ -387,8 +426,8 @@ function addPuddle(x, z, vol, d, seed = Math.floor(Math.random() * 1000)) {
 function clearPuddles() { for (const p of puddles) { scene.remove(p.mesh); p.mesh.material.alphaMap.dispose(); p.mesh.material.dispose(); } puddles.length = 0; }
 
 // ---------- Kamera ----------
-const cam = { az: 0, pol: 0.1, zoom: 1, cur: null };
-const TOP_POL = 0.1, SIDE_POL = 0.95;
+const cam = { az: 0, pol: 0.9, zoom: 1, cur: null };
+const TOP_POL = 0.1, SIDE_POL = 0.9;
 function camGoal() {
   const R = base ? base.radius : 2.5, H = Math.max(stats.height, base ? base.top : 1);
   const want = Math.max(R * 2 * 1.5, 7.5, H * (0.9 + cam.pol * 0.6) + 2.5, photo ? photo.span : 0);
@@ -408,6 +447,21 @@ function updateCamera(snap = false) {
   camera.lookAt(tx, c.ty, tz);
   if (shake > 0.01) { camera.position.x += (Math.random() - 0.5) * shake * 0.6; camera.position.z += (Math.random() - 0.5) * shake * 0.6; shake *= 0.82; }
 }
+// Drehknöpfe: gedrückt halten dreht weiter, funktioniert mit jedem Werkzeug
+const turning = { dir: null };
+for (const b of document.querySelectorAll('.viewpad .vp')) {
+  const start = (e) => { e.preventDefault(); turning.dir = b.dataset.turn; turning.t = 0; try { b.setPointerCapture(e.pointerId); } catch { /* egal */ } };
+  const stop = () => { turning.dir = null; };
+  b.addEventListener('pointerdown', start);
+  b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop); b.addEventListener('lostpointercapture', stop);
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turnStep(b.dataset.turn, 0.35); } });
+}
+function turnStep(dir, amount) {
+  if (dir === 'left') cam.az += amount;
+  else if (dir === 'right') cam.az -= amount;
+  else if (dir === 'up') cam.pol = THREE.MathUtils.clamp(cam.pol - amount * 0.6, 0.02, 1.45);
+  else if (dir === 'down') cam.pol = THREE.MathUtils.clamp(cam.pol + amount * 0.6, 0.02, 1.45);
+}
 $('#btn-view').addEventListener('click', () => {
   cam.pol = cam.pol < 0.5 ? SIDE_POL : TOP_POL;
   cam.zoom = 1;
@@ -416,6 +470,7 @@ $('#btn-view').addEventListener('click', () => {
 function resize() {
   const r = stage.getBoundingClientRect();
   renderer.setSize(r.width, r.height, false);
+  if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(r.width, r.height); }
   camera.aspect = r.width / Math.max(1, r.height);
   camera.updateProjectionMatrix();
 }
@@ -431,7 +486,7 @@ function setRay(e) {
 }
 function sceneTargets(exclude) {
   const list = [base.mesh];
-  if (slabMesh.visible) list.push(slabMesh);
+  if (slabMesh.visible) list.push(slabMesh, room.table);
   for (const it of items) if (it.body && !exclude?.has(it)) list.push(it.obj);
   for (const p of pins) list.push(p.obj);
   return list;
@@ -440,9 +495,10 @@ function surfaceHit(x, z, exclude) {
   downRay.set(new THREE.Vector3(x, 80, z), new THREE.Vector3(0, -1, 0));
   const hit = downRay.intersectObjects(sceneTargets(exclude), true)[0];
   if (!hit) return { y: 0, kind: 'slab' };
-  if (hit.object === base.mesh) return { y: hit.point.y, kind: 'base' };
+  if (hit.object === base.mesh) return { y: hit.point.y + (base.spreadH || 0), kind: 'base' };
   const it = itemOf(hit.object);
   if (it && it.def) return { y: hit.point.y, kind: 'item', item: it };
+  if (hit.object === base.mesh) return { y: hit.point.y + (base.spreadH || 0), kind: 'base' };
   return { y: hit.point.y, kind: it ? 'pin' : 'slab' };
 }
 const surfaceY = (x, z, ex) => surfaceHit(x, z, ex).y;
@@ -463,7 +519,7 @@ function pushUndo() {
   if (undoStack.length > 30) undoStack.shift();
 }
 function doUndo() {
-  if (hold || painting || pour || torch || photo) return;
+  if (hold || painting || pour || torch || glazing || photo) return;
   const st = undoStack.pop();
   if (!st) { toast('Es gibt nichts mehr rückgängig zu machen.'); return; }
   exitView(true);
@@ -576,12 +632,13 @@ function quickDrop(idx) {
 function setMode(kind, idx = -1) {
   if (mode.kind === kind && mode.idx === idx) { kind = null; idx = -1; }
   mode.kind = kind; mode.idx = idx;
-  knife.visible = false; if (!swing) hammer.visible = false; torchObj.visible = false; rigs.forEach((r) => (r.visible = false));
+  knife.visible = false; if (!swing) hammer.visible = false; torchObj.visible = false; rigs.forEach((r) => (r.visible = false)); glazeRig.visible = false;
   if (kind === 'spread') {
     knife.userData.blob.color.setRGB(...T.SPREADS[idx].c.map((c) => c / 255), THREE.SRGBColorSpace);
     hint(`${T.SPREADS[idx].name}: mit dem Messer über das Canapé streichen.`);
   } else if (kind === 'drink') hint(`${DRINKS[idx].name}: gedrückt halten und drüberleeren.`);
   else if (kind === 'hammer') hint('Hammer: aufs Canapé tippen und draufhauen.');
+  else if (kind === 'glaze') hint('Gelee: gedrückt halten und über das Canapé giessen. Alles bekommt einen glänzenden Überzug.');
   else if (kind === 'torch') hint('Brenner: gedrückt halten zum Flambieren. Käse schmilzt.');
   else hint('');
   markCards();
@@ -635,9 +692,9 @@ function updatePour(dt, t) {
       updateBaseLook();
     } else if (hit.kind === 'item') {
       const it = hit.item; it.wet += P.acc * 0.9; it.wd = P.d; itemLook(it);
-      addPuddle(P.x, P.z, P.acc * 0.5, P.d);
+      addPuddle(P.x, P.z, P.acc * 0.5, P.d, undefined, hit.kind === 'item' ? 0 : hit.y);
     } else {
-      addPuddle(P.x, P.z, P.acc, P.d);
+      addPuddle(P.x, P.z, P.acc, P.d, undefined, hit.y);
     }
     P.acc = 0; P.lastRec = t; P.last = [P.x, P.z];
   }
@@ -646,6 +703,44 @@ function endPour() {
   if (!pour) return;
   const rig = rigs[pour.d];
   pour = null; stream.visible = false; rig.visible = false;
+  S.loopStop('pour');
+}
+
+// Gelee: glänzender Überzug über Brot, Aufstrich und alles, was auf dem Canapé liegt
+function startGlaze(e) {
+  const p = pointerXZ(e); if (!p) return;
+  exitView(); pushUndo();
+  glazing = { id: e.pointerId, x: p.x, z: p.z, tilt: 1.0, acc: 0 };
+  S.loopStart('pour');
+}
+function updateGlaze(dt, t) {
+  const P = glazing, hit = surfaceHit(P.x, P.z), mouthY = hit.y + 3.6;
+  glazeRig.visible = true;
+  glazeRig.position.set(P.x, mouthY, P.z);
+  glazeRig.rotation.y = -Math.PI * 0.25 + cam.cur.az;
+  P.tilt += (1.95 - P.tilt) * 0.2;
+  glazeRig.userData.tilt.rotation.z = P.tilt;
+  const flowing = P.tilt > 1.7;
+  stream.visible = flowing;
+  if (!flowing) return;
+  stream.material.color.copy(col(GLAZE.c));
+  stream.position.set(P.x, mouthY, P.z);
+  stream.scale.set(0.8 + Math.sin(t * 0.03) * 0.1, mouthY - hit.y, 0.8 + Math.cos(t * 0.027) * 0.1);
+  if (!onCanape(P.x, P.z)) return;
+  P.acc += dt;
+  if (P.acc < 0.05) return;
+  const k = P.acc * 0.55; P.acc = 0;
+  base.glaze = Math.min(1, (base.glaze || 0) + k);
+  for (const it of items) {
+    if (!it.body || it.def.id === 'kruemel') continue;
+    const p = it.body.position;
+    if (p.y - it.h > base.top * 0.5 && onCanape(p.x, p.z)) { it.gl = Math.min(1, it.gl + k * 1.2); itemLook(it); }
+  }
+  updateBaseLook();
+}
+function endGlaze() {
+  if (!glazing) return;
+  glazing = null; stream.visible = false; glazeRig.visible = false;
   S.loopStop('pour');
 }
 
@@ -782,8 +877,9 @@ canvas.addEventListener('pointerdown', (e) => {
   try { canvas.setPointerCapture(e.pointerId); } catch { /* egal */ }
   if (pointers.size === 2) {
     if (painting) finishPaint();
-    endPour(); endTorch();
+    endPour(); endTorch(); endGlaze();
     orbit = null;
+    if (hold) endHold({ clientX: -1, clientY: -1 }, true);
     const [a, b] = [...pointers.values()];
     pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: cam.zoom, ang: Math.atan2(b.y - a.y, b.x - a.x), my: (a.y + b.y) / 2, az: cam.az, pol: cam.pol };
     return;
@@ -803,6 +899,7 @@ canvas.addEventListener('pointerdown', (e) => {
       }
     } else if (mode.kind === 'drink') { startPour(e); if (pour) return; }
     else if (mode.kind === 'torch') { startTorch(e); if (torch) return; }
+    else if (mode.kind === 'glaze') { startGlaze(e); if (glazing) return; }
     else if (mode.kind === 'hammer') { startSwing(e); return; }
     else {
       setRay(e);
@@ -849,8 +946,8 @@ canvas.addEventListener('pointermove', (e) => {
     painting.last = [e.clientX, e.clientY, now];
     return;
   }
-  if ((pour && e.pointerId === pour.id) || (torch && e.pointerId === torch.id)) {
-    const p = pointerXZ(e); if (p) { const P = pour || torch; P.x = p.x; P.z = p.z; }
+  if ((pour && e.pointerId === pour.id) || (torch && e.pointerId === torch.id) || (glazing && e.pointerId === glazing.id)) {
+    const p = pointerXZ(e); if (p) { const P = pour || torch || glazing; P.x = p.x; P.z = p.z; }
     return;
   }
   if (orbit && e.pointerId === orbit.id) {
@@ -863,6 +960,11 @@ canvas.addEventListener('pointermove', (e) => {
 // Werkzeug folgt der Maus
 function hover(e) {
   if (mode.kind === 'spread') { const sh = spreadHit(e); if (sh && sh.inside) placeKnife(sh.point, false); else knife.visible = false; return; }
+  if (mode.kind === 'glaze' && !glazing) {
+    const p = pointerXZ(e); if (!p) return;
+    glazeRig.visible = true; glazeRig.position.set(p.x, surfaceY(p.x, p.z) + 3.6, p.z); glazeRig.rotation.y = -Math.PI * 0.25 + cam.cur.az; glazeRig.userData.tilt.rotation.z = 1.0;
+    return;
+  }
   if (mode.kind !== 'drink' && mode.kind !== 'torch' && mode.kind !== 'hammer') return;
   const p = pointerXZ(e); if (!p) return;
   const surf = surfaceY(p.x, p.z);
@@ -881,6 +983,7 @@ function finishPaint() {
   if (!painting) return;
   painting = null;
   if (!base.spread.end()) undoStack.pop();
+  updateSpreadHeight();
   S.scrapeStop();
   knifeLift = true;
 }
@@ -890,6 +993,7 @@ function endCanvasPointer(e) {
   if (painting && e.pointerId === painting.id) finishPaint();
   if (pour && e.pointerId === pour.id) endPour();
   if (torch && e.pointerId === torch.id) endTorch();
+  if (glazing && e.pointerId === glazing.id) endGlaze();
   if (orbit && e.pointerId === orbit.id) orbit = null;
   if (e.pointerType !== 'mouse') { knife.visible = false; if (!swing) hammer.visible = false; if (!torch) torchObj.visible = false; }
 }
@@ -901,6 +1005,7 @@ canvas.addEventListener('pointerleave', (e) => {
   if (!swing) hammer.visible = false;
   if (!torch) torchObj.visible = false;
   if (!pour) rigs.forEach((r) => (r.visible = false));
+  if (!glazing) glazeRig.visible = false;
 });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 function turnHeld(step) {
@@ -918,7 +1023,7 @@ canvas.addEventListener('wheel', (e) => {
 // ---------- Leiste ----------
 const carousel = $('#carousel');
 let press = null;
-const thumbs = { base: {}, spread: {}, top: {}, drink: {} };
+const thumbs = { base: {}, spread: {}, top: {}, drink: {}, platter: {} };
 function card(kind, id, name, src) {
   const b = document.createElement('button');
   b.className = 'card'; b.type = 'button';
@@ -940,15 +1045,19 @@ function group(label, cards) {
 function buildCarousel() {
   carousel.innerHTML = '';
   carousel.append(group('Unterlage', BASES.map((b) => card('base', b.id, b.name, thumbs.base[b.id]))));
+  carousel.append(group('Platte', PLATTERS.map((p) => card('platter', p.id, p.name, thumbs.platter[p.id]))));
   carousel.append(group('Aufstrich', T.SPREADS.map((s, i) => card('spread', String(i), s.name, thumbs.spread[i]))));
-  carousel.append(group('Drüberleeren', DRINKS.map((d, i) => card('drink', String(i), d.name, thumbs.drink[i]))));
+  carousel.append(group('Überzug', [card('glaze', 'gelee', 'Gelee', thumbs.glaze)]));
   const visible = TOPPINGS.map((t, i) => [t, i]).filter(([t]) => !t.hidden);
   for (const c of [...new Set(visible.map(([t]) => t.cat))]) carousel.append(group(c, visible.filter(([t]) => t.cat === c).map(([t, i]) => card('top', String(i), t.name, thumbs.top[i]))));
+  carousel.append(group('Drüberleeren', DRINKS.map((d, i) => card('drink', String(i), d.name, thumbs.drink[i]))));
   markCards();
 }
 function markCards() {
   carousel.querySelectorAll('.card[data-kind=base]').forEach((c) => c.setAttribute('aria-pressed', String(!!base && c.dataset.id === base.def.id)));
+  carousel.querySelectorAll('.card[data-kind=platter]').forEach((c) => c.setAttribute('aria-pressed', String(!!platter && c.dataset.id === platter.id)));
   carousel.querySelectorAll('.card[data-kind=spread]').forEach((c) => c.setAttribute('aria-pressed', String(mode.kind === 'spread' && +c.dataset.id === mode.idx)));
+  carousel.querySelectorAll('.card[data-kind=glaze]').forEach((c) => c.setAttribute('aria-pressed', String(mode.kind === 'glaze')));
   carousel.querySelectorAll('.card[data-kind=drink]').forEach((c) => c.setAttribute('aria-pressed', String(mode.kind === 'drink' && +c.dataset.id === mode.idx)));
   $('#btn-hammer').setAttribute('aria-pressed', String(mode.kind === 'hammer'));
   $('#btn-torch').setAttribute('aria-pressed', String(mode.kind === 'torch'));
@@ -958,8 +1067,10 @@ function markCards() {
 function tapCard(c) {
   const kind = c.dataset.kind;
   if (kind === 'base') { exitView(); setBase(c.dataset.id, true); }
+  else if (kind === 'platter') { if (c.dataset.id !== platter.id) { exitView(); pushUndo(); setPlatter(c.dataset.id); } }
   else if (kind === 'spread') setMode('spread', +c.dataset.id);
   else if (kind === 'drink') setMode('drink', +c.dataset.id);
+  else if (kind === 'glaze') setMode('glaze');
   else { if (mode.kind) setMode(null); quickDrop(+c.dataset.id); }
 }
 carousel.addEventListener('pointerdown', (e) => {
@@ -1030,7 +1141,9 @@ async function renderThumbs() {
     built.mesh.geometry.dispose(); built.spread.dispose();
     await step();
   }
+  for (const p of PLATTERS) thumbs.platter[p.id] = shot(buildPlatter(p.id).group, 48);
   T.SPREADS.forEach((s, i) => { thumbs.spread[i] = T.spreadSwatch(s).toDataURL('image/png'); });
+  thumbs.glaze = glazeSwatch().toDataURL('image/png');
   for (let i = 0; i < DRINKS.length; i++) {
     const v = makeVessel(DRINKS[i]); v.obj.rotation.z = -0.25; v.obj.rotation.x = 0.15;
     const g = new THREE.Group(); g.add(v.obj);
@@ -1092,7 +1205,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 function clearAll() {
-  endPour(); endTorch();
+  endPour(); endTorch(); endGlaze();
   while (pins.length) removePin(pins[0]);
   for (const it of items.slice()) removeItem(it);
   clearPuddles();
@@ -1130,13 +1243,14 @@ function snapshot(withCam = true) {
   return {
     v: 2,
     b: base.def.id,
-    bs: [q(base.soak), q(base.crush), q(base.burn), base.lastDrink],
+    bs: [q(base.soak), q(base.crush), q(base.burn), base.lastDrink, q(base.glaze || 0)],
     s: L.strokes.map((st) => [st.s, st.p.map((v, i) => Math.round((i % 2 ? v / L.H : v / L.W) * 4095))]),
     f: fx.map((f) => [f[0], q(f[1]), q(f[2]), q(f[3]), q(f[4]), f[5], f[6]]),
-    w: puddles.map((p) => [q(p.x), q(p.z), q(p.vol), p.d, p.seed]),
+    w: puddles.map((p) => [q(p.x), q(p.z), q(p.vol), p.d, p.seed, q(p.y || 0)]),
+    pl: platter.id,
     i: items.filter((it) => it.body).map((it) => {
       const p = it.body.position, r = it.body.quaternion;
-      return [it.idx, it.seed, q(p.x), q(p.y), q(p.z), q(r.x, 1000), q(r.y, 1000), q(r.z, 1000), q(r.w, 1000), q(it.squash), q(it.burn), q(it.wet), it.wd];
+      return [it.idx, it.seed, q(p.x), q(p.y), q(p.z), q(r.x, 1000), q(r.y, 1000), q(r.z, 1000), q(r.w, 1000), q(it.squash), q(it.burn), q(it.wet), it.wd, q(it.gl)];
     }),
     p: pins.map((p) => [q(p.x), q(p.z), q(p.bottom), q(p.L), p.frill]),
     c: withCam ? [q(cam.az), q(cam.pol), q(cam.zoom)] : null,
@@ -1146,9 +1260,10 @@ function restore(st, withCam = true) {
   const keep = undoStack.slice();
   clearAll();
   undoStack.length = 0; undoStack.push(...keep);
+  setPlatter(st.pl || 'marmor');
   setBase(st.b);
   if (st.bs) {
-    base.soak = st.bs[0] / 100; base.crush = st.bs[1] / 100; base.burn = st.bs[2] / 100; base.lastDrink = st.bs[3];
+    base.soak = st.bs[0] / 100; base.crush = st.bs[1] / 100; base.burn = st.bs[2] / 100; base.lastDrink = st.bs[3]; base.glaze = (st.bs[4] || 0) / 100;
     base.sag = Math.min(0.28, base.soak * 0.14);
     makeBaseBody();
   }
@@ -1161,18 +1276,19 @@ function restore(st, withCam = true) {
   }
   base.topMap.needsUpdate = true;
   L.replay((st.s || []).map(([s, p]) => ({ s, p: p.map((v, i) => (v / 4095) * (i % 2 ? L.H : L.W)) })), spreadFxHook);
-  for (const [x, z, vol, d, seed] of st.w || []) addPuddle(x / 100, z / 100, vol / 100, d, seed);
+  updateSpreadHeight(true);
+  for (const [x, z, vol, d, seed, y = 0] of st.w || []) addPuddle(x / 100, z / 100, vol / 100, d, seed, y / 100);
   for (const row of st.i || []) {
-    const [idx, seed, x, y, z, qx, qy, qz, qw, sq = 100, burn = 0, wet = 0, wd = -1] = row;
+    const [idx, seed, x, y, z, qx, qy, qz, qw, sq = 100, burn = 0, wet = 0, wd = -1, gl = 0] = row;
     if (!TOPPINGS[idx] || TOPPINGS[idx].special) continue;
     const it = createItem(idx, seed);
     const quat = new THREE.Quaternion(qx / 1000, qy / 1000, qz / 1000, qw / 1000).normalize();
     addBody(it, new THREE.Vector3(x / 100, y / 100, z / 100), quat);
     if (sq < 100) setSquash(it, sq / 100);
-    it.burn = burn / 100; it.wet = wet / 100; it.wd = wd; itemLook(it);
+    it.burn = burn / 100; it.wet = wet / 100; it.wd = wd; it.gl = gl / 100; itemLook(it);
     it.body.sleep();
   }
-  if (base.soak || base.burn) updateBaseLook();
+  if (base.soak || base.burn || base.glaze) updateBaseLook();
   scene.updateMatrixWorld(true);
   for (const [x, z, bottom, Lp, frill] of st.p || []) {
     const pr = piercedAt(x / 100, z / 100);
@@ -1221,6 +1337,7 @@ function verdict(setting) {
   if (base.soak > 1.4) v = 'Komplett durchgeweicht. Bitte mit Strohhalm servieren.';
   else if (base.crush > 0.3) v = 'Plattgeklopft wie ein Schnitzel.';
   else if (base.burn > 4 || burnt >= 3) v = 'Leicht angekohlt. Der Rauchmelder hat schon geklingelt.';
+  else if (base.glaze > 0.5 && n >= 2) v = 'Mit Gelee überzogen und glänzend wie vom Traiteur.';
   else if (!n && !base.spread.strokes.length) v = 'Ein trockenes Stück Brot. Der Kellner schaut diskret weg.';
   else if (!n) v = 'Nur Aufstrich. Puristisch, fast schon mutig.';
   else if (H > 14) v = 'Das ist kein Canapé mehr, das ist ein Hochhaus.';
@@ -1245,11 +1362,11 @@ function applySetting(id) {
   const def = SETTINGS.find((s) => s.id === id) || SETTINGS[0];
   if (def.build && !builtSettings[id]) { builtSettings[id] = def.build(); scene.add(builtSettings[id].group); }
   for (const [k, s] of Object.entries(builtSettings)) s.group.visible = k === id;
-  slabMesh.visible = tableMesh.visible = id === 'marmor';
+  slabMesh.visible = room.group.visible = id === 'marmor';
   applyLook(id === 'marmor' ? DEFAULT_LOOK : builtSettings[id]);
   currentSetting = id;
   document.querySelectorAll('#settings .chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === id)));
-  const cfg = id === 'marmor' ? { pol: 0.7, span: 13, line: '' } : builtSettings[id];
+  const cfg = id === 'marmor' ? { pol: 0.95, span: 24, line: '' } : builtSettings[id];
   if (photo) photo.span = cfg.span;
   return cfg;
 }
@@ -1264,7 +1381,7 @@ function buildSettingChips() {
   }
 }
 function enterPhoto() {
-  if (hold || painting || pour || torch || swing || !base) return;
+  if (hold || painting || pour || torch || swing || glazing || !base) return;
   setMode(null);
   photo = { cam: { az: cam.az, pol: cam.pol, zoom: cam.zoom }, span: 13 };
   paused = true;
@@ -1289,7 +1406,7 @@ async function takePhoto() {
   const fl = $('#flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
   updateStats();
   hint('');
-  renderer.render(scene, camera);
+  draw();
   const src = renderer.domElement, side = Math.min(src.width, src.height);
   const sx = (src.width - side) / 2, sy = (src.height - side) / 2;
   const out = T.canvas(1080, 1080); out.getContext('2d').drawImage(src, sx, sy, side, side, 0, 0, 1080, 1080);
@@ -1423,14 +1540,16 @@ function loop(t) {
   }
   for (const p of pins) if (p.anim < 1) { p.anim = Math.min(1, p.anim + dt * 4); const e = 1 - Math.pow(1 - p.anim, 3); p.obj.position.y = p.bottom + 3 * (1 - e); }
   animateHold(t);
+  if (turning.dir) { turning.t += dt; turnStep(turning.dir, dt * (turning.t < 0.15 ? 6 : 1.8)); }
   if (pour) updatePour(dt, t);
   if (torch) updateTorch(dt, t);
+  if (glazing) updateGlaze(dt, t);
   if (swing) updateSwing(dt);
   particles.update(dt); smoke.update(dt);
   if (knife.visible && knifeLift) knife.position.y += (base.top + 0.45 - knife.position.y) * 0.2;
   if (++frame % 10 === 0) updateStats();
   updateCamera();
-  renderer.render(scene, camera);
+  draw();
   requestAnimationFrame(loop);
 }
 

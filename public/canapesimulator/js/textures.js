@@ -214,6 +214,15 @@ export function baseTopTexture(kind, pts) {
       c = mix(c, [40, 25, 15], smooth(0.12, 0, e));
       set(o, c); o[4] = 0.5 + grain * (id > 0.5 ? 0.35 : -0.25) + n * 0.1;
     },
+    canapebrot(sx, sy, e, o) {
+      const p1 = worley(sx * 11, sy * 11), p2 = worley(sx * 4 + 3, sy * 4);
+      const hole = smooth(0.3, 0.1, p1) * 0.8 + smooth(0.18, 0.05, p2) * 0.6;
+      const n = fbm(sx * 4, sy * 4, 4);
+      let c = mix([248, 240, 222], [236, 224, 198], n);
+      c = mix(c, [214, 198, 166], clamp(hole) * 0.7);
+      c = mix(c, [232, 218, 188], smooth(0.12, 0, e) * 0.6);
+      set(o, c); o[4] = 0.7 - hole * 0.45 + n * 0.08;
+    },
     gurke(sx, sy, e, o, rr) {
       cucumberPixel(rr.r, rr.a, o);
     },
@@ -231,9 +240,13 @@ export function baseTopTexture(kind, pts) {
 export function crustTexture(kind) {
   const pal = {
     baguette: [[190, 120, 52], [150, 86, 36]], toast: [[150, 92, 42], [118, 66, 28]],
-    blini: [[226, 186, 118], [206, 160, 92]], cracker: [[204, 146, 70], [182, 122, 54]],
+    blini: [[226, 186, 118], [206, 160, 92]], cracker: [[204, 146, 70], [182, 122, 54]], canapebrot: [[244, 234, 212], [226, 212, 182]],
     pumpernickel: [[54, 34, 21], [40, 24, 14]], gurke: [[46, 82, 34], [30, 60, 24]],
   }[kind];
+  if (kind === 'canapebrot') return paint(256, 256, (u, v, o) => {
+    const p = worley(u * 26, v * 26), n = fbmP(u * 8, v * 8, 8, 3);
+    set(o, mix(mix(pal[0], pal[1], n), [206, 190, 158], smooth(0.3, 0.1, p) * 0.7)); o[4] = 0.6 - smooth(0.3, 0.1, p) * 0.4;
+  }, true);
   return paint(256, 256, (u, v, o) => {
     const n = fbmP(u * 8, v * 8, 8, 4);
     const s = kind === 'gurke' ? 0.5 + 0.5 * Math.sin(u * Math.PI * 24 + n * 4) : n;
@@ -275,6 +288,29 @@ function cucumberPixel(r, a, o) {
 }
 export const cucumberTexture = () => circular(512, (r, a, x, y, o) => cucumberPixel(r, a, o), true);
 
+export const pickleTexture = () => circular(512, (r, a, x, y, o) => {
+  const n = fbm(x * 5 + 7, y * 5, 3);
+  if (r > 0.93) { set(o, mix([92, 100, 34], [70, 78, 24], 0.5 + 0.5 * Math.sin(a * 30 + n * 5))); o[4] = 0.6; return; }
+  let c = mix([196, 186, 76], [176, 168, 58], n);
+  c = mix(c, [214, 206, 110], smooth(0.2, 0.85, r) * 0.25);
+  const lobe = 0.42 + 0.06 * Math.cos(3 * a);
+  let h = 0.5;
+  if (r < lobe) {
+    c = mix(c, [168, 160, 64], 0.4);
+    const s = worley(x * 9 + 2, y * 9);
+    if (WORLEY_ID > 0.5 && r > 0.1) { const k = smooth(0.2, 0.1, s); c = mix(c, [226, 220, 160], k); h += k * 0.2; }
+  }
+  set(o, c); o[4] = h;
+}, true);
+export const onionTexture = () => circular(512, (r, a, x, y, o) => {
+  const n = fbm(x * 6, y * 6, 3);
+  const ring = (r * 7 + n * 0.25) % 1;
+  const edge = smooth(0.12, 0.0, Math.min(ring, 1 - ring));
+  if (r < 0.12) { set(o, [244, 232, 240]); return; }
+  let c = mix([250, 238, 244], [236, 214, 228], n);
+  c = mix(c, [150, 46, 112], edge * 0.85);
+  set(o, c, r > 0.97 ? 0 : 255); o[4] = 0.5 + edge * 0.2;
+}, true);
 export const eggTexture = () => circular(512, (r, a, x, y, o) => {
   const n = fbm(x * 5 + 3, y * 5, 4);
   const yolkR = 0.5 + (fbm(Math.cos(a) * 1.5, Math.sin(a) * 1.5, 2) - 0.5) * 0.12;

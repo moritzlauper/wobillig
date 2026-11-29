@@ -6,14 +6,18 @@ Die Seite liegt unter `public/canapesimulator/`. Vite kopiert den Ordner unverä
 
 ## Funktionen
 
-- **Unterlagen:** Baguette, Toast-Dreieck, Blini, Cracker, Pumpernickel, Gurkenscheibe.
-- **Aufstriche:** zehn Sorten, mit dem Messer gestrichen. Mehrere Striche decken besser.
-- **Beläge:** 28 Zutaten von Rauchlachs bis Blattgold, dazu das Spiessli.
-- **Drüberleeren:** Orangenlimo, Cola, Eistee, Rotwein, Prosecco, Milch, Kafi, Himbeersirup. Das Brot saugt sich voll, verfärbt sich, sackt ein und wird rutschig. Was nicht mehr reingeht, wird zur Pfütze.
-- **Hammer:** drückt Beläge platt, schleudert die Umgebung weg, macht Risse ins Brot und Krümel.
+- **Unterlagen:** Toast-Dreieck (Standard), Baguette, Blini, Cracker, Canapébrot, Pumpernickel, Gurkenscheibe.
+- **Platten:** Marmorplatte, Holzbrett, Teller (mit Rand, an dem Beläge liegen bleiben), Schieferplatte. Die Platte steht auf einem gedeckten Tisch in einem Raum mit Fenster, Lampe, Geschirr, Weinflasche, Gläsern, Olivenschale und Kerze.
+- **Aufstriche:** zehn Sorten, mit dem Messer gestrichen. Jeder Strich trägt mehr auf, bis zu gut einem Zentimeter; Beläge liegen auf dem Hügel.
+- **Gelee:** gedrückt halten giesst Aspik über Brot, Aufstrich und alles, was auf dem Canapé liegt. Alles glänzt danach.
+- **Beläge:** 30 Zutaten von Rauchlachs bis Blattgold, dazu Essiggurke, Rote Zwiebel und das Spiessli.
+- **Drüberleeren** (am Ende der Leiste): Orangenlimo, Cola, Eistee, Rotwein, Prosecco, Milch, Kafi, Himbeersirup. Das Brot saugt sich voll, verfärbt sich, sackt ein und wird rutschig. Was nicht mehr reingeht, wird zur Pfütze.
+- **Hammer:** drückt Beläge platt, schleudert die Umgebung weg, macht Risse ins Brot und Krümel. Spätere Aufstrich-Striche decken die Risse zu.
 - **Brenner:** bräunt und verkohlt, Käse schmilzt.
-- **Fotomodus:** der rote Knopf öffnet die Settings Marmor, Spital, Hochzeit, Sterneküche, Kantine und Hundenapf. Das Foto landet mit Nummer, Zeit und einem Kellner-Urteil in der Sammlung.
-- **Rückgängig:** über gespeicherte Zwischenstände, auch für Hammer, Brenner und Getränke.
+- **Ansicht:** Ziehen auf der Platte, rechte Maustaste oder Shift+Ziehen, zwei Finger, oder die vier Knöpfe oben rechts. Funktioniert mit jedem Werkzeug, auch mit dem Messer.
+- **Fotomodus:** der rote Knopf öffnet die Settings Apéro, Spital, Hochzeit, Sterneküche, Kantine und Hundenapf. Das Foto landet mit Nummer, Zeit und einem Kellner-Urteil in der Sammlung.
+- **Rückgängig:** über gespeicherte Zwischenstände, auch für Hammer, Brenner, Gelee und Getränke.
+- **Darstellung:** three.js mit Ambient Occlusion (GTAO), physikalischen Materialien mit Klarlack für feuchte und glasierte Oberflächen, prozeduralen Texturen mit Relief.
 
 ## Teilen und Sammlung
 
@@ -41,7 +45,8 @@ Im Claude-Artefakt nutzt `js/contest.js` stattdessen den Speicher der Artefakt-L
 | `style.css` | Gestaltung |
 | `js/main.js` | Szene, Physik, Werkzeuge, Rückgängig, Fotomodus, Sammlung. Drehen: Ziehen auf der Platte, rechte Maustaste oder Shift, zwei Finger |
 | `js/items.js` | Unterlagen, Beläge, Spiessli und Messer als 3D-Objekte mit Physikformen |
-| `js/tools.js` | Getränke, Hammer, Brenner, Partikel |
+| `js/tools.js` | Getränke, Gelee, Hammer, Brenner, Partikel |
+| `js/room.js` | Raum, gedeckter Tisch und die wählbaren Platten |
 | `js/settings.js` | Kulissen fürs Präsentationsfoto |
 | `js/contest.js` | Runden, Einreichen, Wischen, Rangliste |
 | `js/textures.js` | Alle Texturen, prozedural im Canvas gemalt (keine Bilddateien) |

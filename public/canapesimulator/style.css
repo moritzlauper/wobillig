@@ -91,6 +91,10 @@ body.holding #scene { cursor: grabbing; }
   display: flex; align-items: center; gap: 14px;
   padding: 6px 8px 6px 16px; pointer-events: auto; white-space: nowrap;
 }
+.viewpad { position: absolute; top: 10px; right: max(10px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: repeat(2, 38px); gap: 6px; }
+.vp { width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 7px; background: rgba(19, 25, 21, 0.72); color: var(--cream); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); touch-action: none; }
+.vp svg { width: 100%; height: 100%; display: block; }
+.vp:active { background: rgba(19, 25, 21, 0.92); }
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 .flash.go { animation: flash 0.5s ease-out; }
 @keyframes flash { 0% { opacity: 0.9; } 100% { opacity: 0; } }
