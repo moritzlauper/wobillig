@@ -115,7 +115,7 @@ function buildTable() {
   tableBody.addShape(new CANNON.Plane());
   tableBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
   world.addBody(tableBody);
-  setPlatter('marmor');
+  setPlatter('brett');
 }
 function setPlatter(id) {
   if (platter && platter.id === id) return;
@@ -1323,7 +1323,7 @@ function restore(st, withCam = true) {
   const keep = undoStack.slice();
   clearAll();
   undoStack.length = 0; undoStack.push(...keep);
-  setPlatter(st.pl || 'marmor');
+  setPlatter(st.pl || 'brett');
   setBase(st.b);
   if (st.bs) {
     base.soak = st.bs[0] / 100; base.crush = st.bs[1] / 100; base.burn = st.bs[2] / 100; base.lastDrink = st.bs[3]; base.glaze = (st.bs[4] || 0) / 100;

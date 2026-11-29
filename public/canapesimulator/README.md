@@ -7,7 +7,7 @@ Die Seite liegt unter `public/canapesimulator/`. Vite kopiert den Ordner unverä
 ## Funktionen
 
 - **Unterlagen:** Toast-Dreieck (Standard), Baguette, Blini, Cracker, Canapébrot, Pumpernickel, Gurkenscheibe.
-- **Platten:** Marmorplatte, Holzbrett, Teller (mit Rand, an dem Beläge liegen bleiben), Schieferplatte. Die Platte steht auf einem gedeckten Tisch in einem Raum mit Fenster, Lampe, Geschirr, Weinflasche, Gläsern, Olivenschale und Kerze.
+- **Platten:** Holzbrett (Standard), Marmorplatte, Teller (mit Rand, an dem Beläge liegen bleiben), Schieferplatte. Die Platte steht auf einem gedeckten Tisch in einem Raum mit Fenster, Lampe, Geschirr, Weinflasche, Gläsern, Olivenschale und Kerze.
 - **Aufstriche:** zehn Sorten, mit dem Messer gestrichen. Jeder Strich trägt mehr auf, bis zu gut einem Zentimeter; Beläge liegen auf dem Hügel.
 - **Gelee:** gedrückt halten giesst Aspik über Brot, Aufstrich und alles, was auf dem Canapé liegt. Eine durchsichtige, glänzende Bernstein-Schicht umhüllt danach Brot und Beläge.
 - **Beläge:** 30 Zutaten von Rauchlachs bis Blattgold, dazu Essiggurke, Rote Zwiebel und das Spiessli.
