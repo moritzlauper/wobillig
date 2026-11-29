@@ -72,7 +72,7 @@ export function canvas(w, h = w) { const c = document.createElement('canvas'); c
 export function tex(c, { repeat = 0, srgb = true } = {}) {
   const t = new THREE.CanvasTexture(c);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = 16;
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat); }
   return t;
 }
@@ -146,7 +146,7 @@ export function baseTopTexture(kind, pts) {
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   for (const [x, y] of pts) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
   const w = maxX - minX, d = maxY - minY;
-  const size = 512;
+  const size = 768;
   const W = size, H = Math.round(size * d / w);
   // Umriss vereinfachen fuer schnellere Abstandsberechnung
   const step = Math.max(1, Math.floor(pts.length / 40));
@@ -273,9 +273,9 @@ function cucumberPixel(r, a, o) {
   c = mix(c, [196, 214, 150], (0.5 + 0.5 * Math.sin(a * 60 + n * 3)) * 0.08);
   set(o, c); o[4] = 0.5;
 }
-export const cucumberTexture = () => circular(256, (r, a, x, y, o) => cucumberPixel(r, a, o));
+export const cucumberTexture = () => circular(512, (r, a, x, y, o) => cucumberPixel(r, a, o), true);
 
-export const eggTexture = () => circular(256, (r, a, x, y, o) => {
+export const eggTexture = () => circular(512, (r, a, x, y, o) => {
   const n = fbm(x * 5 + 3, y * 5, 4);
   const yolkR = 0.5 + (fbm(Math.cos(a) * 1.5, Math.sin(a) * 1.5, 2) - 0.5) * 0.12;
   if (r < yolkR) {
@@ -288,30 +288,33 @@ export const eggTexture = () => circular(256, (r, a, x, y, o) => {
     c = mix(c, [240, 238, 232], n * 0.4);
     set(o, c); o[4] = 0.5;
   }
-});
+}, true);
 
-export const radishTexture = () => circular(256, (r, a, x, y, o) => {
+export const radishTexture = () => circular(512, (r, a, x, y, o) => {
   const n = fbm(x * 4, y * 4, 3);
   const rim = 0.93 + (vnoise(a * 6 + 20, 1) - 0.5) * 0.03;
   if (r > rim) { set(o, mix([198, 26, 92], [160, 18, 70], n)); return; }
   let c = mix([252, 249, 249], [244, 238, 240], n);
   c = mix(c, [240, 150, 196], smooth(0.62, rim, r) * (0.55 + 0.4 * vnoise(a * 9, 3)));
-  c = mix(c, [236, 228, 232], (0.5 + 0.5 * Math.sin(a * 90 + n * 4)) * 0.18 * r);
-  set(o, c);
-});
+  const fib = 0.5 + 0.5 * Math.sin(a * 90 + n * 4);
+  c = mix(c, [236, 228, 232], fib * 0.18 * r);
+  set(o, c); o[4] = 0.5 + fib * 0.12 * r;
+}, true);
 
-export const salamiTexture = () => circular(256, (r, a, x, y, o) => {
+export const salamiTexture = () => circular(512, (r, a, x, y, o) => {
   if (r > 0.95) { set(o, mix([214, 204, 196], [170, 150, 140], fbm(a * 4, 2, 2))); return; }
   const n = fbm(x * 6, y * 6, 4);
   let c = mix([168, 42, 48], [118, 24, 32], n);
   const f = worley(x * 7 + 50, y * 7); const id = WORLEY_ID;
-  if (id > 0.45) c = mix(c, [244, 222, 214], smooth(0.32, 0.2, f));
+  const fat = id > 0.45 ? smooth(0.32, 0.2, f) : 0;
+  c = mix(c, [244, 222, 214], fat);
   const p = worley(x * 13 + 9, y * 13);
-  if (WORLEY_ID > 0.9) c = mix(c, [30, 20, 18], smooth(0.12, 0.05, p));
-  set(o, c);
-});
+  const pep = WORLEY_ID > 0.9 ? smooth(0.12, 0.05, p) : 0;
+  c = mix(c, [30, 20, 18], pep);
+  set(o, c); o[4] = 0.45 + fat * 0.2 + n * 0.15 - pep * 0.2;
+}, true);
 
-export const lemonTexture = () => circular(256, (r, a, x, y, o) => {
+export const lemonTexture = () => circular(512, (r, a, x, y, o) => {
   if (r > 0.92) { set(o, mix([246, 204, 40], [226, 176, 20], fbm(a * 8, r * 4, 2))); return; }
   if (r > 0.86) { set(o, [250, 244, 214]); return; }
   if (r < 0.1) { set(o, [248, 240, 206]); return; }
@@ -319,11 +322,12 @@ export const lemonTexture = () => circular(256, (r, a, x, y, o) => {
   const wall = Math.min(sa, 1 - sa) * r * 6;
   const ves = worley(r * 18, sa * 4 + Math.floor((a / (Math.PI * 2)) * seg) * 7);
   let c = mix([250, 226, 96], [240, 206, 64], ves);
-  c = mix(c, [252, 246, 214], smooth(0.12, 0.03, wall));
-  set(o, c);
-});
+  const wl = smooth(0.12, 0.03, wall);
+  c = mix(c, [252, 246, 214], wl);
+  set(o, c); o[4] = 0.4 + wl * 0.35 + (1 - ves) * 0.15;
+}, true);
 
-export const tomatoTexture = () => circular(256, (r, a, x, y, o) => {
+export const tomatoTexture = () => circular(512, (r, a, x, y, o) => {
   const n = fbm(x * 4, y * 4, 3);
   if (r > 0.8) { set(o, mix([216, 44, 30], [190, 30, 20], n)); return; }
   const k = Math.round(a / (Math.PI * 2 / 3));
@@ -335,7 +339,7 @@ export const tomatoTexture = () => circular(256, (r, a, x, y, o) => {
   set(o, c);
 });
 
-export const figTexture = () => circular(256, (r, a, x, y, o) => {
+export const figTexture = () => circular(512, (r, a, x, y, o) => {
   const n = fbm(x * 5, y * 5, 3);
   if (r > 0.93) { set(o, mix([96, 44, 78], [70, 30, 56], n)); return; }
   if (r > 0.78) { set(o, mix([232, 222, 186], [216, 200, 160], n)); return; }
@@ -351,7 +355,7 @@ function blob(u, v, seed, sx = 0.47, sy = 0.44, wob = 0.25) {
   const dx = (u - 0.5) / sx, dy = (v - 0.5) / sy;
   return Math.hypot(dx, dy) + (fbm(u * 3 + seed, v * 3, 3) - 0.5) * wob;
 }
-export const salmonTexture = (seed = 0) => paint(256, 192, (u, v, o) => {
+export const salmonTexture = (seed = 0) => paint(512, 384, (u, v, o) => {
   const b = blob(u, v, seed);
   if (b > 1) { set(o, [240, 130, 80], 0); return; }
   const n = fbm(u * 4 + seed, v * 4, 3);
@@ -361,7 +365,7 @@ export const salmonTexture = (seed = 0) => paint(256, 192, (u, v, o) => {
   c = mix(c, [156, 96, 88], smooth(0.8, 1, b) * smooth(0.55, 0.9, v) * 0.7);
   set(o, c, 255);
 });
-export const hamTexture = (seed = 0) => paint(256, 192, (u, v, o) => {
+export const hamTexture = (seed = 0) => paint(512, 384, (u, v, o) => {
   const b = blob(u, v, seed, 0.47, 0.45, 0.35);
   if (b > 1) { set(o, [190, 60, 70], 0); return; }
   const n = fbm(u * 5 + seed, v * 5, 4);
@@ -373,7 +377,7 @@ export const hamTexture = (seed = 0) => paint(256, 192, (u, v, o) => {
 });
 
 // ---------- kleine Flaechen ----------
-export const emmentalerTexture = () => paint(128, 128, (u, v, o) => {
+export const emmentalerTexture = () => paint(256, 256, (u, v, o) => {
   const n = fbm(u * 6, v * 6, 3);
   let c = mix([246, 220, 128], [236, 204, 104], n);
   const h1 = Math.hypot(u - 0.32, v - 0.4), h2 = Math.hypot(u - 0.74, v - 0.72);
@@ -381,7 +385,7 @@ export const emmentalerTexture = () => paint(128, 128, (u, v, o) => {
   if (hole < 1) c = mix([214, 176, 76], [240, 212, 120], hole * hole);
   set(o, c);
 });
-export const rindTexture = () => paint(128, 128, (u, v, o) => {
+export const rindTexture = () => paint(256, 256, (u, v, o) => {
   const n = fbm(u * 10, v * 10, 4);
   set(o, mix([248, 246, 238], [222, 216, 196], smooth(0.45, 0.75, n)));
 });
@@ -389,7 +393,7 @@ export const goldTexture = () => paint(128, 128, (u, v, o) => {
   const n = fbm(u * 8, v * 8, 4);
   set(o, mix([255, 226, 140], [210, 160, 60], n));
 });
-export const nutTexture = () => paint(128, 128, (u, v, o) => {
+export const nutTexture = () => paint(256, 256, (u, v, o) => {
   const n = fbm(u * 7, v * 7, 4);
   const vein = Math.pow(1 - Math.abs(Math.sin((u * 6 + n * 4) * Math.PI)), 6);
   set(o, mix(mix([150, 98, 52], [118, 72, 36], n), [86, 52, 26], vein * 0.6));

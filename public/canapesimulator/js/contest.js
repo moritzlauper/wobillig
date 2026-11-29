@@ -122,6 +122,58 @@ export class Contest {
   }
 }
 
+// Wettbewerb über die eigene API-Route von wobillig.ch (/api/canape). Die Person erkennt der Server am Browser-Cookie.
+export class ApiContest {
+  constructor(data) {
+    this.listeners = new Set(); this.needsName = true; this.canWrite = true; this.me = 'ich';
+    this.apply(data);
+  }
+  static async connect() {
+    try {
+      const r = await fetch('/api/canape', { credentials: 'same-origin', headers: { accept: 'application/json' } });
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (!d || !d.enabled) return null;
+      const k = new ApiContest(d);
+      setInterval(() => { if (document.visibilityState === 'visible') k.refresh(); }, 30000);
+      return k;
+    } catch { return null; }
+  }
+  apply(d) {
+    this.serverRound = d.round;
+    this.list = d.entries || [];
+    this.hall = (d.hall || []).map((h) => ({ ...h, author: 'ruhm-' + h.round }));
+    this.names = {};
+    for (const e of this.list) this.names[e.id] = e.name;
+    for (const h of this.hall) this.names[h.author] = h.name;
+  }
+  async refresh() {
+    try { const r = await fetch('/api/canape', { credentials: 'same-origin' }); if (r.ok) { this.apply(await r.json()); this.emit(); } } catch { /* später nochmals */ }
+  }
+  on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
+  emit() { for (const f of this.listeners) f(this); }
+  get round() { return this.serverRound; }
+  name(id) { const e = this.list.find((x) => x.id === id); return e?.mine ? 'Du' : (this.names[id] || 'Anonym'); }
+  entries() { return this.list.map((e) => ({ ...e, author: e.id })).sort((a, b) => a.ts - b.ts); }
+  ranking() { return this.entries().sort((a, b) => b.score - a.score || b.likes - a.likes || a.ts - b.ts); }
+  deck() { return this.entries().filter((e) => !e.mine && e.myVote == null); }
+  mine() { return this.list.find((e) => e.mine) || null; }
+  async post(body) {
+    const r = await fetch('/api/canape', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.error || 'Fehler'), { code: d.code || String(r.status), serverMessage: d.error });
+    this.apply(d); this.emit();
+    return d;
+  }
+  vote(author, val) {
+    const e = this.list.find((x) => x.id === author);
+    if (e) e.myVote = val;
+    this.emit();
+    return this.post({ action: 'vote', entry: author, value: val });
+  }
+  submit(entry) { return this.post({ action: 'submit', ...entry }); }
+}
+
 // ---------- Oberfläche ----------
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
@@ -146,7 +198,7 @@ export function mountContestUI(root, { getContest, openCode, toast }) {
     head.textContent = `${roundLabel(r)} · endet in ${untilText(roundEnd(r) - Date.now())}`;
     const mine = k.mine(), rank = k.ranking();
     if (k.canWrite === false) status.textContent = 'Du kannst zuschauen. Abstimmen und Einreichen dürfen nur Personen mit Bearbeitungsrechten.';
-    else if (mine) { const me = rank.find((e) => e.author === k.me); status.textContent = `Dein Canapé ist dabei: ${me?.likes || 0}-mal lecker, ${me?.nopes || 0}-mal nein.`; }
+    else if (mine) { const me = rank.find((e) => e.author === k.me || e.mine); status.textContent = `Dein Canapé ist dabei: ${me?.likes || 0}-mal lecker, ${me?.nopes || 0}-mal nein.`; }
     else status.textContent = 'Du hast in dieser Runde noch nichts eingereicht. Belege ein Canapé, drück auf den roten Knopf und reiche das Foto ein.';
     renderDeck(k);
     rankEl.innerHTML = '';

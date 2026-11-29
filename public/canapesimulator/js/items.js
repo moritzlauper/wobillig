@@ -241,25 +241,38 @@ export function buildBase(def) {
 }
 
 // ---------- Beläge ----------
+const P = (o) => new THREE.MeshPhysicalMaterial(o);
 function slice(id, r, h, capFn, side, opt = {}) {
   const mats = once('mat:' + id, () => {
-    const cap = M({ map: T.tex(capFn()), roughness: opt.rough ?? 0.55 });
-    const s = M({ color: rgb(side), roughness: opt.rough ?? 0.55 });
+    const t = capFn(), color = t.color || t;
+    const common = { roughness: opt.rough ?? 0.55, clearcoat: opt.clear ?? 0, clearcoatRoughness: 0.3 };
+    const cap = P({ ...common, map: T.tex(color), bumpMap: t.bump ? T.tex(t.bump, { srgb: false }) : null, bumpScale: 1.2 });
+    const s = P({ ...common, color: rgb(side) });
     return [s, cap, cap];
   });
-  const obj = mesh(new THREE.CylinderGeometry(r, r, h, 36), mats);
+  // leicht unregelmässiger Schnitt statt perfekter Kreis
+  const geo = new THREE.CylinderGeometry(r, r, h, 72, 1);
+  const pos = geo.attributes.position, wob = (opt.seed ?? 0) * 7.1;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i), rr = Math.hypot(x, z);
+    if (rr < 1e-4) continue;
+    const a = Math.atan2(z, x), k = 1 + (T.vnoise(Math.cos(a) * 1.6 + wob, Math.sin(a) * 1.6) - 0.5) * 0.06;
+    pos.setX(i, x * k); pos.setZ(i, z * k);
+  }
+  geo.computeVertexNormals();
+  const obj = mesh(geo, mats);
   return { obj, shapes: [{ s: new CANNON.Cylinder(r, r, h, 12) }], h: h / 2 };
 }
 function sphereish(id, r, scale, color, opt = {}) {
-  const mat = once('mat:' + id, () => M({ color: rgb(color), roughness: opt.rough ?? 0.4, map: opt.map ? opt.map() : null }));
-  const g = new THREE.SphereGeometry(r, 24, 16); g.scale(...scale);
+  const mat = once('mat:' + id, () => P({ color: rgb(color), roughness: opt.rough ?? 0.4, map: opt.map ? opt.map() : null, clearcoat: opt.clear ?? 0.4, clearcoatRoughness: 0.2 }));
+  const g = new THREE.SphereGeometry(r, 48, 32); g.scale(...scale);
   return mesh(g, mat);
 }
 function folded(id, w, d, amp, texFn, seed) {
   const r = T.makeRng(seed);
   const variant = Math.floor(r() * 3);
-  const mat = once(`mat:${id}:${variant}`, () => M({ map: T.tex(texFn(variant * 5.3)), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.5 }));
-  const g = new THREE.PlaneGeometry(w, d, 30, 20); g.rotateX(-Math.PI / 2);
+  const mat = once(`mat:${id}:${variant}`, () => P({ map: T.tex(texFn(variant * 5.3)), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.35, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color(1, 0.85, 0.8) }));
+  const g = new THREE.PlaneGeometry(w, d, 64, 44); g.rotateX(-Math.PI / 2);
   const pos = g.attributes.position, ph = r() * 6, ph2 = r() * 6;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
@@ -291,7 +304,7 @@ export const TOPPINGS = [
   } },
   { id: 'salami', name: 'Salami', cat: 'Fisch & Fleisch', build(seed) {
     const s = 0.92 + T.makeRng(seed)() * 0.16;
-    return { ...slice('salami', 1.4 * s, 0.16, T.salamiTexture, [150, 70, 64], { rough: 0.5 }), mass: 0.35 };
+    return { ...slice('salami', 1.4 * s, 0.16, T.salamiTexture, [150, 70, 64], { rough: 0.45, clear: 0.25, seed }), mass: 0.35 };
   } },
   { id: 'crevette', name: 'Crevette', cat: 'Fisch & Fleisch', build(seed) {
     const r = T.makeRng(seed), s = 0.9 + r() * 0.2;
@@ -325,8 +338,8 @@ export const TOPPINGS = [
   } },
   { id: 'kaviar', name: 'Kaviar', cat: 'Fisch & Fleisch', build(seed) {
     const r = T.makeRng(seed);
-    const mat = once('mat:kaviar', () => M({ color: rgb([28, 26, 24]), roughness: 0.12, metalness: 0.1 }));
-    const geo = once('geo:kaviar', () => new THREE.SphereGeometry(0.1, 10, 8));
+    const mat = once('mat:kaviar', () => P({ color: rgb([28, 26, 24]), roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }));
+    const geo = once('geo:kaviar', () => new THREE.SphereGeometry(0.1, 16, 12));
     const N = 64, im = new THREE.InstancedMesh(geo, mat, N), dummy = new THREE.Object3D(), R = 0.72;
     for (let i = 0; i < N; i++) {
       const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R;
@@ -341,23 +354,23 @@ export const TOPPINGS = [
   // Gemüse & Obst
   { id: 'gurke', name: 'Gurke', cat: 'Gemüse & Obst', build(seed) {
     const s = 0.92 + T.makeRng(seed)() * 0.16;
-    return { ...slice('gurke', 1.25 * s, 0.28, T.cucumberTexture, [40, 76, 32], { rough: 0.35 }), mass: 0.35 };
+    return { ...slice('gurke', 1.25 * s, 0.28, T.cucumberTexture, [40, 76, 32], { rough: 0.35, clear: 0.6, seed }), mass: 0.35 };
   } },
   { id: 'radieschen', name: 'Radieschen', cat: 'Gemüse & Obst', build(seed) {
     const s = 0.9 + T.makeRng(seed)() * 0.2;
-    return { ...slice('radieschen', 0.95 * s, 0.2, T.radishTexture, [196, 28, 92], { rough: 0.4 }), mass: 0.15 };
+    return { ...slice('radieschen', 0.95 * s, 0.2, T.radishTexture, [196, 28, 92], { rough: 0.38, clear: 0.5, seed }), mass: 0.15 };
   } },
   { id: 'ei', name: 'Eischeibe', cat: 'Gemüse & Obst', build(seed) {
     const s = 0.94 + T.makeRng(seed)() * 0.12;
-    return { ...slice('ei', 1.2 * s, 0.4, T.eggTexture, [246, 244, 236], { rough: 0.45 }), mass: 0.35 };
+    return { ...slice('ei', 1.2 * s, 0.4, T.eggTexture, [246, 244, 236], { rough: 0.42, clear: 0.2, seed }), mass: 0.35 };
   } },
   { id: 'tomate', name: 'Cherrytomate', cat: 'Gemüse & Obst', build(seed) {
     const r = 0.78 * (0.9 + T.makeRng(seed)() * 0.2);
-    const mats = once('mat:tomate', () => [M({ color: rgb([208, 34, 22]), roughness: 0.22 }), M({ map: T.tex(T.tomatoTexture()), roughness: 0.3 })]);
+    const mats = once('mat:tomate', () => [P({ color: rgb([208, 34, 22]), roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.12 }), P({ map: T.tex(T.tomatoTexture()), roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.15 })]);
     const g = new THREE.Group();
-    const dome = new THREE.SphereGeometry(r, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2); dome.rotateX(Math.PI);
+    const dome = new THREE.SphereGeometry(r, 56, 24, 0, Math.PI * 2, 0, Math.PI / 2); dome.rotateX(Math.PI);
     const dm = mesh(dome, mats[0]); dm.position.y = r / 2;
-    const face = new THREE.CircleGeometry(r, 36); face.rotateX(-Math.PI / 2);
+    const face = new THREE.CircleGeometry(r, 64); face.rotateX(-Math.PI / 2);
     const fm = mesh(face, mats[1]); fm.position.y = r / 2 + 0.002;
     g.add(dm, fm);
     return { obj: g, shapes: [{ s: new CANNON.Cylinder(r, r * 0.5, r, 12) }], mass: 0.15, h: r / 2 };
@@ -377,7 +390,7 @@ export const TOPPINGS = [
   { id: 'kapern', name: 'Kapern', cat: 'Gemüse & Obst', count: 6, scatter: 0.75, build(seed) {
     const s = 0.85 + T.makeRng(seed)() * 0.3;
     const obj = sphereish('kapern', 0.15 * s, [1, 0.85, 1.15], [108, 120, 60], { rough: 0.55, map: () => T.tex(T.noiseColorTexture([120, 132, 66], [84, 96, 44], 10)) });
-    return { obj, shapes: [{ s: new CANNON.Sphere(0.15 * s) }], mass: 0.02, h: 0.14, round: true };
+    return { obj, shapes: [{ s: new CANNON.Box(V(0.15 * s, 0.125 * s, 0.17 * s)) }], mass: 0.03, h: 0.13 * s };
   } },
   { id: 'spargel', name: 'Spargelspitze', cat: 'Gemüse & Obst', build(seed) {
     const s = 0.9 + T.makeRng(seed)() * 0.2;
@@ -403,7 +416,7 @@ export const TOPPINGS = [
   } },
   { id: 'zitrone', name: 'Zitrone', cat: 'Gemüse & Obst', build(seed) {
     const s = 0.92 + T.makeRng(seed)() * 0.16;
-    return { ...slice('zitrone', 1.2 * s, 0.22, T.lemonTexture, [240, 196, 32], { rough: 0.4 }), mass: 0.25 };
+    return { ...slice('zitrone', 1.2 * s, 0.22, T.lemonTexture, [240, 196, 32], { rough: 0.35, clear: 0.7, seed }), mass: 0.25 };
   } },
   { id: 'traube', name: 'Traube', cat: 'Gemüse & Obst', build(seed) {
     const red = T.makeRng(seed)() > 0.5;
@@ -422,9 +435,9 @@ export const TOPPINGS = [
     return { obj: g, shapes: [{ s: new CANNON.Cylinder(r, r * 0.55, r * 0.85, 12) }], mass: 0.2, h: r * 0.42 };
   } },
   { id: 'granatapfel', name: 'Granatapfel', cat: 'Gemüse & Obst', count: 8, scatter: 0.65, build() {
-    const mat = once('mat:granat', () => M({ color: rgb([178, 14, 40]), roughness: 0.12, emissive: rgb([70, 0, 12]) }));
-    const geo = once('geo:granat', () => { const g = new THREE.SphereGeometry(0.13, 12, 10); g.scale(1, 0.85, 1.35); return g; });
-    return { obj: mesh(geo, mat), shapes: [{ s: new CANNON.Sphere(0.13) }], mass: 0.01, h: 0.12, round: true };
+    const mat = once('mat:granat', () => P({ color: rgb([178, 14, 40]), roughness: 0.1, emissive: rgb([60, 0, 10]), clearcoat: 1, clearcoatRoughness: 0.05 }));
+    const geo = once('geo:granat', () => { const g = new THREE.SphereGeometry(0.13, 20, 14); g.scale(1, 0.85, 1.35); return g; });
+    return { obj: mesh(geo, mat), shapes: [{ s: new CANNON.Box(V(0.13, 0.11, 0.17)) }], mass: 0.02, h: 0.11 };
   } },
   // Käse & Nüsse
   { id: 'kaese', name: 'Emmentaler', cat: 'Käse & Nüsse', build(seed) {

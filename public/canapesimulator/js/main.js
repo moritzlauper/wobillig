@@ -7,7 +7,7 @@ import { DRINKS, makeVessel, makePourRig, makeStream, makeHammer, makeTorch, Par
 import { SETTINGS } from './settings.js';
 import * as S from './sound.js';
 import { encodeState, decodeState, loadCollection, saveToCollection, nextNumber, clearCollection, formatWhen } from './share.js';
-import { Contest, mountContestUI, roundEnd, roundLabel } from './contest.js';
+import { Contest, ApiContest, mountContestUI, roundEnd, roundLabel } from './contest.js';
 
 const $ = (s) => document.querySelector(s);
 const canvas = $('#scene'), stage = $('#stage');
@@ -37,7 +37,7 @@ const hemi = new THREE.HemisphereLight();
 const sun = new THREE.DirectionalLight();
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 2, far: 70 });
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 2, far: 70 });
 sun.shadow.bias = -0.0003;
 sun.shadow.normalBias = 0.015;
 const fill = new THREE.DirectionalLight();
@@ -57,13 +57,30 @@ applyLook(DEFAULT_LOOK);
 const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -320, 0) });
 world.broadphase = new CANNON.SAPBroadphase(world);
 world.allowSleep = true;
-world.solver.iterations = 14;
+world.solver.iterations = 20;
 world.defaultContactMaterial.friction = 0.7;
 world.defaultContactMaterial.restitution = 0.03;
 const itemMat = new CANNON.Material('belag'), baseMat = new CANNON.Material('brot'), slickMat = new CANNON.Material('matsch');
 world.addContactMaterial(new CANNON.ContactMaterial(itemMat, baseMat, { friction: 0.75, restitution: 0.02 }));
 world.addContactMaterial(new CANNON.ContactMaterial(itemMat, slickMat, { friction: 0.04, restitution: 0 }));
 world.addContactMaterial(new CANNON.ContactMaterial(itemMat, itemMat, { friction: 0.65, restitution: 0.03 }));
+// Gestapelte dünne Teile zittern sonst endlos und halten sich gegenseitig wach.
+// Langsame Restbewegung wird weggedämpft; wer frei fällt oder rutscht, ist schnell genug und bleibt unberührt.
+world.addEventListener('postStep', () => {
+  for (const b of world.bodies) {
+    if (b.type !== CANNON.Body.DYNAMIC || b.sleepState === CANNON.Body.SLEEPING) continue;
+    if (b.velocity.lengthSquared() < 25 && b.angularVelocity.lengthSquared() < 4) {
+      b.velocity.scale(0.8, b.velocity);
+      b.angularVelocity.scale(0.8, b.angularVelocity);
+    }
+    // Winzige Teile (Granatapfel, Kapern, Krümel) dürfen pro Schritt nicht weiter fallen, als sie dick sind.
+    const it = b.item;
+    if (it && it.rad < 0.35) {
+      const v2 = b.velocity.lengthSquared();
+      if (v2 > 900) b.velocity.scale(30 / Math.sqrt(v2), b.velocity);
+    }
+  }
+});
 
 const SLAB = { w: 34, d: 26, h: 1.6 };
 let slabMesh, tableMesh;
@@ -236,7 +253,7 @@ function addBody(it, pos, quat) {
   for (const sh of it.shapes) body.addShape(sh.s, sh.o, sh.q);
   body.position.set(pos.x, pos.y, pos.z);
   body.quaternion.set(quat.x, quat.y, quat.z, quat.w);
-  body.sleepSpeedLimit = 1.2; body.sleepTimeLimit = 0.35;
+  body.sleepSpeedLimit = 3; body.sleepTimeLimit = 0.4;
   body.addEventListener('collide', onCollide);
   body.item = it;
   world.addBody(body);
@@ -551,7 +568,7 @@ function quickDrop(idx) {
     const it = createItem(idx, Math.floor(Math.random() * 1e6));
     const aa = Math.random() * Math.PI * 2, dd = n > 1 ? Math.sqrt(Math.random()) * def.scatter : 0;
     const px = x + Math.cos(aa) * dd, pz = z + Math.sin(aa) * dd;
-    addBody(it, new THREE.Vector3(px, surfaceY(px, pz) + it.h + 2.2 + k * 0.15, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.random() * Math.PI * 2, 0)));
+    addBody(it, new THREE.Vector3(px, surfaceY(px, pz) + it.h + (n > 1 ? 1.0 : 2.2) + k * 0.12, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.random() * Math.PI * 2, 0)));
   }
 }
 
@@ -768,11 +785,12 @@ canvas.addEventListener('pointerdown', (e) => {
     endPour(); endTorch();
     orbit = null;
     const [a, b] = [...pointers.values()];
-    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: cam.zoom };
+    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: cam.zoom, ang: Math.atan2(b.y - a.y, b.x - a.x), my: (a.y + b.y) / 2, az: cam.az, pol: cam.pol };
     return;
   }
   if (hold || !base) return;
-  if (!photo) {
+  const forceOrbit = e.pointerType === 'mouse' && (e.button === 1 || e.button === 2 || e.shiftKey);
+  if (!photo && !forceOrbit) {
     if (mode.kind === 'spread') {
       const sh = spreadHit(e);
       if (sh && sh.near) {
@@ -817,6 +835,10 @@ canvas.addEventListener('pointermove', (e) => {
   if (pinch && pointers.size === 2) {
     const [a, b] = [...pointers.values()];
     cam.zoom = THREE.MathUtils.clamp(pinch.zoom * (pinch.d / Math.max(10, Math.hypot(a.x - b.x, a.y - b.y))), 0.45, 2.6);
+    let da = Math.atan2(b.y - a.y, b.x - a.x) - pinch.ang;
+    da = Math.atan2(Math.sin(da), Math.cos(da));
+    cam.az = pinch.az - da;
+    cam.pol = THREE.MathUtils.clamp(pinch.pol + ((a.y + b.y) / 2 - pinch.my) * 0.006, 0.02, 1.45);
     return;
   }
   if (painting && e.pointerId === painting.id) {
@@ -833,7 +855,7 @@ canvas.addEventListener('pointermove', (e) => {
   }
   if (orbit && e.pointerId === orbit.id) {
     cam.az = orbit.az - (e.clientX - orbit.x) * 0.008;
-    cam.pol = THREE.MathUtils.clamp(orbit.pol + (e.clientY - orbit.y) * 0.006, 0.02, 1.25);
+    cam.pol = THREE.MathUtils.clamp(orbit.pol + (e.clientY - orbit.y) * 0.006, 0.02, 1.45);
     return;
   }
   if (e.pointerType === 'mouse' && !hold && !photo) hover(e);
@@ -880,8 +902,16 @@ canvas.addEventListener('pointerleave', (e) => {
   if (!torch) torchObj.visible = false;
   if (!pour) rigs.forEach((r) => (r.visible = false));
 });
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+function turnHeld(step) {
+  if (!hold) return false;
+  const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), step);
+  for (const l of hold.list) l.quat.premultiply(q);
+  return true;
+}
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
+  if (turnHeld(Math.sign(e.deltaY) * Math.PI / 12)) return;
   cam.zoom = THREE.MathUtils.clamp(cam.zoom * Math.exp(e.deltaY * 0.0012), 0.45, 2.6);
 }, { passive: false });
 
@@ -1057,6 +1087,7 @@ function hint(msg) { const h = $('#hint'); h.textContent = msg; h.hidden = !msg;
 
 window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); }
+  if ((e.key === 'r' || e.key === 'R') && hold) turnHeld(Math.PI / 8);
   if (e.key === 'Escape') { if (hold) endHold(e, true); else if (photo && !document.querySelector('dialog[open]')) exitPhoto(); else if (mode.kind) setMode(null); }
 });
 
@@ -1308,27 +1339,35 @@ $('#btn-fresh').addEventListener('click', () => { $('#serveDialog').close(); exi
 let contest = null;
 const contestUI = mountContestUI($('#contestDialog'), { getContest: () => contest, openCode, toast });
 function syncSubmit() {
-  const btn = $('#btn-submit'), note = $('#submitNote');
+  const btn = $('#btn-submit'), note = $('#submitNote'), name = $('#submitName');
   btn.hidden = !contest || contest.canWrite === false; note.textContent = '';
+  name.hidden = btn.hidden || !contest?.needsName;
+  if (!name.value) { try { name.value = localStorage.getItem('canape.name') || ''; } catch { /* egal */ } }
   if (!contest) return;
   const mine = contest.mine();
   btn.disabled = !!mine;
+  name.hidden = name.hidden || !!mine;
   if (mine) note.textContent = `Du hast in ${roundLabel(contest.round)} schon eingereicht. Die nächste Runde beginnt ${formatWhen(roundEnd(contest.round))}.`;
 }
 $('#btn-submit').addEventListener('click', async () => {
   if (!contest || !lastServe) return;
   const btn = $('#btn-submit'); btn.disabled = true;
   try {
-    await contest.submit({ photo: lastServe.contestPhoto, code: lastServe.code, verdict: lastServe.verdict, setting: lastServe.setting });
+    const name = $('#submitName').value.trim().slice(0, 24);
+    try { localStorage.setItem('canape.name', name); } catch { /* egal */ }
+    await contest.submit({ photo: lastServe.contestPhoto, code: lastServe.code, verdict: lastServe.verdict, setting: lastServe.setting, name });
+    $('#submitName').hidden = true;
     $('#submitNote').textContent = `Eingereicht für ${roundLabel(contest.round)}. Jetzt sind die anderen am Wischen.`;
   } catch (e) {
     if (e.code === 'already') syncSubmit();
     else if (e.code === 'quota_exceeded') { $('#submitNote').textContent = 'Der Speicher ist voll. Das Einreichen ging nicht.'; btn.disabled = false; }
+    else if (e.serverMessage) { $('#submitNote').textContent = e.serverMessage; btn.disabled = e.code === 'limit' || e.code === 'full'; }
     else { $('#submitNote').textContent = 'Das Einreichen hat nicht geklappt. Versuch es gleich nochmal.'; btn.disabled = false; }
   }
 });
 let contestTimer = 0;
 $('#btn-contest').addEventListener('click', () => {
+  contest?.refresh?.();
   contestUI.render();
   $('#contestDialog').showModal();
   clearInterval(contestTimer);
@@ -1415,7 +1454,7 @@ async function start() {
     get base() { return base; }, get contest() { return contest; },
     setMode, setSetting: (id) => { const c = applySetting(id); cam.pol = c.pol; },
   };
-  Contest.connect().then((k) => {
+  Contest.connect().then((k) => k || ApiContest.connect()).then((k) => {
     contest = k;
     if (k) k.on(() => { contestUI.render(); if ($('#serveDialog').open) syncSubmit(); });
     contestUI.render();

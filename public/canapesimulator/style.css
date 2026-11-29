@@ -238,6 +238,8 @@ body.tooling #scene { cursor: crosshair; }
   border: 0; border-radius: 999px; padding: 12px 22px;
   background: var(--tomato); color: #fff; font-family: var(--serif); font-size: 1.35rem; line-height: 1;
 }
+.namefield { width: min(100%, 320px); padding: 10px 12px; background: var(--panel); color: var(--cream); border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 0.95rem; margin-bottom: 6px; }
+.namefield:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .pill:disabled { background: var(--panel); color: var(--muted); cursor: default; }
 
 /* ---------- Wettbewerb ---------- */

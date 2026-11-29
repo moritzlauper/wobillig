@@ -21,9 +21,17 @@ Die Seite liegt unter `public/canapesimulator/`. Vite kopiert den Ordner unverä
 
 ## Wettbewerb
 
-Alle drei Tage startet eine Runde (Start: 28. November 2026, 00:00 Uhr Zürich). Jede Person reicht ein Canapé ein, die anderen wischen nach rechts (lecker) oder links (nein). Punkte = lecker minus nein. Nach Ablauf schreibt die erste Person, die vorbeischaut, den Sieger in die Ruhmeshalle.
+Alle drei Tage startet eine Runde (Start: 28. November 2026, 00:00 Uhr Zürich). Jede Person reicht ein Canapé ein, die anderen wischen nach rechts (lecker) oder links (nein). Punkte = lecker minus nein. Nach Ablauf schreibt die erste Anfrage, die vorbeikommt, den Sieger in die Ruhmeshalle.
 
-Der Wettbewerb braucht einen gemeinsamen Speicher und eine Kennung pro Person. `js/contest.js` nutzt dafür die Laufzeit von Claude-Artefakten (`window.claude.use('db')` und `use('user')`). Auf wobillig.ch gibt es diese Laufzeit nicht, dort zeigt der Wettbewerb einen Hinweis statt der Runde. Für einen Wettbewerb direkt auf wobillig.ch müsste `Contest` an einen eigenen Speicher angeschlossen werden, zum Beispiel an den bestehenden Vercel-Blob-Store über eine API-Route.
+Auf wobillig.ch läuft der Wettbewerb über `api/canape.ts` und `server/canape-contest.ts`:
+
+- Speicher: der private Vercel-Blob-Store (`BLOB_READ_WRITE_TOKEN`). Pro Runde eine Datei `canape/<production|development>/runde-<n>.json`, dazu `ruhmeshalle.json` und die Fotos unter `fotos/`. Schreiben mit ETag, wie bei der Sternebewertung.
+- Person: das signierte Cookie `wobillig-browser` (`server/browser-identity.ts`). Eine Einreichung pro Person und Runde, eine Stimme pro Person und Canapé. Höchstens drei Einreichungen pro Anschluss und Runde, IP-Adressen nur als HMAC.
+- Fotos: nur JPEG mit 420 × 420 Pixeln, wie sie der Simulator macht, höchstens 160 kB. Ausgeliefert über `/api/canape?photo=<runde>-<id>`.
+- Moderation: `DELETE /api/canape?round=<n>&entry=<id>` mit Basic Auth `admin:<MAP_REVIEW_PASSWORD>` blendet eine Einreichung aus.
+- `COMMUNITY_WRITES_PAUSED=true` pausiert auch den Wettbewerb.
+
+Im Claude-Artefakt nutzt `js/contest.js` stattdessen den Speicher der Artefakt-Laufzeit (`window.claude.use('db')`). Die Rundenlänge und der Start stehen an beiden Orten und müssen gleich bleiben.
 
 ## Aufbau
 
@@ -31,7 +39,7 @@ Der Wettbewerb braucht einen gemeinsamen Speicher und eine Kennung pro Person. `
 | --- | --- |
 | `index.html` | Seite, Dialoge, Import-Map für three.js und cannon-es (jsDelivr, feste Versionen) |
 | `style.css` | Gestaltung |
-| `js/main.js` | Szene, Physik, Werkzeuge, Rückgängig, Fotomodus, Sammlung |
+| `js/main.js` | Szene, Physik, Werkzeuge, Rückgängig, Fotomodus, Sammlung. Drehen: Ziehen auf der Platte, rechte Maustaste oder Shift, zwei Finger |
 | `js/items.js` | Unterlagen, Beläge, Spiessli und Messer als 3D-Objekte mit Physikformen |
 | `js/tools.js` | Getränke, Hammer, Brenner, Partikel |
 | `js/settings.js` | Kulissen fürs Präsentationsfoto |
