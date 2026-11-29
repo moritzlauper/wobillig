@@ -188,10 +188,12 @@ export class SpreadLayer {
     }
     this.map.needsUpdate = true; this.bump.needsUpdate = true;
   }
-  replay(strokes) {
+  // hook(i) läuft vor Strich i und einmal am Schluss: dort malt main.js Spuren in der richtigen Reihenfolge
+  replay(strokes, hook) {
     this.cctx.clearRect(0, 0, this.W, this.H); this.chctx.clearRect(0, 0, this.W, this.H);
     this.strokes = []; this.used = new Set();
     for (const st of strokes) {
+      hook?.(this.strokes.length);
       const c = { s: st.s, p: [], chunk: 0 };
       for (let i = 0; i < st.p.length; i += 2) {
         c.p.push(st.p[i], st.p[i + 1]);
@@ -200,9 +202,9 @@ export class SpreadLayer {
       this.commitChunk(c, true);
       this.strokes.push({ s: st.s, p: st.p.slice() }); this.used.add(st.s);
     }
+    hook?.(this.strokes.length, true);
     this.render();
   }
-  undo() { if (!this.strokes.length) return false; const s = this.strokes.slice(0, -1); this.replay(s); return true; }
   dispose() { this.mesh.geometry.dispose(); this.mesh.material.dispose(); this.map.dispose(); this.bump.dispose(); }
 }
 

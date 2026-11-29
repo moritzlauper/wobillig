@@ -53,6 +53,10 @@
   },
   "rewrites": [
     {
+      "source": "/canapesimulator",
+      "destination": "/canapesimulator/index.html"
+    },
+    {
       "source": "/impressum",
       "destination": "/impressum/index.html"
     },
@@ -459,6 +463,11 @@
   ],
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/canapesimulator/index.html",
+      "destination": "/canapesimulator",
+      "permanent": true
+    },
     {
       "source": "/impressum/index.html",
       "destination": "/impressum",

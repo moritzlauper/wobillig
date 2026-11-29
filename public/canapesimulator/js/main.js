@@ -214,12 +214,13 @@ function paintFx(f) {
   drawFx(L.cctx, f, px, py, k, true);
   L.render();
 }
-function addFx(f) { fx.push(f); paintFx(f); }
-function reapplySpreadFx() {
-  if (!fx.length) return;
+// f[6] = Anzahl Striche beim Entstehen der Spur. Spätere Striche decken die Spur zu.
+function addFx(f) { if (f[6] === undefined) f[6] = base.spread.strokes.length; fx.push(f); paintFx(f); }
+function spreadFxHook(i, last) {
   const L = base.spread;
-  for (const f of fx) { const [px, py, k] = worldToPx(f[1], f[2]); drawFx(L.cctx, f, px, py, k, true); }
-  L.render();
+  for (const f of fx) {
+    if (f[6] === i || (last && f[6] > i)) { const [px, py, k] = worldToPx(f[1], f[2]); drawFx(L.cctx, f, px, py, k, true); }
+  }
 }
 
 // ---------- Beläge ----------
@@ -858,7 +859,6 @@ function finishPaint() {
   if (!painting) return;
   painting = null;
   if (!base.spread.end()) undoStack.pop();
-  reapplySpreadFx();
   S.scrapeStop();
   knifeLift = true;
 }
@@ -1101,7 +1101,7 @@ function snapshot(withCam = true) {
     b: base.def.id,
     bs: [q(base.soak), q(base.crush), q(base.burn), base.lastDrink],
     s: L.strokes.map((st) => [st.s, st.p.map((v, i) => Math.round((i % 2 ? v / L.H : v / L.W) * 4095))]),
-    f: fx.map((f) => [f[0], q(f[1]), q(f[2]), q(f[3]), q(f[4]), f[5]]),
+    f: fx.map((f) => [f[0], q(f[1]), q(f[2]), q(f[3]), q(f[4]), f[5], f[6]]),
     w: puddles.map((p) => [q(p.x), q(p.z), q(p.vol), p.d, p.seed]),
     i: items.filter((it) => it.body).map((it) => {
       const p = it.body.position, r = it.body.quaternion;
@@ -1122,8 +1122,14 @@ function restore(st, withCam = true) {
     makeBaseBody();
   }
   const L = base.spread;
-  L.replay((st.s || []).map(([s, p]) => ({ s, p: p.map((v, i) => (v / 4095) * (i % 2 ? L.H : L.W)) })));
-  for (const f of st.f || []) addFx([f[0], f[1] / 100, f[2] / 100, f[3] / 100, f[4] / 100, f[5]]);
+  for (const r of st.f || []) {
+    const f = [r[0], r[1] / 100, r[2] / 100, r[3] / 100, r[4] / 100, r[5], r[6] ?? 1e9];
+    fx.push(f);
+    const [px, py, k] = worldToPx(f[1], f[2]);
+    drawFx(base.topCtx, f, px, py, k, false);
+  }
+  base.topMap.needsUpdate = true;
+  L.replay((st.s || []).map(([s, p]) => ({ s, p: p.map((v, i) => (v / 4095) * (i % 2 ? L.H : L.W)) })), spreadFxHook);
   for (const [x, z, vol, d, seed] of st.w || []) addPuddle(x / 100, z / 100, vol / 100, d, seed);
   for (const row of st.i || []) {
     const [idx, seed, x, y, z, qx, qy, qz, qw, sq = 100, burn = 0, wet = 0, wd = -1] = row;
