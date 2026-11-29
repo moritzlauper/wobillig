@@ -487,6 +487,7 @@ export const SPREADS = [
   { id: 'pastete', name: 'Leberpastete', c: [158, 108, 86], c2: [136, 90, 70], light: [184, 136, 112] },
   { id: 'randen', name: 'Randenhummus', c: [178, 42, 96], c2: [148, 30, 78], light: [210, 90, 140], flecks: [[220, 140, 170]], fd: 0.4 },
   { id: 'senf', name: 'Senf', c: [226, 172, 40], c2: [204, 148, 26], light: [242, 204, 90], flecks: [[164, 112, 30], [246, 220, 140]], fd: 1.4 },
+  { id: 'meerrettich', name: 'Meerrettichcreme', c: [246, 242, 228], c2: [230, 224, 204], light: [254, 252, 244], flecks: [[216, 206, 174], [238, 232, 210]], fd: 1.6 },
 ];
 
 export function spreadPattern(sp) {

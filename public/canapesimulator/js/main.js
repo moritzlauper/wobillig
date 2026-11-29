@@ -183,6 +183,7 @@ function setBase(id, record = false) {
 }
 function disposeBase() {
   scene.remove(base.mesh, base.spread.mesh);
+  if (base.jelly?.drips) scene.remove(base.jelly.drips);
   if (baseBody) world.removeBody(baseBody);
   baseBody = null;
   base.mesh.geometry.dispose();
@@ -313,7 +314,7 @@ function addBody(it, pos, quat) {
   if (!it.obj.parent) scene.add(it.obj);
   it.obj.position.copy(pos); it.obj.quaternion.copy(quat);
 }
-function detachBody(it) { if (it.body) { world.removeBody(it.body); it.body = null; } }
+function detachBody(it) { if (it.body) { world.removeBody(it.body); it.body = null; } undrapeItem(it); }
 function removeItem(it) {
   detachBody(it);
   scene.remove(it.obj);
@@ -333,8 +334,8 @@ function ownMaterials(it) {
   it.obj.traverse((o) => { if (o.isMesh && !o.userData.jelly) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
 }
 // Gelee: durchsichtige, glänzende Bernstein-Schicht
-const jellyMat = new THREE.MeshPhysicalMaterial({ color: col([246, 206, 128]), roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.3, depthWrite: false, specularIntensity: 1, ior: 1.45 });
-function jellyOpacity(g) { return 0.14 + 0.3 * Math.min(1, g); }
+const jellyMat = new THREE.MeshPhysicalMaterial({ color: col([244, 192, 100]), emissive: col([34, 17, 0]), roughness: 0.0, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.0, transparent: true, opacity: 0.4, depthWrite: false, specularIntensity: 1, ior: 1.45, envMapIntensity: 2.2 });
+function jellyOpacity(g) { return 0.2 + 0.22 * Math.min(1, g); }
 function coatItem(it) {
   if (it.coat || !(it.gl > 0.04)) return;
   const coat = new THREE.Group();
@@ -352,7 +353,7 @@ function coatItem(it) {
     c.matrix.multiplyMatrices(inv, m.matrixWorld);
     coat.add(c);
   });
-  coat.scale.setScalar(1.07);
+  coat.scale.setScalar(1.1);
   it.obj.add(coat);
   it.coat = coat;
 }
@@ -368,11 +369,26 @@ function coatBase() {
   const L = base.spread, a = T.canvas(L.W, L.H), x = a.getContext('2d');
   x.fillStyle = '#000'; x.fillRect(0, 0, L.W, L.H); x.fillStyle = '#fff'; x.fill(L.clip);
   const topMat = jellyMat.clone();
-  Object.assign(topMat, { displacementMap: L.thick, displacementScale: L.maxThick, displacementBias: 0.06, alphaMap: new THREE.CanvasTexture(a), alphaTest: 0.5 });
+  Object.assign(topMat, { displacementMap: L.thick, displacementScale: L.maxThick, displacementBias: 0.16, alphaMap: new THREE.CanvasTexture(a), alphaTest: 0.5 });
   const top = new THREE.Mesh(L.mesh.geometry, topMat);
   top.position.z = 0.01; top.renderOrder = 3; top.userData.jelly = true;
   L.mesh.add(top);
-  base.jelly = { shell, top, topMat };
+  // Tropfen, die über den Brotrand laufen
+  const drips = new THREE.Group(), rnd = T.makeRng(base.def.id.length * 7 + 3), drop = new THREE.SphereGeometry(1, 16, 12);
+  const ring = base.outer;
+  for (let i = 0; i < 9; i++) {
+    const p = ring[Math.floor(rnd() * ring.length)], c = base.center;
+    const dx = p[0] - c[0], dz = p[1] - c[1], l = Math.hypot(dx, dz) || 1;
+    const len = 0.25 + rnd() * 0.45;
+    const m = new THREE.Mesh(drop, jellyMat);
+    m.scale.set(0.13, len, 0.13);
+    m.position.set(p[0] + (dx / l) * 0.06, base.h0 - len * 0.7, p[1] + (dz / l) * 0.06);
+    m.userData.jelly = true; drips.add(m);
+    const tip = new THREE.Mesh(drop, jellyMat); tip.scale.setScalar(0.16);
+    tip.position.set(m.position.x, m.position.y - len * 0.9, m.position.z); tip.userData.jelly = true; drips.add(tip);
+  }
+  base.mesh.parent.add(drips);
+  base.jelly = { shell, top, topMat, drips };
 }
 const BURNT = new THREE.Color(0.05, 0.03, 0.018);
 const AMBER = new THREE.Color(1, 0.78, 0.4);
@@ -411,6 +427,47 @@ function setSquash(it, s) {
     if (it.body.type === CANNON.Body.DYNAMIC) it.body.updateMassProperties();
     it.body.wakeUp();
   }
+}
+
+// ---------- Weiche Lappen ----------
+// Lachs und Schinken schmiegen sich an, sobald sie ruhen: Teile, die frei in der Luft hängen, sinken auf die
+// Unterlage oder hängen über die Kante, statt wie ein Brett abzustehen.
+const _dv = new THREE.Vector3();
+function drapeItem(it) {
+  const D = it.obj.userData.drape; if (!D) return;
+  it.obj.updateMatrixWorld(true);
+  const NX = 16, NZ = 11, sy = it.obj.scale.y || 1, ex = new Set([it]);
+  const surf = new Float32Array((NX + 1) * (NZ + 1));
+  for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
+    _dv.set((i / NX - 0.5) * D.w, 0, (j / NZ - 0.5) * D.d).applyMatrix4(it.obj.matrixWorld);
+    surf[j * (NX + 1) + i] = Math.max(-4, (surfaceY(_dv.x, _dv.z, ex) - _dv.y) / sy);
+  }
+  const bil = (arr, gx, gz, nx, nz) => {
+    const x = Math.min(nx, Math.max(0, gx)), z = Math.min(nz, Math.max(0, gz));
+    const i = Math.min(nx - 1, Math.floor(x)), j = Math.min(nz - 1, Math.floor(z)), fx = x - i, fz = z - j, w = nx + 1;
+    return (arr[j * w + i] * (1 - fx) + arr[j * w + i + 1] * fx) * (1 - fz) + (arr[(j + 1) * w + i] * (1 - fx) + arr[(j + 1) * w + i + 1] * fx) * fz;
+  };
+  const bottom = D.base[1];
+  const fold = (x, z) => {
+    const gx = Math.min(64, Math.max(0, (x / D.w + 0.5) * 64)), gz = Math.min(44, Math.max(0, (z / D.d + 0.5) * 44));
+    const i = Math.min(63, Math.floor(gx)), j = Math.min(43, Math.floor(gz)), fx = gx - i, fz = gz - j, y = (a, c) => bottom[(c * 65 + a) * 3 + 1];
+    return (y(i, j) * (1 - fx) + y(i + 1, j) * fx) * (1 - fz) + (y(i, j + 1) * (1 - fx) + y(i + 1, j + 1) * fx) * fz;
+  };
+  const delta = (x, z) => {
+    const s = bil(surf, (x / D.w + 0.5) * NX, (z / D.d + 0.5) * NZ, NX, NZ), yb = fold(x, z), gap = yb - s;
+    return gap > 0.22 ? -(gap - 0.22) * 0.95 : gap < 0 ? -gap * 0.6 : 0;
+  };
+  D.geos.forEach((g, gi) => {
+    const p = g.attributes.position, b = D.base[gi];
+    for (let k = 0; k < p.count; k++) { const x = b[k * 3], z = b[k * 3 + 2]; p.setY(k, b[k * 3 + 1] + delta(x, z)); }
+    p.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+  });
+  it.draped = true;
+}
+function undrapeItem(it) {
+  const D = it.obj.userData.drape; if (!D || !it.draped) return;
+  D.geos.forEach((g, gi) => { g.attributes.position.array.set(D.base[gi]); g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); });
+  it.draped = false;
 }
 
 // ---------- Spiessli ----------
@@ -1452,6 +1509,7 @@ function enterPhoto() {
   const cfg = applySetting(currentSetting);
   cam.pol = cfg.pol; cam.zoom = 1;
   hint('Setting wählen, Ansicht ziehen, abdrücken.');
+  pushBack();
 }
 function exitPhoto() {
   if (!photo) return;
@@ -1460,6 +1518,7 @@ function exitPhoto() {
   photo = null; paused = viewMode;
   document.body.classList.remove('photo');
   hint('');
+  uiClosed();
 }
 $('#btn-back').addEventListener('click', exitPhoto);
 
@@ -1591,6 +1650,27 @@ function syncSound() { soundBtn.classList.toggle('off', S.isMuted()); soundBtn.s
 soundBtn.addEventListener('click', () => { S.unlock(); S.setMuted(!S.isMuted()); syncSound(); });
 syncSound();
 
+// ---------- Zurück-Geste ----------
+// Offene Fenster und der Fotomodus belegen je einen Eintrag im Verlauf. Die Zurück-Geste schliesst sie,
+// statt die Seite zu verlassen.
+let backStates = 0, ignorePops = 0, closingFromPop = false, suppressClose = 0;
+function pushBack() { try { history.pushState({ canape: true }, ''); backStates++; } catch { /* egal */ } }
+function uiClosed() { if (suppressClose > 0) { suppressClose--; return; } if (closingFromPop || backStates <= 0) return; backStates--; ignorePops++; try { history.back(); } catch { ignorePops--; } }
+window.addEventListener('popstate', () => {
+  if (ignorePops > 0) { ignorePops--; return; }
+  if (backStates > 0) backStates--;
+  closingFromPop = true;
+  const open = [...document.querySelectorAll('dialog[open]')];
+  if (open.length) { suppressClose++; open[open.length - 1].close(); }
+  else if (photo) exitPhoto();
+  closingFromPop = false;
+});
+for (const id of ['#serveDialog', '#collDialog', '#contestDialog', '#helpDialog']) {
+  const d = $(id), show = d.showModal.bind(d);
+  d.showModal = () => { show(); pushBack(); };
+  d.addEventListener('close', uiClosed);
+}
+
 // ---------- Schleife ----------
 let last = performance.now(), frame = 0;
 function loop(t) {
@@ -1600,6 +1680,13 @@ function loop(t) {
     if (!it.body) continue;
     it.obj.position.copy(it.body.position);
     it.obj.quaternion.copy(it.body.quaternion);
+    if (it.obj.userData.drape) {
+      const b = it.body, calm = b.velocity.lengthSquared() < 1.5 && b.angularVelocity.lengthSquared() < 0.6;
+      it.restT = calm ? (it.restT || 0) + dt : 0;
+      const resting = b.sleepState === CANNON.Body.SLEEPING || b.type === CANNON.Body.STATIC || paused || it.restT > 0.35;
+      if (resting && !it.draped) drapeItem(it);
+      else if (!resting && it.draped && b.velocity.lengthSquared() > 4) undrapeItem(it);
+    }
   }
   for (const p of pins) if (p.anim < 1) { p.anim = Math.min(1, p.anim + dt * 4); const e = 1 - Math.pow(1 - p.anim, 3); p.obj.position.y = p.bottom + 3 * (1 - e); }
   animateHold(t);

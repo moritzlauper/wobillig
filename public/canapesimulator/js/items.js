@@ -332,6 +332,9 @@ function folded(id, w, d, amp, texFn, seed, opt = {}) {
   rim.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); rim.setIndex(idx); rim.computeVertexNormals();
   const rimMat = once(`rim:${id}`, () => P({ color: rgb(opt.rim ?? [228, 120, 80]), roughness: 0.5, clearcoat: 0.3, side: THREE.DoubleSide }));
   grp.add(mesh(rim, rimMat));
+  // für das weiche Anschmiegen in main.js: Geometrien und ihre Ausgangslage
+  const geos = [g, bottom, rim];
+  grp.userData.drape = { w, d, geos, base: geos.map((x) => x.attributes.position.array.slice()) };
   return grp;
 }
 function seg(a, b, r, sides = 5) {
@@ -346,14 +349,15 @@ function seg(a, b, r, sides = 5) {
 export const TOPPINGS = [
   // Fisch & Fleisch
   { id: 'lachs', name: 'Rauchlachs', cat: 'Fisch & Fleisch', build(seed) {
-    const r = T.makeRng(seed), s = 0.9 + r() * 0.2;
-    const obj = folded('lachs', 3.3 * s, 2.2 * s, 0.2, T.salmonTexture, seed, { thick: 0.13, rim: [236, 128, 86] });
-    return { obj, shapes: [{ s: new CANNON.Box(V(1.35 * s, 0.18, 0.85 * s)) }], mass: 0.5, h: 0.22 };
+    // verschiedene Grössen, von der kleinen Tranche bis zur grossen Scheibe
+    const r = T.makeRng(seed), s = 0.75 + r() * 0.6;
+    const obj = folded('lachs', 4.6 * s, 3.0 * s, 0.16, T.salmonTexture, seed, { thick: 0.11, rim: [236, 128, 86] });
+    return { obj, shapes: [{ s: new CANNON.Box(V(1.9 * s, 0.14, 1.2 * s)) }], mass: 0.4, h: 0.18 };
   } },
   { id: 'schinken', name: 'Rohschinken', cat: 'Fisch & Fleisch', build(seed) {
-    const r = T.makeRng(seed), s = 0.9 + r() * 0.2;
-    const obj = folded('schinken', 3.6 * s, 2.5 * s, 0.26, T.hamTexture, seed + 3, { thick: 0.09, rim: [196, 78, 88], sy: 0.45, wob: 0.35 });
-    return { obj, shapes: [{ s: new CANNON.Box(V(1.45 * s, 0.22, 0.95 * s)) }], mass: 0.5, h: 0.28 };
+    const r = T.makeRng(seed), s = 0.8 + r() * 0.5;
+    const obj = folded('schinken', 4.6 * s, 3.2 * s, 0.22, T.hamTexture, seed + 3, { thick: 0.08, rim: [196, 78, 88], sy: 0.45, wob: 0.35 });
+    return { obj, shapes: [{ s: new CANNON.Box(V(1.9 * s, 0.18, 1.25 * s)) }], mass: 0.4, h: 0.24 };
   } },
   { id: 'salami', name: 'Salami', cat: 'Fisch & Fleisch', build(seed) {
     const s = 0.92 + T.makeRng(seed)() * 0.16;
@@ -635,6 +639,22 @@ export const TOPPINGS = [
     for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); pos.setY(i, pos.getY(i) + Math.sin(x * 1.5 + seed) * 0.08); void z; }
     g.computeVertexNormals();
     return { obj: mesh(g, mat), shapes: [{ s: new CANNON.Cylinder(1.1 * s, 1.1 * s, 0.14, 12) }], mass: 0.05, h: 0.08 };
+  } },
+  { id: 'meerrettich', name: 'Meerrettich', cat: 'Gemüse & Obst', build(seed) {
+    // frisch geriebener Meerrettich: ein lockeres Häufchen feiner Fäden
+    const r = T.makeRng(seed), R = 0.75;
+    const mat = once('mat:meerrettich', () => P({ color: rgb([242, 236, 214]), roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.4 }));
+    const geos = [];
+    for (let i = 0; i < 90; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R;
+      const y = 0.03 + (1 - (d / R) ** 2) * 0.42 * (0.4 + r() * 0.6);
+      const p = new THREE.Vector3(Math.cos(a) * d, y, Math.sin(a) * d);
+      const dir = new THREE.Vector3(r() - 0.5, (r() - 0.5) * 0.5, r() - 0.5).normalize().multiplyScalar(0.18 + r() * 0.22);
+      geos.push(seg(p.clone().sub(dir), p.clone().add(dir), 0.028 + r() * 0.015, 4));
+    }
+    const g = mergeGeometries(geos); geos.forEach((x) => x.dispose());
+    g.translate(0, -0.22, 0);
+    return { obj: mesh(g, mat), shapes: [{ s: new CANNON.Cylinder(0.5, 0.78, 0.44, 10) }], mass: 0.05, h: 0.22 };
   } },
 ];
 
