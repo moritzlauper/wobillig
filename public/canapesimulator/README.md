@@ -9,13 +9,14 @@ Die Seite liegt unter `public/canapesimulator/`. Vite kopiert den Ordner unverä
 - **Unterlagen:** Toast-Dreieck (Standard), Baguette, Blini, Cracker, Canapébrot, Pumpernickel, Gurkenscheibe.
 - **Platten:** Marmorplatte, Holzbrett, Teller (mit Rand, an dem Beläge liegen bleiben), Schieferplatte. Die Platte steht auf einem gedeckten Tisch in einem Raum mit Fenster, Lampe, Geschirr, Weinflasche, Gläsern, Olivenschale und Kerze.
 - **Aufstriche:** zehn Sorten, mit dem Messer gestrichen. Jeder Strich trägt mehr auf, bis zu gut einem Zentimeter; Beläge liegen auf dem Hügel.
-- **Gelee:** gedrückt halten giesst Aspik über Brot, Aufstrich und alles, was auf dem Canapé liegt. Alles glänzt danach.
+- **Gelee:** gedrückt halten giesst Aspik über Brot, Aufstrich und alles, was auf dem Canapé liegt. Eine durchsichtige, glänzende Bernstein-Schicht umhüllt danach Brot und Beläge.
 - **Beläge:** 30 Zutaten von Rauchlachs bis Blattgold, dazu Essiggurke, Rote Zwiebel und das Spiessli.
 - **Drüberleeren** (am Ende der Leiste): Orangenlimo, Cola, Eistee, Rotwein, Prosecco, Milch, Kafi, Himbeersirup. Das Brot saugt sich voll, verfärbt sich, sackt ein und wird rutschig. Was nicht mehr reingeht, wird zur Pfütze.
 - **Hammer:** drückt Beläge platt, schleudert die Umgebung weg, macht Risse ins Brot und Krümel. Spätere Aufstrich-Striche decken die Risse zu.
 - **Brenner:** bräunt und verkohlt, Käse schmilzt.
 - **Ansicht:** Ziehen auf der Platte, rechte Maustaste oder Shift+Ziehen, zwei Finger, oder die vier Knöpfe oben rechts. Funktioniert mit jedem Werkzeug, auch mit dem Messer.
 - **Fotomodus:** der rote Knopf öffnet die Settings Apéro, Spital, Hochzeit, Sterneküche, Kantine und Hundenapf. Das Foto landet mit Nummer, Zeit und einem Kellner-Urteil in der Sammlung.
+- **Neu:** ein Klick räumt alles ab, der Rückgängig-Pfeil holt es zurück.
 - **Rückgängig:** über gespeicherte Zwischenstände, auch für Hammer, Brenner, Gelee und Getränke.
 - **Darstellung:** three.js mit Ambient Occlusion (GTAO), physikalischen Materialien mit Klarlack für feuchte und glasierte Oberflächen, prozeduralen Texturen mit Relief.
 

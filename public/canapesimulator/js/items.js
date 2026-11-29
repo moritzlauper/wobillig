@@ -67,13 +67,13 @@ export function prismShape(ptsXZ, h, maxPts = 22) {
 
 // ---------- Unterlagen ----------
 export const BASES = [
-  { id: 'baguette', name: 'Baguette', pts: () => ellipsePts(2.35, 1.62), h: 1.15, b: 0.2 },
-  { id: 'toast', name: 'Toast-Dreieck', pts: () => roundPoly([[-2.0, -2.0], [3.0, -2.0], [-2.0, 3.0]].map(([x, y]) => [x - 0.33, y - 0.33]), 0.28), h: 0.95, b: 0.12 },
-  { id: 'blini', name: 'Blini', pts: () => ellipsePts(2.05, 2.05), h: 0.62, b: 0.22 },
-  { id: 'cracker', name: 'Cracker', pts: () => wavy(roundPoly(rect(4.4, 3.5), 0.35), 0.09, 26), phys: () => roundPoly(rect(4.55, 3.65), 0.4), h: 0.42, b: 0.07 },
-  { id: 'canapebrot', name: 'Canapébrot', pts: () => roundPoly(rect(4.4, 4.4), 0.22), h: 1.8, b: 0.16 },
-  { id: 'pumpernickel', name: 'Pumpernickel', pts: () => roundPoly(rect(4.2, 4.2), 0.12), h: 0.9, b: 0.05 },
-  { id: 'gurke', name: 'Gurkenscheibe', pts: () => ellipsePts(2.0, 2.0), h: 0.85, b: 0.08 },
+  { id: 'baguette', name: 'Baguette', pts: () => ellipsePts(3.05, 2.1), h: 1.2, b: 0.2 },
+  { id: 'toast', name: 'Toast-Dreieck', pts: () => roundPoly([[-2.6, -2.6], [3.9, -2.6], [-2.6, 3.9]].map(([x, y]) => [x - 0.43, y - 0.43]), 0.32), h: 1.0, b: 0.12 },
+  { id: 'blini', name: 'Blini', pts: () => ellipsePts(2.65, 2.65), h: 0.66, b: 0.22 },
+  { id: 'cracker', name: 'Cracker', pts: () => wavy(roundPoly(rect(5.7, 4.55), 0.4), 0.1, 30), phys: () => roundPoly(rect(5.9, 4.75), 0.45), h: 0.45, b: 0.07 },
+  { id: 'canapebrot', name: 'Canapébrot', pts: () => roundPoly(rect(5.7, 5.7), 0.26), h: 1.9, b: 0.16 },
+  { id: 'pumpernickel', name: 'Pumpernickel', pts: () => roundPoly(rect(5.45, 5.45), 0.14), h: 0.95, b: 0.05 },
+  { id: 'gurke', name: 'Gurkenscheibe', pts: () => ellipsePts(2.6, 2.6), h: 0.9, b: 0.08 },
 ];
 
 // Leinwand für den Aufstrich: liegt knapp über der Oberseite der Unterlage
@@ -99,7 +99,7 @@ export class SpreadLayer {
     this.clip.closePath();
     this.poly = pts.map(([x, y]) => [(x - minX) / this.w * this.W, (maxY - y) / this.d * this.H]);
     this.map = T.tex(this.cv); this.bump = T.tex(this.hcv, { srgb: false }); this.thick = T.tex(this.tcv, { srgb: false });
-    this.maxThick = 1.1;
+    this.maxThick = 0.6;
     const mat = new THREE.MeshPhysicalMaterial({ map: this.map, bumpMap: this.bump, bumpScale: 5, displacementMap: this.thick, displacementScale: this.maxThick, transparent: true, alphaTest: 0.05, roughness: 0.3, clearcoat: 0, clearcoatRoughness: 0.08, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(this.w, this.d, 160, Math.max(8, Math.round(160 * this.d / this.w))), mat);
     this.mesh.castShadow = true;
@@ -187,8 +187,9 @@ export class SpreadLayer {
       tctx.beginPath(); tctx.moveTo(pts[0], pts[1]);
       for (let i = 2; i < pts.length; i += 2) tctx.lineTo(pts[i], pts[i + 1]);
       if (pts.length === 2) tctx.lineTo(pts[0] + 0.1, pts[1]);
-      tctx.globalAlpha = 0.034;
-      for (let k = 0; k < 9; k++) { tctx.lineWidth = bw * (1.05 - k * 0.11); tctx.stroke(); }
+      // schmaler als der sichtbare Strich, damit die Dicke vor dem Rand ausläuft (keine Wände, nichts zum Durchschauen)
+      tctx.globalAlpha = 0.04;
+      for (let k = 0; k < 10; k++) { tctx.lineWidth = bw * (0.78 - k * 0.07); tctx.stroke(); }
       tctx.restore();
     }
   }
@@ -197,9 +198,12 @@ export class SpreadLayer {
     const c = T.canvas(48, 48), x = c.getContext('2d');
     x.drawImage(this.tcv, 0, 0, 48, 48);
     const d = x.getImageData(0, 0, 48, 48).data;
-    let sum = 0, n = 0, max = 0;
-    for (let i = 0; i < d.length; i += 4) if (d[i] > 6) { sum += d[i]; n++; max = Math.max(max, d[i]); }
-    return n ? { mean: (sum / n / 255) * this.maxThick, max: (max / 255) * this.maxThick, cover: n / (48 * 48) } : { mean: 0, max: 0, cover: 0 };
+    const vals = [];
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 6) vals.push(d[i]);
+    if (!vals.length) return { mean: 0, high: 0, max: 0, cover: 0 };
+    vals.sort((a, b) => a - b);
+    const k = (v) => (v / 255) * this.maxThick;
+    return { mean: k(vals.reduce((a, b) => a + b, 0) / vals.length), high: k(vals[Math.floor(vals.length * 0.8)]), max: k(vals[vals.length - 1]), cover: vals.length / (48 * 48) };
   }
   render() {
     const { ctx, hctx } = this;

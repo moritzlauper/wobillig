@@ -127,6 +127,24 @@ export function woodTexture() {
   });
 }
 
+// Hochauflösende Holzmaserung, kachelbar. Fasern laufen entlang u.
+export function woodGrain(size, light, dark, ringCol, { rings = 7, seed = 0 } = {}) {
+  return paint(size, size, (u, v, o) => {
+    const uu = u + seed * 0.37;
+    const warp = fbmP(uu * 2, v * 4, 2, 4) * 1.2 + fbmP(uu * 8, v * 16, 8, 3) * 0.12;
+    const ring = (v * rings + warp) % 1;
+    const late = smooth(0.62, 0.8, ring) * smooth(1.0, 0.86, ring);
+    const fiber = fbmP(uu * 6, v * 180, 6, 3);
+    const streak = Math.pow(Math.abs(Math.sin((v * 140 + warp * 30) * Math.PI)), 18);
+    const pore = vnoiseP(uu * 320, v * 90, 320) > 0.82 ? 1 : 0;
+    let c = mix(light, dark, fbmP(uu * 1.5, v * 3, 2, 3) * 0.6 + fiber * 0.25);
+    c = mix(c, ringCol, late * 0.55 + streak * 0.18);
+    c = mix(c, ringCol, pore * 0.35);
+    set(o, c);
+    o[4] = 0.55 - late * 0.2 - pore * 0.25 + fiber * 0.15;
+  }, true);
+}
+
 // Signierter Abstand zum Polygonrand (positiv = innen), Einheiten wie die Punkte
 function polyDist(px, py, pts) {
   let d = Infinity, inside = false;

@@ -30,6 +30,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .app {
   position: fixed; inset: 0;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-columns: minmax(0, 1fr);
@@ -109,7 +110,7 @@ body.holding-existing .dropzone { opacity: 0.55; }
 body.over-dock .dropzone { opacity: 1; }
 
 /* ---------- Leiste unten ---------- */
-.dock { padding-top: 10px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+.dock { padding-top: 10px; --lbl-space: 16px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
 .controls { display: flex; justify-content: center; align-items: center; gap: clamp(28px, 9vw, 56px); }
 .round {
   width: 46px; height: 46px; border-radius: 50%;
@@ -117,18 +118,22 @@ body.over-dock .dropzone { opacity: 1; }
   display: grid; place-items: center; padding: 0;
 }
 .round svg { width: 24px; height: 24px; }
+.round, .shutter { position: relative; overflow: visible; }
+.lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.round[aria-pressed="true"] .lbl { color: var(--brass); }
+.shutter .lbl { margin-top: 6px; }
 .round:hover { border-color: var(--brass); }
 .shutter {
   width: 74px; height: 74px; border-radius: 50%;
   border: 3px solid var(--cream); background: var(--ink); padding: 5px;
 }
-.shutter span { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--tomato); transition: transform 0.12s; }
-.shutter:active span { transform: scale(0.9); }
+.shutter > span:first-child { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--tomato); transition: transform 0.12s; }
+.shutter:active > span:first-child { transform: scale(0.9); }
 
 .carousel {
   display: flex; gap: 18px;
   overflow-x: auto; overflow-y: hidden;
-  padding-top: 10px; padding-bottom: 4px;
+  padding-top: 22px; padding-bottom: 4px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   scrollbar-width: none;
@@ -220,11 +225,11 @@ body.photo .photo-only { display: revert !important; }
 body.photo .round.photo-only { display: grid !important; }
 body.photo .settings.photo-only { display: flex !important; }
 body.photo .edit-only { display: none !important; }
-body.photo .shutter span { background: #fff4e6; box-shadow: inset 0 0 0 6px var(--tomato); }
+body.photo .shutter > span:first-child { background: #fff4e6; box-shadow: inset 0 0 0 6px var(--tomato); }
 body.tooling #scene { cursor: crosshair; }
 .settings {
   gap: 8px; overflow-x: auto; scrollbar-width: none;
-  padding-top: 18px; padding-bottom: 22px;
+  padding-top: 28px; padding-bottom: 22px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }

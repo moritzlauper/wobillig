@@ -197,7 +197,7 @@ function makeBaseBody() {
 // Aufgehäufter Aufstrich hebt die Auflagefläche (gemittelt über die bestrichene Fläche)
 function updateSpreadHeight(force = false) {
   const t = base.spread.thickness();
-  const h = t.mean * Math.min(1, t.cover * 1.6);
+  const h = t.high * Math.min(1, t.cover * 1.6);
   if (force || Math.abs(h - (base.spreadH || 0)) > 0.04) { base.spreadH = h; makeBaseBody(); }
 }
 function updateBaseLook() {
@@ -211,6 +211,7 @@ function updateBaseLook() {
   base.sideMat.roughness = THREE.MathUtils.lerp(0.85, 0.35, g);
   base.spread.mesh.material.clearcoat = g;
   base.spread.mesh.material.roughness = THREE.MathUtils.lerp(0.3, 0.08, g);
+  if (g > 0.02) { coatBase(); jellyMat.opacity = jellyOpacity(g); base.jelly.topMat.opacity = jellyOpacity(g); }
   const sag = Math.min(0.28, base.soak * 0.14);
   if (Math.abs(sag - base.sag) > 0.025 || (base.soak > 0.9) !== (baseBody.material === slickMat)) { base.sag = sag; makeBaseBody(); }
 }
@@ -312,12 +313,52 @@ function ownMaterials(it) {
   if (it.own) return;
   it.own = [];
   const conv = (m) => { const c = m.clone(); c.userData.c0 = m.color.clone(); c.userData.r0 = m.roughness; c.userData.cc0 = m.clearcoat || 0; c.userData.ccr0 = m.clearcoatRoughness ?? 0.3; it.own.push(c); return c; };
-  it.obj.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
+  it.obj.traverse((o) => { if (o.isMesh && !o.userData.jelly) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
+}
+// Gelee: durchsichtige, glänzende Bernstein-Schicht
+const jellyMat = new THREE.MeshPhysicalMaterial({ color: col([246, 206, 128]), roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.3, depthWrite: false, specularIntensity: 1, ior: 1.45 });
+function jellyOpacity(g) { return 0.14 + 0.3 * Math.min(1, g); }
+function coatItem(it) {
+  if (it.coat || !(it.gl > 0.04)) return;
+  const coat = new THREE.Group();
+  it.obj.updateMatrixWorld(true);
+  const inv = it.obj.matrixWorld.clone().invert();
+  it.obj.traverse((m) => {
+    if (!m.isMesh || m.isInstancedMesh || m.userData.jelly) return;
+    const c = new THREE.Mesh(m.geometry, jellyMat);
+    c.userData.jelly = true;
+    // Lage relativ zum Belag selbst, sonst landet die Hülle doppelt verschoben
+    c.matrixAutoUpdate = false;
+    c.matrix.multiplyMatrices(inv, m.matrixWorld);
+    coat.add(c);
+  });
+  coat.scale.setScalar(1.07);
+  it.obj.add(coat);
+  it.coat = coat;
+}
+function coatBase() {
+  if (base.jelly || !(base.glaze > 0.02)) return;
+  // Hülle um das Brot
+  const shell = new THREE.Mesh(base.mesh.geometry, jellyMat);
+  shell.scale.set(1 + 0.12 / base.radius, 1.04, 1 + 0.12 / base.radius);
+  shell.position.set(base.center[0] * -0.12 / base.radius, 0, base.center[1] * -0.12 / base.radius);
+  shell.renderOrder = 2; shell.userData.jelly = true;
+  base.mesh.add(shell);
+  // Schicht über Brot und Mousse, folgt dem aufgehäuften Aufstrich
+  const L = base.spread, a = T.canvas(L.W, L.H), x = a.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, L.W, L.H); x.fillStyle = '#fff'; x.fill(L.clip);
+  const topMat = jellyMat.clone();
+  Object.assign(topMat, { displacementMap: L.thick, displacementScale: L.maxThick, displacementBias: 0.06, alphaMap: new THREE.CanvasTexture(a), alphaTest: 0.5 });
+  const top = new THREE.Mesh(L.mesh.geometry, topMat);
+  top.position.z = 0.01; top.renderOrder = 3; top.userData.jelly = true;
+  L.mesh.add(top);
+  base.jelly = { shell, top, topMat };
 }
 const BURNT = new THREE.Color(0.05, 0.03, 0.018);
 const AMBER = new THREE.Color(1, 0.78, 0.4);
 function itemLook(it) {
   if (!it.burn && !it.wet && !it.gl && !it.own) return;
+  if (it.gl) coatItem(it);
   ownMaterials(it);
   const dc = it.wd >= 0 ? col(DRINKS[it.wd].c) : null;
   for (const m of it.own) {
@@ -326,7 +367,7 @@ function itemLook(it) {
     if (it.burn) m.color.lerp(BURNT, Math.min(0.93, it.burn));
     m.roughness = it.wet ? Math.max(0.08, m.userData.r0 * (1 - Math.min(0.75, it.wet))) : m.userData.r0;
     if (it.gl) {
-      m.color.lerp(AMBER, 0.07 * it.gl);
+      m.color.lerp(AMBER, 0.05 * it.gl);
       m.roughness *= 1 - 0.6 * it.gl;
       if (m.isMeshPhysicalMaterial) { m.clearcoat = Math.max(m.userData.cc0, it.gl); m.clearcoatRoughness = THREE.MathUtils.lerp(m.userData.ccr0, 0.03, it.gl); }
     }
@@ -1226,13 +1267,15 @@ function confirmBox(text, ok) {
     d.oncancel = () => done(false);
   });
 }
-$('#btn-new').addEventListener('click', async () => {
+$('#btn-new').addEventListener('click', () => {
   if (photo) exitPhoto();
-  if (!isEmpty() && !viewMode && !(await confirmBox('Alles abräumen und neu anfangen?', 'Abräumen'))) return;
+  const had = !isEmpty();
   exitView(true);
-  pushUndo();
+  if (had) pushUndo();
   clearAll();
+  setMode(null);
   cam.zoom = 1;
+  if (had) toast('Abgeräumt. Der Pfeil holt alles zurück.');
   try { history.replaceState(null, '', location.pathname + location.search); } catch { /* egal */ }
 });
 

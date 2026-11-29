@@ -25,11 +25,8 @@ function roundedBox(w, d, h, r, mats) {
   return mesh(g, mats);
 }
 
-const oakTex = () => once('oak', () => T.tex(T.paint(512, 512, (u, v, o) => {
-  const n = T.fbm(u * 3, v * 3, 4), g = Math.sin((v * 34 + n * 5 + T.fbm(u * 8, v * 2, 2) * 2) * Math.PI);
-  const c = T.mix(T.mix([206, 162, 108], [182, 134, 84], 0.5 + 0.5 * g), [160, 112, 66], T.fbm(u * 40, v * 3, 2) * 0.35);
-  o[0] = c[0]; o[1] = c[1]; o[2] = c[2];
-})));
+const oak = () => once('oak', () => T.woodGrain(1024, [224, 186, 132], [198, 156, 102], [150, 102, 58], { rings: 6, seed: 1 }));
+const walnut = () => once('walnut', () => T.woodGrain(1024, [118, 80, 52], [92, 60, 38], [56, 34, 20], { rings: 9, seed: 3 }));
 const slateTex = () => once('slate', () => T.tex(T.paint(512, 512, (u, v, o) => {
   const n = T.fbm(u * 6, v * 24, 4), c = T.mix([42, 44, 47], [62, 64, 68], n); o[0] = c[0]; o[1] = c[1]; o[2] = c[2];
 })));
@@ -64,7 +61,7 @@ export function buildPlatter(id) {
   let h = 1.2;
   if (id === 'brett') {
     h = 1.6;
-    const wood = M({ map: oakTex(), roughness: 0.62 });
+    const w = oak(), wood = M({ map: T.tex(w.color), bumpMap: T.tex(w.bump, { srgb: false }), bumpScale: 1.2, roughness: 0.55 });
     g.add(roundedBox(20, 12.5, h, 1.2, wood));
     const handle = roundedBox(6, 3.6, h, 1.2, wood); handle.position.x = 12; g.add(handle);
     shapes.push({ s: new CANNON.Box(V(10, h / 2, 6.25)), o: V(0, -h / 2, 0) }, { s: new CANNON.Box(V(3, h / 2, 1.8)), o: V(12, -h / 2, 0) });
@@ -98,8 +95,9 @@ export function buildPlatter(id) {
 export function buildRoom() {
   const room = new THREE.Group();
   // Tisch: Platte 160 × 100 cm, Oberseite bei y = 0 (die ganze Gruppe wird unter die Platte geschoben)
-  const table = mesh(new THREE.BoxGeometry(160, 4, 100), M({ map: T.tex(T.woodTexture(), { repeat: 0 }), roughness: 0.55 }), false);
-  table.material.map.repeat.set(3, 2); table.material.map.wrapS = table.material.map.wrapT = THREE.RepeatWrapping;
+  const wt = walnut(), tmap = T.tex(wt.color), tbump = T.tex(wt.bump, { srgb: false });
+  for (const t of [tmap, tbump]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 3); }
+  const table = mesh(new THREE.BoxGeometry(160, 4, 100), P({ map: tmap, bumpMap: tbump, bumpScale: 1.5, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.25 }), false);
   table.position.y = -2; room.add(table);
   const legMat = M({ color: rgb([52, 34, 22]), roughness: 0.6 });
   for (const [x, z] of [[-74, -44], [74, -44], [-74, 44], [74, 44]]) { const l = mesh(new THREE.BoxGeometry(5, 72, 5), legMat, false); l.position.set(x, -40, z); room.add(l); }
