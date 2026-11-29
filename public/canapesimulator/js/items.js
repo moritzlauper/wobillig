@@ -106,7 +106,7 @@ export class SpreadLayer {
       for (let i = 0; i < 7; i++) { e.lineWidth = fade * 2 * (1 - i / 7); e.stroke(this.clip); } }
     this.map = T.tex(this.cv); this.bump = T.tex(this.hcv, { srgb: false }); this.thick = T.tex(this.tcv, { srgb: false });
     this.maxThick = 0.6;
-    const mat = new THREE.MeshPhysicalMaterial({ map: this.map, bumpMap: this.bump, bumpScale: 5, displacementMap: this.thick, displacementScale: this.maxThick, transparent: true, alphaTest: 0.05, roughness: 0.3, clearcoat: 0, clearcoatRoughness: 0.08, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const mat = new THREE.MeshPhysicalMaterial({ map: this.map, bumpMap: this.bump, bumpScale: 5, displacementMap: this.thick, displacementScale: this.maxThick, transparent: false, alphaTest: 0.35, roughness: 0.3, clearcoat: 0, clearcoatRoughness: 0.08, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(this.w, this.d, 160, Math.max(8, Math.round(160 * this.d / this.w))), mat);
     this.mesh.castShadow = true;
     this.mesh.rotation.x = -Math.PI / 2;
