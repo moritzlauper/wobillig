@@ -90,7 +90,7 @@ export class SpreadLayer {
     // Dicke des Aufstrichs: wird als Verschiebung auf das Netz gelegt, damit man aufhäufen kann
     [this.tcv, this.tctx] = mk(); [this.ctcv, this.ctctx] = mk();
     // Umriss leicht nach innen versetzt als Clip
-    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, k = 0.975;
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, k = 1.0;
     this.clip = new Path2D();
     pts.forEach(([x, y], i) => {
       const px = ((cx + (x - cx) * k) - minX) / this.w * this.W, py = (maxY - (cy + (y - cy) * k)) / this.d * this.H;

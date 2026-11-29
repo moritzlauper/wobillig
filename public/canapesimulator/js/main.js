@@ -46,6 +46,13 @@ try {
   const ao = new GTAOPass(scene, camera, 1, 1);
   ao.updateGtaoMaterial({ radius: 1.6, distanceExponent: 1.6, thickness: 1.5, scale: 1.25, samples: 12 });
   ao.blendIntensity = 0.9;
+  // Durchsichtige und ausgestanzte Flächen (Aufstrich-Ebene, Lachs, Gelee, Gläser) nicht in die Verdeckung rechnen,
+  // sonst erscheinen ihre unsichtbaren Rechtecke als helle und dunkle Vierecke
+  const hidesAO = (o) => (Array.isArray(o.material) ? o.material : [o.material]).some((m) => m && (m.transparent || m.alphaTest > 0));
+  ao.overrideVisibility = function () {
+    const cache = this._visibilityCache;
+    this.scene.traverse((o) => { cache.set(o, o.visible); if (o.isPoints || o.isLine || o.isSprite || (o.isMesh && hidesAO(o))) o.visible = false; });
+  };
   composer.addPass(ao);
   composer.addPass(new OutputPass());
 } catch (err) { console.warn('Ohne Ambient Occlusion', err); composer = null; }
