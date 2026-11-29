@@ -1393,7 +1393,7 @@ function loop(t) {
 async function start() {
   progress(0.05); await tick();
   buildTable(); progress(0.15); await tick();
-  setBase('baguette'); progress(0.3); await tick();
+  setBase('toast'); progress(0.3); await tick();
   await renderThumbs();
   buildCarousel();
   buildSettingChips();
