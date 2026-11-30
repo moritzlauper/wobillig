@@ -39,7 +39,7 @@ export class Contest {
   emit() { for (const f of this.listeners) f(this); }
   listen() {
     const fail = (what) => (e) => { console.warn('Wettbewerb', what, e); this.error = e; this.emit(); };
-    this.db.collection('subs').onSnapshot((s) => { this.subs = new Map(s.docs.map((d) => [d.id, d.data()])); this.ready.subs = true; this.refreshNames(); this.emit(); this.settle(); }, fail('subs'));
+    this.db.collection('subs').onSnapshot((s) => { this.subs = new Map(s.docs.map((d) => [d.id, d.data()])); this.ready.subs = true; this.ownNames(); this.refreshNames(); this.emit(); this.settle(); }, fail('subs'));
     this.db.collection('votes').onSnapshot((s) => { this.votes = new Map(s.docs.map((d) => [d.id, d.data()])); this.ready.votes = true; this.emit(); this.settle(); }, fail('votes'));
     this.db.collection('hall').orderBy('round', 'desc').limit(30).onSnapshot((s) => { this.hall = s.docs.map((d) => d.data()).filter((h) => !h.empty); this.hallIds = new Set(s.docs.map((d) => d.id)); this.ready.hall = true; this.refreshNames(); this.emit(); this.settle(); }, fail('hall'));
   }
@@ -48,9 +48,12 @@ export class Contest {
     try {
       const ps = await this.user.profiles([...ids]);
       for (const id of ids) this.names[id] = (ps && ps[id] && ps[id].name) || '';
+      this.ownNames();
       this.emit();
     } catch { /* Namen sind optional */ }
   }
+  // selbst angegebene Namen gehen dem Profilnamen vor
+  ownNames() { for (const [id, d] of this.subs) if (d.name) this.names[id] = d.name; for (const h of this.hall) if (h.name) this.names[h.author] = h.name; }
   name(id) { return id === this.me ? 'Du' : (this.names[id] || 'Jemand'); }
   get round() { return roundOf(); }
   entries(r = this.round) {
@@ -116,7 +119,7 @@ export class Contest {
         .map((e) => ({ ...e, score: e.likes - e.nopes }))
         .sort((a, b) => b.score - a.score || b.likes - a.likes || a.ts - b.ts);
       const w = ranked[0];
-      await this.db.doc(`hall/${r}`).set(w ? { round: r, author: w.author, score: w.score, likes: w.likes, nopes: w.nopes, photo: w.photo, code: w.code, setting: w.setting || '', verdict: w.verdict || '', ts: w.ts, count: ranked.length } : { round: r, empty: true });
+      await this.db.doc(`hall/${r}`).set(w ? { round: r, author: w.author, score: w.score, likes: w.likes, nopes: w.nopes, photo: w.photo, code: w.code, name: w.name || '', title: w.title || '', setting: w.setting || '', verdict: w.verdict || '', ts: w.ts, count: ranked.length } : { round: r, empty: true });
     } catch (e) { console.warn('Auswertung', e); }
     finally { this.settling = false; }
   }
@@ -125,7 +128,7 @@ export class Contest {
 // Wettbewerb über die eigene API-Route von wobillig.ch (/api/canape). Die Person erkennt der Server am Browser-Cookie.
 export class ApiContest {
   constructor(data) {
-    this.listeners = new Set(); this.needsName = true; this.canWrite = true; this.me = 'ich';
+    this.listeners = new Set(); this.needsName = true; this.needsTitle = true; this.canWrite = true; this.me = 'ich';
     this.apply(data);
   }
   static async connect() {
@@ -207,7 +210,7 @@ export function mountContestUI(root, { getContest, openCode, toast }) {
       const row = el('button', 'rank-row'); row.type = 'button';
       const img = el('img'); img.src = e.photo; img.alt = '';
       const info = el('span', 'rank-info');
-      info.append(el('span', 'rank-name', `${i + 1}. ${k.name(e.author)}`), el('span', 'rank-meta', `${e.likes} lecker · ${e.nopes} nein`));
+      info.append(el('span', 'rank-name', `${i + 1}. ${e.title || 'Ohne Namen'}`), el('span', 'rank-meta', `von ${k.name(e.author)} · ${e.likes} lecker · ${e.nopes} nein`));
       const sc = el('span', 'rank-score', (e.score > 0 ? '+' : '') + e.score);
       row.append(img, info, sc);
       row.addEventListener('click', () => openCode(e.code));
@@ -218,7 +221,7 @@ export function mountContestUI(root, { getContest, openCode, toast }) {
     for (const h of k.hall) {
       const a = el('button', 'tile'); a.type = 'button';
       const img = el('img'); img.src = h.photo; img.alt = `Sieger ${roundLabel(h.round)}`;
-      a.append(img, el('span', 'nr', roundLabel(h.round)), el('span', 'when', `${k.name(h.author)} · ${h.score > 0 ? '+' : ''}${h.score} · ${h.count} dabei`));
+      a.append(img, el('span', 'nr', roundLabel(h.round)), el('span', 'when', `${h.title ? `«${h.title}» · ` : ''}${k.name(h.author)} · ${h.score > 0 ? '+' : ''}${h.score} · ${h.count} dabei`));
       a.addEventListener('click', () => openCode(h.code));
       hallEl.append(a);
     }
@@ -241,7 +244,7 @@ export function mountContestUI(root, { getContest, openCode, toast }) {
       c.dataset.author = e.author;
       const img = el('img'); img.src = e.photo; img.alt = 'Canapé zum Bewerten'; img.draggable = false;
       const cap = el('div', 'swipe-cap');
-      cap.append(el('span', 'swipe-name', k.name(e.author)), el('span', 'swipe-meta', [e.setting, formatWhen(e.ts)].filter(Boolean).join(' · ')));
+      cap.append(el('span', 'swipe-name', e.title || 'Ohne Namen'), el('span', 'swipe-meta', [`von ${k.name(e.author)}`, e.setting, formatWhen(e.ts)].filter(Boolean).join(' · ')));
       if (e.verdict) cap.append(el('span', 'swipe-verdict', `«${e.verdict}»`));
       const yes = el('span', 'stamp yes', 'LECKER'), no = el('span', 'stamp no', 'NEIN');
       c.append(img, cap, yes, no);

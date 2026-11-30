@@ -485,9 +485,27 @@ function drapeItem(it) {
     const s = bil(surf, (x / D.w + 0.5) * NX, (z / D.d + 0.5) * NZ, NX, NZ) + 0.02, yb = fold(x, z), gap = yb - s;
     return gap > 0.12 ? -(gap - 0.12) * 0.97 : gap < 0 ? -gap : 0;
   };
+  // Nie ins Brot hinein: Punkte über der Brotfläche bleiben mindestens auf Höhe des Aufstrichs
+  const M = it.obj.matrixWorld.elements, upY = Math.max(0.3, M[5]), floor = base.top + (base.spreadH || 0) + 0.04;
+  const ring = base.outer, [ccx, ccz] = base.center;
+  const overBread = (wx, wz) => {
+    const dx = wx - ccx, dz = wz - ccz, l = Math.hypot(dx, dz) || 1, px = wx - (dx / l) * 0.12, pz = wz - (dz / l) * 0.12;
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, zi] = ring[i], [xj, zj] = ring[j];
+      if ((zi > pz) !== (zj > pz) && px < ((xj - xi) * (pz - zi)) / (zj - zi) + xi) inside = !inside;
+    }
+    return inside;
+  };
   D.geos.forEach((g, gi) => {
     const p = g.attributes.position, b = D.base[gi];
-    for (let k = 0; k < p.count; k++) { const x = b[k * 3], z = b[k * 3 + 2]; p.setY(k, b[k * 3 + 1] + delta(x, z)); }
+    for (let k = 0; k < p.count; k++) {
+      const x = b[k * 3], z = b[k * 3 + 2];
+      let y = b[k * 3 + 1] + delta(x, z);
+      const wx = M[0] * x + M[4] * y + M[8] * z + M[12], wz = M[2] * x + M[6] * y + M[10] * z + M[14];
+      if (overBread(wx, wz)) { const wy = M[1] * x + M[5] * y + M[9] * z + M[13]; if (wy < floor) y += (floor - wy) / upY; }
+      p.setY(k, y);
+    }
     p.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
   });
   it.draped = true;
@@ -983,9 +1001,11 @@ function impact(x, z) {
     addFx([2, x, z, 1.5, 1, Math.floor(Math.random() * 9999)]);
     // Krümel nur als Effekt (keine Physik-Körper, die alles in Unruhe versetzen)
     const crumbCols = [col([238, 222, 186]), col([226, 204, 160]), col([196, 132, 66])];
-    for (let k = 0; k < 14; k++) {
-      const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 8, fly = 0.35;
+    for (let k = 0; k < 22; k++) {
+      const a = Math.random() * Math.PI * 2, v = 8 + Math.random() * 10, fly = 0.35;
       const lx = x + Math.cos(a) * (0.6 + v * fly), lz = z + Math.sin(a) * (0.6 + v * fly);
+      // nur Krümel, die neben dem Canapé landen; auf der Mousse würden sie in der Beschichtung stecken
+      if (onCanape(lx, lz)) continue;
       particles.spawn({ pos: new THREE.Vector3(x + Math.cos(a) * 0.6, base.top + 0.3, z + Math.sin(a) * 0.6), vel: new THREE.Vector3(Math.cos(a) * v, 12 + Math.random() * 12, Math.sin(a) * v),
         color: crumbCols[k % 3], size: 0.05 + Math.random() * 0.07, max: 20, gravity: -200, drag: 1.5, floor: surfaceY(lx, lz) + 0.04 });
     }
@@ -1634,22 +1654,22 @@ const contestUI = mountContestUI($('#contestDialog'), { getContest: () => contes
 function syncSubmit() {
   const btn = $('#btn-submit'), note = $('#submitNote'), name = $('#submitName');
   btn.hidden = !contest || contest.canWrite === false; note.textContent = '';
-  name.hidden = btn.hidden || !contest?.needsName;
+  $('#submitFields').hidden = btn.hidden;
   if (!name.value) { try { name.value = localStorage.getItem('canape.name') || ''; } catch { /* egal */ } }
   if (!contest) return;
   const mine = contest.mine();
   btn.disabled = !!mine;
-  name.hidden = name.hidden || !!mine;
+  if (mine) $('#submitFields').hidden = true;
   if (mine) note.textContent = `Du hast in ${roundLabel(contest.round)} schon eingereicht. Die nächste Runde beginnt ${formatWhen(roundEnd(contest.round))}.`;
 }
 $('#btn-submit').addEventListener('click', async () => {
   if (!contest || !lastServe) return;
   const btn = $('#btn-submit'); btn.disabled = true;
   try {
-    const name = $('#submitName').value.trim().slice(0, 24);
+    const name = $('#submitName').value.trim().slice(0, 24), title = $('#submitTitle').value.trim().slice(0, 40);
     try { localStorage.setItem('canape.name', name); } catch { /* egal */ }
-    await contest.submit({ photo: lastServe.contestPhoto, code: lastServe.code, verdict: lastServe.verdict, setting: lastServe.setting, name });
-    $('#submitName').hidden = true;
+    await contest.submit({ photo: lastServe.contestPhoto, code: lastServe.code, verdict: lastServe.verdict, setting: lastServe.setting, name, title });
+    $('#submitFields').hidden = true; $('#submitTitle').value = '';
     $('#submitNote').textContent = `Eingereicht für ${roundLabel(contest.round)}. Jetzt sind die anderen am Wischen.`;
   } catch (e) {
     if (e.code === 'already') syncSubmit();

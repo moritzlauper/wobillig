@@ -90,7 +90,12 @@
     <p class="when" id="serveWhen"></p>
     <p class="verdict" id="serveVerdict"></p>
     <div class="submit-row">
-      <input class="namefield" id="submitName" type="text" maxlength="24" autocomplete="nickname" placeholder="Dein Name (optional)" aria-label="Dein Name für den Wettbewerb" hidden>
+      <div class="namefields" id="submitFields" hidden>
+        <label class="fieldlbl" for="submitTitle">Name deiner Kreation</label>
+        <input class="namefield" id="submitTitle" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Lachs-Turm deluxe">
+        <label class="fieldlbl" for="submitName">Dein Name</label>
+        <input class="namefield" id="submitName" type="text" maxlength="24" autocomplete="nickname" placeholder="So erscheinst du in der Rangliste">
+      </div>
       <button class="pill" id="btn-submit" type="button" hidden>Im Wettbewerb einreichen</button>
       <p class="note" id="submitNote" role="status"></p>
     </div>

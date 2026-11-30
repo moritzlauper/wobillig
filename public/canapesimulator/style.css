@@ -311,3 +311,6 @@ button.tile { background: none; border: 0; padding: 0; text-align: left; cursor:
   .flash.go, .toast.show { animation: none; }
   .card img, .shutter span, .loader { transition: none; }
 }
+.namefields { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 8px; }
+.fieldlbl { font-size: 0.8rem; color: var(--cream); opacity: 0.8; width: min(100%, 320px); text-align: left; }
+.namefield { user-select: text; -webkit-user-select: text; }

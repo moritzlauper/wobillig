@@ -9,10 +9,10 @@ export const canapeRoundEnd = (round: number) => CANAPE_EPOCH + (round + 1) * CA
 export const CANAPE_SETTINGS = ['Apéro', 'Marmor', 'Spital', 'Hochzeit', 'Sterneküche', 'Kantine', 'Hundenapf'];
 const MAX_ENTRIES = 300, MAX_PER_IP = 3, PHOTO_SIZE = 420, MAX_PHOTO_BYTES = 160_000, MAX_CODE = 30_000;
 
-export type CanapeEntry = { id: string; owner: string; ip: string; name: string; code: string; verdict: string; setting: string; ts: number; hidden?: boolean };
+export type CanapeEntry = { id: string; owner: string; ip: string; name: string; title?: string; code: string; verdict: string; setting: string; ts: number; hidden?: boolean };
 // votes[voter][entryId]: +1 lecker, -1 nein
 export type CanapeRoundState = { version: 1; round: number; entries: CanapeEntry[]; votes: Record<string, Record<string, number>> };
-export type CanapeWinner = { round: number; id: string; name: string; code: string; verdict: string; setting: string; score: number; likes: number; nopes: number; count: number };
+export type CanapeWinner = { round: number; id: string; name: string; title?: string; code: string; verdict: string; setting: string; score: number; likes: number; nopes: number; count: number };
 export type CanapeHall = { version: 1; winners: CanapeWinner[]; settled: number[] };
 export type CanapeStore = {
   readRound(round: number): Promise<{ state: CanapeRoundState; etag?: string }>;
@@ -141,7 +141,7 @@ export function publicView(state: CanapeRoundState, hall: CanapeHall, owner: str
     endsAt: canapeRoundEnd(state.round),
     now,
     entries: ranking(state).map(({ entry, likes, nopes, score }) => ({
-      id: entry.id, name: entry.name, code: entry.code, verdict: entry.verdict, setting: entry.setting, ts: entry.ts,
+      id: entry.id, name: entry.name, title: entry.title || '', code: entry.code, verdict: entry.verdict, setting: entry.setting, ts: entry.ts,
       likes, nopes, score, mine: entry.owner === owner, myVote: mine[entry.id] ?? null, photo: photoUrl(state.round, entry.id),
     })),
     hall: hall.winners.slice(0, 30).map(winner => ({ ...winner, photo: photoUrl(winner.round, winner.id) })),
@@ -153,7 +153,7 @@ export async function submitEntry(store: CanapeStore, round: number, owner: stri
   const code = typeof input.code === 'string' && input.code.length <= MAX_CODE && /^[zj][A-Za-z0-9-]+$/.test(input.code) ? input.code : '';
   if (!code) throw new CanapeError('Das Canapé fehlt.', 400, 'code');
   const setting = CANAPE_SETTINGS.includes(String(input.setting)) ? String(input.setting) : 'Apéro';
-  const entry: CanapeEntry = { id: entryId(owner, round, secret), owner, ip: canapeIp(ip, round, secret), name: cleanText(input.name, 24) || 'Anonym',
+  const entry: CanapeEntry = { id: entryId(owner, round, secret), owner, ip: canapeIp(ip, round, secret), name: cleanText(input.name, 24) || 'Anonym', title: cleanText(input.title, 40),
     code, verdict: cleanText(input.verdict, 160), setting, ts: now };
   for (let attempt = 0; attempt < 5; attempt++) {
     const { state, etag } = await store.readRound(round);
@@ -194,7 +194,7 @@ export async function settleRounds(store: CanapeStore, current: number) {
       const [best] = ranking(state);
       if (best) {
         const { entry, likes, nopes, score } = best;
-        hall.winners.push({ round: r, id: entry.id, name: entry.name, code: entry.code, verdict: entry.verdict, setting: entry.setting, score, likes, nopes, count: ranking(state).length });
+        hall.winners.push({ round: r, id: entry.id, name: entry.name, title: entry.title || '', code: entry.code, verdict: entry.verdict, setting: entry.setting, score, likes, nopes, count: ranking(state).length });
       }
       hall.settled.push(r);
     }

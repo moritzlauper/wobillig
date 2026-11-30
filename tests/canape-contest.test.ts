@@ -31,9 +31,9 @@ it('reads the size of a JPEG and accepts only simulator photos', () => {
 });
 
 it('allows one entry per person and round, never a vote on the own entry', async () => {
-  const input = { photo: photo(), code: 'zAbc-01', name: '  Lena\u0000 ', verdict: 'Schlicht und elegant.', setting: 'Spital' };
+  const input = { photo: photo(), code: 'zAbc-01', name: '  Lena\u0000 ', title: ' Lachs-Turm ', verdict: 'Schlicht und elegant.', setting: 'Spital' };
   const state = await submitEntry(store, 3, 'anna', '1.1.1.1', input, 'secret', 1000);
-  expect(state.entries[0]).toMatchObject({ name: 'Lena', setting: 'Spital' });
+  expect(state.entries[0]).toMatchObject({ name: 'Lena', title: 'Lachs-Turm', setting: 'Spital' });
   expect(photos.size).toBe(1);
   await expect(submitEntry(store, 3, 'anna', '1.1.1.1', input, 'secret')).rejects.toMatchObject({ code: 'already' });
   await submitEntry(store, 3, 'ben', '2.2.2.2', { ...input, setting: 'Mond' }, 'secret', 2000);

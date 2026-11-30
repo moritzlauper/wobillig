@@ -100,12 +100,18 @@ export class SpreadLayer {
     this.poly = pts.map(([x, y]) => [(x - minX) / this.w * this.W, (maxY - y) / this.d * this.H]);
     // Randmaske: die Dicke läuft zum Brotrand hin auf null aus, damit man nirgends unter den Aufstrich sieht
     this.edge = T.canvas(this.W, this.H);
-    { const e = this.edge.getContext('2d'), fade = this.pxPerCm * 0.35;
+    // breiter Übergang: zum Rand hin wird es flach, in der Mitte bleibt die volle Höhe, so entsteht eine Kuppel
+    { const e = this.edge.getContext('2d'), fade = this.pxPerCm * 1.2;
       e.fillStyle = '#000'; e.fillRect(0, 0, this.W, this.H); e.fillStyle = '#fff'; e.fill(this.clip);
-      e.lineJoin = 'round'; e.strokeStyle = 'rgba(0,0,0,0.28)';
-      for (let i = 0; i < 7; i++) { e.lineWidth = fade * 2 * (1 - i / 7); e.stroke(this.clip); } }
+      e.lineJoin = 'round'; e.strokeStyle = 'rgba(0,0,0,0.12)';
+      for (let i = 0; i < 16; i++) { e.lineWidth = fade * 2 * (1 - i / 16); e.stroke(this.clip); }
+      // Ringe weichzeichnen, sonst sieht man an der Flanke Treppenstufen; danach wieder auf die Brotform beschneiden
+      const sm = T.canvas(Math.ceil(this.W / 10), Math.ceil(this.H / 10)), sc = sm.getContext('2d');
+      sc.imageSmoothingQuality = 'high'; sc.drawImage(this.edge, 0, 0, sm.width, sm.height);
+      e.imageSmoothingQuality = 'high'; e.drawImage(sm, 0, 0, this.W, this.H);
+      e.globalCompositeOperation = 'destination-in'; e.fill(this.clip); e.globalCompositeOperation = 'destination-over'; e.fillStyle = '#000'; e.fillRect(0, 0, this.W, this.H); e.globalCompositeOperation = 'source-over'; }
     this.map = T.tex(this.cv); this.bump = T.tex(this.hcv, { srgb: false }); this.thick = T.tex(this.tcv, { srgb: false });
-    this.maxThick = 0.6;
+    this.maxThick = 2.4;
     const mat = new THREE.MeshPhysicalMaterial({ map: this.map, bumpMap: this.bump, bumpScale: 5, displacementMap: this.thick, displacementScale: this.maxThick, transparent: false, alphaTest: 0.35, roughness: 0.3, clearcoat: 0, clearcoatRoughness: 0.08, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(this.w, this.d, 160, Math.max(8, Math.round(160 * this.d / this.w))), mat);
     this.mesh.castShadow = true;
@@ -194,8 +200,10 @@ export class SpreadLayer {
       for (let i = 2; i < pts.length; i += 2) tctx.lineTo(pts[i], pts[i + 1]);
       if (pts.length === 2) tctx.lineTo(pts[0] + 0.1, pts[1]);
       // schmaler als der sichtbare Strich, damit die Dicke vor dem Rand ausläuft (keine Wände, nichts zum Durchschauen)
-      tctx.globalAlpha = 0.04;
-      for (let k = 0; k < 10; k++) { tctx.lineWidth = bw * (0.78 - k * 0.07); tctx.stroke(); }
+      // additiv: jeder Strich legt gleich viel drauf, öfter streichen ergibt einen höheren Hügel
+      tctx.globalCompositeOperation = 'lighter';
+      tctx.globalAlpha = 0.011;
+      for (let k = 0; k < 10; k++) { tctx.lineWidth = bw * (0.8 - k * 0.07); tctx.stroke(); }
       tctx.restore();
     }
   }
@@ -215,12 +223,18 @@ export class SpreadLayer {
     const { ctx, hctx } = this;
     ctx.clearRect(0, 0, this.W, this.H); ctx.drawImage(this.ccv, 0, 0);
     hctx.globalAlpha = 1; hctx.fillStyle = '#000'; hctx.fillRect(0, 0, this.W, this.H); hctx.drawImage(this.chcv, 0, 0);
-    const t = this.tctx; t.globalAlpha = 1; t.fillStyle = '#000'; t.fillRect(0, 0, this.W, this.H); t.drawImage(this.ctcv, 0, 0);
+    // Dicke erst in eine Zwischenfläche, dann weichzeichnen: so entsteht ein runder Hügel ohne Stufen
+    if (!this.raw) { this.raw = T.canvas(this.W, this.H); this.rawctx = this.raw.getContext('2d'); this.small = T.canvas(Math.ceil(this.W / 7), Math.ceil(this.H / 7)); this.smallctx = this.small.getContext('2d'); }
+    const raw = this.rawctx; raw.globalAlpha = 1; raw.globalCompositeOperation = 'source-over'; raw.fillStyle = '#000'; raw.fillRect(0, 0, this.W, this.H); raw.drawImage(this.ctcv, 0, 0);
     const c = this.cur;
     if (c) {
       const pts = c.p.slice(c.chunk);
-      if (pts.length >= 2) this.drawChunk(ctx, hctx, c.s, pts, this.strokes.length * 31 + c.chunk, t);
+      if (pts.length >= 2) this.drawChunk(ctx, hctx, c.s, pts, this.strokes.length * 31 + c.chunk, raw);
     }
+    const sm = this.smallctx; sm.imageSmoothingEnabled = true; sm.imageSmoothingQuality = 'high';
+    sm.drawImage(this.raw, 0, 0, this.small.width, this.small.height);
+    const t = this.tctx; t.globalAlpha = 1; t.globalCompositeOperation = 'source-over'; t.imageSmoothingEnabled = true; t.imageSmoothingQuality = 'high';
+    t.drawImage(this.small, 0, 0, this.W, this.H);
     t.globalAlpha = 1; t.globalCompositeOperation = 'multiply'; t.drawImage(this.edge, 0, 0); t.globalCompositeOperation = 'source-over';
     this.map.needsUpdate = true; this.bump.needsUpdate = true; this.thick.needsUpdate = true;
   }
