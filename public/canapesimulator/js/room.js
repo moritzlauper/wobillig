@@ -25,23 +25,36 @@ function roundedBox(w, d, h, r, mats) {
   return mesh(g, mats);
 }
 
-const oak = () => once('oak', () => T.woodGrain(1024, [224, 186, 132], [198, 156, 102], [150, 102, 58], { rings: 6, seed: 1 }));
-const walnut = () => once('walnut', () => T.woodGrain(1024, [118, 80, 52], [92, 60, 38], [56, 34, 20], { rings: 9, seed: 3 }));
-const slateTex = () => once('slate', () => T.tex(T.paint(512, 512, (u, v, o) => {
-  const n = T.fbm(u * 6, v * 24, 4), c = T.mix([42, 44, 47], [62, 64, 68], n); o[0] = c[0]; o[1] = c[1]; o[2] = c[2];
-})));
-const marbleTex = () => once('marble', () => T.tex(T.marbleTexture()));
-const plasterTex = () => once('plaster', () => T.tex(T.paint(256, 256, (u, v, o) => {
-  const n = T.fbm(u * 10, v * 10, 4), c = T.mix([232, 222, 206], [214, 202, 184], n); o[0] = c[0]; o[1] = c[1]; o[2] = c[2];
-}), { repeat: 6 }));
-const plankTex = () => once('plank', () => T.tex(T.paint(512, 512, (u, v, o) => {
-  const row = Math.floor(v * 6), off = (row * 0.37) % 1, uu = (u + off) % 1;
-  const seam = (v * 6) % 1 < 0.02 || uu % 0.5 < 0.006;
-  const g = Math.sin((v * 6 * 9 + T.fbm(uu * 4 + row, v * 6, 3) * 4) * Math.PI);
-  const c = seam ? [70, 50, 34] : T.mix([150, 108, 70], [126, 88, 56], 0.5 + 0.5 * g);
-  o[0] = c[0]; o[1] = c[1]; o[2] = c[2];
-}), { repeat: 4 }));
-
+// Grosse Texturen liegen als Bilder unter tex/ (scripts/canape-assets.mjs). Fehlt eine Datei, wird sie wie früher berechnet.
+function fileTex(name, fallback, { srgb = true, repeat = null } = {}) {
+  return once('file:' + name, () => {
+    const t = new THREE.Texture();
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    t.anisotropy = 16;
+    if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+    const img = new Image();
+    img.onload = () => { t.image = img; t.needsUpdate = true; };
+    img.onerror = () => { t.image = fallback(); t.needsUpdate = true; };
+    img.src = 'tex/' + name;
+    return t;
+  });
+}
+export const TEX_FILES = {
+  'eiche.jpg': () => T.woodGrain(1024, [224, 186, 132], [198, 156, 102], [150, 102, 58], { rings: 6, seed: 1 }).color,
+  'eiche-relief.jpg': () => T.woodGrain(1024, [224, 186, 132], [198, 156, 102], [150, 102, 58], { rings: 6, seed: 1 }).bump,
+  'nussbaum.jpg': () => T.woodGrain(1024, [118, 80, 52], [92, 60, 38], [56, 34, 20], { rings: 9, seed: 3 }).color,
+  'nussbaum-relief.jpg': () => T.woodGrain(1024, [118, 80, 52], [92, 60, 38], [56, 34, 20], { rings: 9, seed: 3 }).bump,
+  'marmor.jpg': () => T.marbleTexture(),
+  'schiefer.jpg': () => T.paint(512, 512, (u, v, o) => { const n = T.fbm(u * 6, v * 24, 4), c = T.mix([42, 44, 47], [62, 64, 68], n); o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }),
+  'parkett.jpg': () => T.paint(512, 512, (u, v, o) => {
+    const row = Math.floor(v * 6), off = (row * 0.37) % 1, uu = (u + off) % 1;
+    const seam = (v * 6) % 1 < 0.02 || uu % 0.5 < 0.006;
+    const g = Math.sin((v * 6 * 9 + T.fbm(uu * 4 + row, v * 6, 3) * 4) * Math.PI);
+    const c = seam ? [70, 50, 34] : T.mix([150, 108, 70], [126, 88, 56], 0.5 + 0.5 * g);
+    o[0] = c[0]; o[1] = c[1]; o[2] = c[2];
+  }),
+  'verputz.jpg': () => T.paint(256, 256, (u, v, o) => { const n = T.fbm(u * 10, v * 10, 4), c = T.mix([232, 222, 206], [214, 202, 184], n); o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }),
+};
 // ---------- Platten ----------
 export const PLATTERS = [
   { id: 'marmor', name: 'Marmorplatte' },
@@ -61,7 +74,7 @@ export function buildPlatter(id) {
   let h = 1.2;
   if (id === 'brett') {
     h = 1.6;
-    const w = oak(), wood = M({ map: T.tex(w.color), bumpMap: T.tex(w.bump, { srgb: false }), bumpScale: 0.4, roughness: 0.55 });
+    const wood = M({ map: fileTex('eiche.jpg', TEX_FILES['eiche.jpg']), bumpMap: fileTex('eiche-relief.jpg', TEX_FILES['eiche-relief.jpg'], { srgb: false }), bumpScale: 0.4, roughness: 0.55 });
     g.add(roundedBox(20, 12.5, h, 1.2, wood));
     // Griff minimal tiefer, sonst flimmern die übereinanderliegenden Oberseiten
     const handle = roundedBox(6, 3.6, h - 0.04, 1.2, wood); handle.position.set(12.4, -0.04, 0); g.add(handle);
@@ -82,11 +95,11 @@ export function buildPlatter(id) {
     }
   } else if (id === 'schiefer') {
     h = 0.8;
-    g.add(roundedBox(19, 11.5, h, 0.5, M({ map: slateTex(), roughness: 0.85 })));
+    g.add(roundedBox(19, 11.5, h, 0.5, M({ map: fileTex('schiefer.jpg', TEX_FILES['schiefer.jpg']), roughness: 0.85 })));
     shapes.push({ s: new CANNON.Box(V(9.5, h / 2, 5.75)), o: V(0, -h / 2, 0) });
   } else {
     h = 1.2;
-    g.add(roundedBox(18, 13, h, 1.0, M({ map: marbleTex(), roughness: 0.22 })));
+    g.add(roundedBox(18, 13, h, 1.0, M({ map: fileTex('marmor.jpg', TEX_FILES['marmor.jpg']), roughness: 0.22 })));
     shapes.push({ s: new CANNON.Box(V(9, h / 2, 6.5)), o: V(0, -h / 2, 0) });
   }
   return { group: g, shapes, h };
@@ -96,15 +109,14 @@ export function buildPlatter(id) {
 export function buildRoom() {
   const room = new THREE.Group();
   // Tisch: Platte 160 × 100 cm, Oberseite bei y = 0 (die ganze Gruppe wird unter die Platte geschoben)
-  const wt = walnut(), tmap = T.tex(wt.color), tbump = T.tex(wt.bump, { srgb: false });
-  for (const t of [tmap, tbump]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 3); }
+  const tmap = fileTex('nussbaum.jpg', TEX_FILES['nussbaum.jpg'], { repeat: [5, 3] }), tbump = fileTex('nussbaum-relief.jpg', TEX_FILES['nussbaum-relief.jpg'], { srgb: false, repeat: [5, 3] });
   const table = mesh(new THREE.BoxGeometry(160, 4, 100), P({ map: tmap, bumpMap: tbump, bumpScale: 0.4, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.25 }), false);
   table.position.y = -2; room.add(table);
   const legMat = M({ color: rgb([52, 34, 22]), roughness: 0.6 });
   for (const [x, z] of [[-74, -44], [74, -44], [-74, 44], [74, 44]]) { const l = mesh(new THREE.BoxGeometry(5, 72, 5), legMat, false); l.position.set(x, -40, z); room.add(l); }
   // Raum
-  const wall = M({ map: plasterTex(), roughness: 0.95, side: THREE.BackSide });
-  const floor = M({ map: plankTex(), roughness: 0.7, side: THREE.BackSide });
+  const wall = M({ map: fileTex('verputz.jpg', TEX_FILES['verputz.jpg'], { repeat: [6, 6] }), roughness: 0.95, side: THREE.BackSide });
+  const floor = M({ map: fileTex('parkett.jpg', TEX_FILES['parkett.jpg'], { repeat: [4, 4] }), roughness: 0.7, side: THREE.BackSide });
   const ceil = M({ color: 0xf4efe6, roughness: 1, side: THREE.BackSide });
   const box = new THREE.Mesh(new THREE.BoxGeometry(520, 300, 440), [wall, wall, ceil, floor, wall, wall]);
   box.position.y = 300 / 2 - 76; box.receiveShadow = true;

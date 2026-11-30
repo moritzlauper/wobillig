@@ -311,7 +311,7 @@ function folded(id, w, d, amp, texFn, seed, opt = {}) {
   const thick = opt.thick ?? 0.1;
   const mat = once(`mat:${id}:${variant}`, () => P({ map: T.tex(texFn(variant * 5.3)), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.35, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color(1, 0.85, 0.8) }));
   const ph = r() * 6, ph2 = r() * 6;
-  const fold = (x, z) => amp * Math.sin(x * 2.3 + ph) + amp * 0.4 * Math.sin(z * 3.1 + ph2) + (T.fbm(x + seed, z, 2) - 0.5) * amp * 0.6;
+  const fold = (x, z) => amp * Math.sin(x * (opt.waves ?? 2.3) + ph) + amp * 0.35 * Math.sin(x * 5.1 + ph2) + amp * 0.3 * Math.sin(z * 3.1 + ph2) + (T.fbm(x + seed, z, 2) - 0.5) * amp * 0.6;
   const g = new THREE.PlaneGeometry(w, d, 64, 44); g.rotateX(-Math.PI / 2);
   const pos = g.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setY(i, fold(pos.getX(i), pos.getZ(i)) + thick / 2);
@@ -320,7 +320,7 @@ function folded(id, w, d, amp, texFn, seed, opt = {}) {
   const grp = new THREE.Group();
   grp.add(mesh(g, mat), mesh(bottom, mat));
   // Rand: Streifen entlang des Umrisses
-  const outline = once(`outline:${id}:${variant}`, () => T.blobOutline(variant * 5.3, opt.sx ?? 0.47, opt.sy ?? 0.44, opt.wob ?? 0.25));
+  const outline = once(`outline:${id}:${variant}`, () => T.blobOutline(variant * 5.3, opt.sx ?? 0.47, opt.sy ?? 0.44, opt.wob ?? 0.25, 96, opt.p ?? 2));
   const verts = [], idx = [];
   outline.forEach(([u, v], i) => {
     const x = (u - 0.5) * w, z = (v - 0.5) * d, y = fold(x, z);
@@ -350,18 +350,21 @@ export const TOPPINGS = [
   // Fisch & Fleisch
   { id: 'lachs', name: 'Rauchlachs', cat: 'Fisch & Fleisch', build(seed) {
     // verschiedene Grössen, von der kleinen Tranche bis zur grossen Scheibe
-    const r = T.makeRng(seed), s = 0.75 + r() * 0.6;
-    const obj = folded('lachs', 4.6 * s, 3.0 * s, 0.16, T.salmonTexture, seed, { thick: 0.11, rim: [236, 128, 86] });
-    return { obj, shapes: [{ s: new CANNON.Box(V(1.9 * s, 0.14, 1.2 * s)) }], mass: 0.4, h: 0.18 };
+    // längliche Tranchen in verschiedenen Grössen: zwei grosse decken ein Canapé
+    const r = T.makeRng(seed), s = 0.8 + r() * 0.4;
+    const obj = folded('lachs', 7.0 * s, 3.9 * s, 0.24, T.salmonTexture, seed, { thick: 0.08, rim: [222, 98, 56], ...T.SALMON_SHAPE, waves: 1.9 });
+    return { obj, shapes: [{ s: new CANNON.Box(V(2.9 * s, 0.13, 1.5 * s)) }], mass: 0.4, h: 0.18 };
   } },
   { id: 'schinken', name: 'Rohschinken', cat: 'Fisch & Fleisch', build(seed) {
-    const r = T.makeRng(seed), s = 0.8 + r() * 0.5;
-    const obj = folded('schinken', 4.6 * s, 3.2 * s, 0.22, T.hamTexture, seed + 3, { thick: 0.08, rim: [196, 78, 88], sy: 0.45, wob: 0.35 });
-    return { obj, shapes: [{ s: new CANNON.Box(V(1.9 * s, 0.18, 1.25 * s)) }], mass: 0.4, h: 0.24 };
+    const r = T.makeRng(seed), s = 0.8 + r() * 0.4;
+    const obj = folded('schinken', 7.4 * s, 3.8 * s, 0.26, T.hamTexture, seed + 3, { thick: 0.06, rim: [176, 56, 68], ...T.HAM_SHAPE, waves: 1.7 });
+    return { obj, shapes: [{ s: new CANNON.Box(V(3.0 * s, 0.12, 1.45 * s)) }], mass: 0.35, h: 0.18 };
   } },
   { id: 'salami', name: 'Salami', cat: 'Fisch & Fleisch', build(seed) {
-    const s = 0.92 + T.makeRng(seed)() * 0.16;
-    return { ...slice('salami', 1.4 * s, 0.16, T.salamiTexture, [150, 70, 64], { rough: 0.45, clear: 0.25, seed }), mass: 0.35 };
+    // dünne Scheibe, die sich anschmiegt und über Kanten hängt
+    const s = 0.9 + T.makeRng(seed)() * 0.2, D = 4.6 * s;
+    const obj = folded('salami', D, D, 0.05, () => T.salamiSheetTexture(), seed, { thick: 0.09, rim: [190, 172, 160], sx: 0.5, sy: 0.5, wob: 0, p: 2, waves: 1.2 });
+    return { obj, shapes: [{ s: new CANNON.Cylinder(D * 0.48, D * 0.48, 0.12, 14) }], mass: 0.3, h: 0.08 };
   } },
   { id: 'crevette', name: 'Crevette', cat: 'Fisch & Fleisch', build(seed) {
     const r = T.makeRng(seed), s = 0.9 + r() * 0.2;
@@ -581,24 +584,25 @@ export const TOPPINGS = [
   } },
   { id: 'tupfer', name: 'Frischkäsetupfer', cat: 'Kräuter & Deko', build(seed) {
     const r = T.makeRng(seed);
-    const mat = once('mat:tupfer', () => M({ color: rgb([250, 248, 240]), roughness: 0.55 }));
+    // weich und leicht zerlaufen, wie frisch gespritzter Frischkäse
+    const mat = once('mat:tupfer', () => P({ color: rgb([250, 248, 240]), roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.25 }));
     const pts = [], turns = 2.4, ph = r() * 6;
-    for (let i = 0; i <= 80; i++) { const t = i / 80, a = ph + t * turns * Math.PI * 2, rad = 0.62 * (1 - t) + 0.04; pts.push(new THREE.Vector3(Math.cos(a) * rad, 0.2 + t * 0.85, Math.sin(a) * rad)); }
+    for (let i = 0; i <= 80; i++) { const t = i / 80, a = ph + t * turns * Math.PI * 2, rad = 0.74 * (1 - t) + 0.05; pts.push(new THREE.Vector3(Math.cos(a) * rad, 0.12 + t * 0.5 - t * t * 0.08, Math.sin(a) * rad)); }
     const path = new THREE.CatmullRomCurve3(pts);
-    const segs = 160, rs = 12, g = new THREE.TubeGeometry(path, segs, 0.3, rs, false), pos = g.attributes.position;
+    const segs = 160, rs = 12, g = new THREE.TubeGeometry(path, segs, 0.33, rs, false), pos = g.attributes.position;
     for (let i = 0; i <= segs; i++) {
       const u = i / segs, c = path.getPointAt(u), tp = 1 - u * 0.75;
       for (let j = 0; j <= rs; j++) {
         const k = i * (rs + 1) + j; const v = new THREE.Vector3().fromBufferAttribute(pos, k).sub(c);
-        const ridge = 1 + 0.12 * Math.cos(j / rs * Math.PI * 2 * 6);
-        v.multiplyScalar(tp * ridge).add(c); pos.setXYZ(k, v.x, v.y, v.z);
+        const ridge = 1 + 0.05 * Math.cos(j / rs * Math.PI * 2 * 6);
+        v.multiplyScalar(tp * ridge); v.y *= 0.72; v.add(c); pos.setXYZ(k, v.x, v.y, v.z);
       }
     }
     g.computeVertexNormals();
-    const base = new THREE.SphereGeometry(0.7, 20, 10); base.scale(1, 0.38, 1); base.translate(0, 0.2, 0);
+    const base = new THREE.SphereGeometry(0.86, 24, 12); base.scale(1, 0.26, 1); base.translate(0, 0.12, 0);
     const grp = new THREE.Group(); grp.add(mesh(g, mat), mesh(base, mat));
-    grp.children.forEach((c) => (c.position.y = -0.55));
-    return { obj: grp, shapes: [{ s: new CANNON.Cylinder(0.25, 0.8, 1.1, 10) }], mass: 0.12, h: 0.55 };
+    grp.children.forEach((c) => (c.position.y = -0.35));
+    return { obj: grp, shapes: [{ s: new CANNON.Cylinder(0.3, 0.9, 0.7, 10) }], mass: 0.12, h: 0.35 };
   } },
   { id: 'gold', name: 'Blattgold', cat: 'Kräuter & Deko', build(seed) {
     const r = T.makeRng(seed);

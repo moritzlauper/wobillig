@@ -406,39 +406,66 @@ export const figTexture = () => circular(512, (r, a, x, y, o) => {
 });
 
 // ---------- flache Lappen mit Alpha-Umriss ----------
-function blob(u, v, seed, sx = 0.47, sy = 0.44, wob = 0.25) {
-  const dx = (u - 0.5) / sx, dy = (v - 0.5) / sy;
-  return Math.hypot(dx, dy) + (fbm(u * 3 + seed, v * 3, 3) - 0.5) * wob;
+// p = 2 ergibt eine Ellipse, grössere p eine Form mit geraden Seiten und runden Ecken
+function blob(u, v, seed, sx = 0.47, sy = 0.44, wob = 0.25, p = 2) {
+  const dx = Math.abs(u - 0.5) / sx, dy = Math.abs(v - 0.5) / sy;
+  const r = p === 2 ? Math.hypot(dx, dy) : Math.pow(dx ** p + dy ** p, 1 / p);
+  return r + (fbm(u * 3 + seed, v * 3, 3) - 0.5) * wob;
 }
 // Umriss eines Lappens in Texturkoordinaten (u nach rechts, v nach unten), passend zur Alpha-Kante
-export function blobOutline(seed, sx = 0.47, sy = 0.44, wob = 0.25, n = 72) {
+export function blobOutline(seed, sx = 0.47, sy = 0.44, wob = 0.25, n = 72, p = 2) {
   const out = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
     let lo = 0, hi = 0.75;
-    for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (blob(0.5 + ca * m, 0.5 + sa * m, seed, sx, sy, wob) > 1) hi = m; else lo = m; }
+    for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (blob(0.5 + ca * m, 0.5 + sa * m, seed, sx, sy, wob, p) > 1) hi = m; else lo = m; }
     out.push([0.5 + ca * lo, 0.5 + sa * lo]);
   }
   return out;
 }
-export const salmonTexture = (seed = 0) => paint(512, 384, (u, v, o) => {
-  const b = blob(u, v, seed);
-  if (b > 1) { set(o, [240, 130, 80], 0); return; }
-  const n = fbm(u * 4 + seed, v * 4, 3);
-  const f = Math.sin((u * 13 + v * 5 + n * 3) * Math.PI);
-  let c = mix([244, 136, 84], [232, 112, 66], n);
-  c = mix(c, [252, 206, 176], smooth(0.82, 0.97, Math.abs(f)) * 0.9);
-  c = mix(c, [156, 96, 88], smooth(0.8, 1, b) * smooth(0.55, 0.9, v) * 0.7);
+// Rauchlachs-Tranche: längliches Rechteck mit runden Ecken, kräftiges Orange, nur feine Fettlinien
+export const SALMON_SHAPE = { sx: 0.485, sy: 0.46, wob: 0.1, p: 4 };
+export const salmonTexture = (seed = 0) => paint(640, 360, (u, v, o) => {
+  const b = blob(u, v, seed, SALMON_SHAPE.sx, SALMON_SHAPE.sy, SALMON_SHAPE.wob, SALMON_SHAPE.p);
+  if (b > 1) { set(o, [230, 104, 60], 0); return; }
+  const n = fbm(u * 3 + seed, v * 3, 4), fine = fbm(u * 40 + seed, v * 14, 2);
+  const f = Math.abs(Math.sin((u * 7.5 + v * 2.6 + n * 1.1) * Math.PI));
+  let c = mix([238, 112, 62], [226, 92, 50], n);
+  c = mix(c, [246, 136, 84], fine * 0.35);
+  c = mix(c, [250, 182, 146], smooth(0.955, 0.995, f) * 0.75);
+  c = mix(c, [252, 168, 124], smooth(0.85, 0.99, b) * 0.35);
+  c = mix(c, [150, 98, 92], smooth(0.86, 0.99, v) * smooth(0.75, 0.98, b) * 0.6);
   set(o, c, 255);
 });
-export const hamTexture = (seed = 0) => paint(512, 384, (u, v, o) => {
-  const b = blob(u, v, seed, 0.47, 0.45, 0.35);
-  if (b > 1) { set(o, [190, 60, 70], 0); return; }
-  const n = fbm(u * 5 + seed, v * 5, 4);
-  let c = mix([196, 66, 78], [150, 36, 52], n);
-  c = mix(c, [236, 200, 196], smooth(0.62, 0.7, fbm(u * 9 + 3, v * 9, 3)) * 0.5);
-  const fat = u + (fbm(v * 4, seed, 2) - 0.5) * 0.18;
-  c = mix(c, [246, 234, 224], smooth(0.24, 0.16, fat));
+// Rohschinken: längliche, unregelmässige Tranche, tiefrot, feine Marmorierung, heller Fettrand an einer Längsseite
+export const HAM_SHAPE = { sx: 0.485, sy: 0.455, wob: 0.2, p: 3 };
+export const hamTexture = (seed = 0) => paint(640, 340, (u, v, o) => {
+  const b = blob(u, v, seed, HAM_SHAPE.sx, HAM_SHAPE.sy, HAM_SHAPE.wob, HAM_SHAPE.p);
+  if (b > 1) { set(o, [176, 52, 64], 0); return; }
+  const n = fbm(u * 3 + seed, v * 3, 4), fine = fbm(u * 30 + seed, v * 9, 2);
+  let c = mix([182, 54, 66], [140, 30, 46], n);
+  c = mix(c, [204, 84, 92], fine * 0.3);
+  const marb = Math.pow(1 - Math.abs(Math.sin((u * 5 + v * 1.5 + fbm(u * 6 + 2, v * 6, 3) * 2.2) * Math.PI)), 22);
+  c = mix(c, [238, 206, 200], marb * 0.55);
+  const edge = v + (fbm(u * 5 + seed, 7, 3) - 0.5) * 0.14;
+  const fatBand = smooth(0.74, 0.84, edge);
+  c = mix(c, [246, 234, 222], fatBand);
+  c = mix(c, [214, 120, 128], smooth(0.85, 1, b) * (1 - fatBand) * 0.35);
+  set(o, c, 255);
+});
+
+// Salami als dünne, biegsame Scheibe mit Pelle; ausserhalb des Kreises durchsichtig
+export const salamiSheetTexture = () => paint(512, 512, (u, v, o) => {
+  const x = (u - 0.5) * 2, y = (0.5 - v) * 2, rr = Math.hypot(x, y);
+  if (rr > 1) { set(o, [200, 186, 176], 0); return; }
+  if (rr > 0.955) { set(o, mix([222, 212, 202], [176, 156, 146], fbm(Math.atan2(y, x) * 4, 2, 2))); return; }
+  const n = fbm(x * 6, y * 6, 4);
+  let c = mix([172, 44, 50], [116, 22, 30], n);
+  const f = worley(x * 7 + 50, y * 7); const id = WORLEY_ID;
+  const fat = id > 0.45 ? smooth(0.32, 0.2, f) : 0;
+  c = mix(c, [246, 226, 216], fat);
+  const p = worley(x * 13 + 9, y * 13);
+  c = mix(c, [30, 20, 18], WORLEY_ID > 0.9 ? smooth(0.12, 0.05, p) : 0);
   set(o, c, 255);
 });
 

@@ -249,21 +249,31 @@ function drawFx(ctx, f, px, py, k, onSpread) {
     g.addColorStop(0, `rgba(120,64,26,${a})`); g.addColorStop(1, 'rgba(120,64,26,0)');
     ctx.fillStyle = g; ctx.fillRect(px - R, py - R, R * 2, R * 2);
   } else if (type === 2) {
-    const rnd = T.makeRng(d + 1);
-    ctx.strokeStyle = 'rgba(40,24,12,0.85)'; ctx.lineCap = 'round';
-    const n = 5 + Math.floor(rnd() * 3);
-    for (let i = 0; i < n; i++) {
-      let a0 = (i / n) * Math.PI * 2 + rnd() * 0.6, x = px, y = py;
-      const len = R * (0.5 + rnd() * 0.7);
-      ctx.lineWidth = 1.6 + rnd() * 1.4; ctx.beginPath(); ctx.moveTo(x, y);
-      for (let s = 0; s < 6; s++) { a0 += (rnd() - 0.5) * 0.9; x += Math.cos(a0) * len / 6; y += Math.sin(a0) * len / 6; ctx.lineTo(x, y); }
-      ctx.stroke();
+    // eingedrückte Stelle: verdichtete, etwas dunklere Krume mit weichem Rand, keine Risslinien
+    const rnd = T.makeRng(d + 1), Rr = R * (0.85 + rnd() * 0.25);
+    const g = ctx.createRadialGradient(px, py, Rr * 0.05, px, py, Rr);
+    if (onSpread) {
+      g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.7, 'rgba(0,0,0,0.05)'); g.addColorStop(0.86, 'rgba(0,0,0,0.09)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    } else {
+      g.addColorStop(0, 'rgba(176,146,104,0.30)'); g.addColorStop(0.6, 'rgba(176,146,104,0.18)'); g.addColorStop(0.82, 'rgba(120,92,60,0.14)'); g.addColorStop(1, 'rgba(120,92,60,0)');
     }
-    const g = ctx.createRadialGradient(px, py, 0, px, py, R * 0.45);
-    g.addColorStop(0, 'rgba(60,36,18,0.45)'); g.addColorStop(1, 'rgba(60,36,18,0)');
-    ctx.fillStyle = g; ctx.fillRect(px - R, py - R, R * 2, R * 2);
+    ctx.fillStyle = g; ctx.fillRect(px - Rr, py - Rr, Rr * 2, Rr * 2);
   }
   ctx.restore();
+}
+// Hammer drückt den Aufstrich in der Mitte flach und schiebt ihn zu einem Wulst
+function dentSpread(L, f, px, py, k) {
+  if (f[0] !== 2) return;
+  const R = Math.max(2, f[3] * k), t = L.ctctx;
+  t.save(); t.globalCompositeOperation = 'destination-out';
+  let g = t.createRadialGradient(px, py, 0, px, py, R * 0.75);
+  g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  t.fillStyle = g; t.fillRect(px - R, py - R, R * 2, R * 2);
+  t.globalCompositeOperation = 'source-atop';
+  g = t.createRadialGradient(px, py, R * 0.6, px, py, R * 1.1);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  t.fillStyle = g; t.fillRect(px - R * 1.2, py - R * 1.2, R * 2.4, R * 2.4);
+  t.restore();
 }
 function paintFx(f) {
   const [px, py, k] = worldToPx(f[1], f[2]);
@@ -271,6 +281,7 @@ function paintFx(f) {
   base.topMap.needsUpdate = true;
   const L = base.spread;
   drawFx(L.cctx, f, px, py, k, true);
+  dentSpread(L, f, px, py, k);
   L.render();
 }
 // f[6] = Anzahl Striche beim Entstehen der Spur. Spätere Striche decken die Spur zu.
@@ -278,7 +289,7 @@ function addFx(f) { if (f[6] === undefined) f[6] = base.spread.strokes.length; f
 function spreadFxHook(i, last) {
   const L = base.spread;
   for (const f of fx) {
-    if (f[6] === i || (last && f[6] > i)) { const [px, py, k] = worldToPx(f[1], f[2]); drawFx(L.cctx, f, px, py, k, true); }
+    if (f[6] === i || (last && f[6] > i)) { const [px, py, k] = worldToPx(f[1], f[2]); drawFx(L.cctx, f, px, py, k, true); dentSpread(L, f, px, py, k); }
   }
 }
 
@@ -432,16 +443,33 @@ function setSquash(it, s) {
 // ---------- Weiche Lappen ----------
 // Lachs und Schinken schmiegen sich an, sobald sie ruhen: Teile, die frei in der Luft hängen, sinken auf die
 // Unterlage oder hängen über die Kante, statt wie ein Brett abzustehen.
-const _dv = new THREE.Vector3();
+const _dv = new THREE.Vector3(), _rf = new CANNON.Vec3(), _rt = new CANNON.Vec3();
+// Höchster Punkt unter (x, z) laut Physik, ohne den Lappen selbst. Schnell, weil nur einfache Formen geprüft werden.
+function physSurfaceY(x, z, own) {
+  let best = -Infinity;
+  _rf.set(x, 60, z); _rt.set(x, -30, z);
+  world.raycastAll(_rf, _rt, { skipBackfaces: true }, (r) => { if (r.body !== own && r.hitPointWorld.y > best) best = r.hitPointWorld.y; });
+  return best === -Infinity ? -3 : best;
+}
 function drapeItem(it) {
   const D = it.obj.userData.drape; if (!D) return;
   it.obj.updateMatrixWorld(true);
-  const NX = 16, NZ = 11, sy = it.obj.scale.y || 1, ex = new Set([it]);
-  const surf = new Float32Array((NX + 1) * (NZ + 1));
+  const NX = 30, NZ = 18, W = NX + 1, sy = it.obj.scale.y || 1;
+  let surf = new Float32Array(W * (NZ + 1));
   for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
     _dv.set((i / NX - 0.5) * D.w, 0, (j / NZ - 0.5) * D.d).applyMatrix4(it.obj.matrixWorld);
-    surf[j * (NX + 1) + i] = Math.max(-4, (surfaceY(_dv.x, _dv.z, ex) - _dv.y) / sy);
+    surf[j * W + i] = Math.max(-5, (physSurfaceY(_dv.x, _dv.z, it.body) - _dv.y) / sy);
   }
+  // Erst ausweiten (der Knick beginnt ausserhalb der Kante), dann glätten (weiche Falte)
+  const at = (a, i, j) => a[Math.min(NZ, Math.max(0, j)) * W + Math.min(NX, Math.max(0, i))];
+  let dil = new Float32Array(surf.length);
+  for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { let m = -Infinity; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) m = Math.max(m, at(surf, i + a, j + b)); dil[j * W + i] = m; }
+  for (let pass = 0; pass < 2; pass++) {
+    const sm = new Float32Array(dil.length);
+    for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { let t = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) t += at(dil, i + a, j + b); sm[j * W + i] = Math.max(t / 9, surf[j * W + i]); }
+    dil = sm;
+  }
+  surf = dil;
   const bil = (arr, gx, gz, nx, nz) => {
     const x = Math.min(nx, Math.max(0, gx)), z = Math.min(nz, Math.max(0, gz));
     const i = Math.min(nx - 1, Math.floor(x)), j = Math.min(nz - 1, Math.floor(z)), fx = x - i, fz = z - j, w = nx + 1;
@@ -454,8 +482,8 @@ function drapeItem(it) {
     return (y(i, j) * (1 - fx) + y(i + 1, j) * fx) * (1 - fz) + (y(i, j + 1) * (1 - fx) + y(i + 1, j + 1) * fx) * fz;
   };
   const delta = (x, z) => {
-    const s = bil(surf, (x / D.w + 0.5) * NX, (z / D.d + 0.5) * NZ, NX, NZ), yb = fold(x, z), gap = yb - s;
-    return gap > 0.22 ? -(gap - 0.22) * 0.95 : gap < 0 ? -gap * 0.6 : 0;
+    const s = bil(surf, (x / D.w + 0.5) * NX, (z / D.d + 0.5) * NZ, NX, NZ) + 0.02, yb = fold(x, z), gap = yb - s;
+    return gap > 0.12 ? -(gap - 0.12) * 0.97 : gap < 0 ? -gap : 0;
   };
   D.geos.forEach((g, gi) => {
     const p = g.attributes.position, b = D.base[gi];
@@ -546,8 +574,12 @@ function clearPuddles() { for (const p of puddles) { scene.remove(p.mesh); p.mes
 // ---------- Kamera ----------
 const cam = { az: 0, pol: 0.9, zoom: 1, cur: null };
 const TOP_POL = 0.1, SIDE_POL = 0.9;
+// Die Kamera folgt der Turmhöhe nur bei echten Änderungen, sonst zuckt sie bei jeder kleinen Bewegung mit
+let camH = 1;
 function camGoal() {
-  const R = base ? base.radius : 2.5, H = Math.max(stats.height, base ? base.top : 1);
+  const target = Math.max(stats.height, base ? base.top : 1);
+  if (Math.abs(target - camH) > 0.5) camH = target;
+  const R = base ? base.radius : 2.5, H = camH;
   const want = Math.max(R * 2 * 1.5, 7.5, H * (0.9 + cam.pol * 0.6) + 2.5, photo ? photo.span : 0);
   const vfov = (camera.fov * Math.PI) / 180;
   const span = camera.aspect < 1 ? want / camera.aspect : want;
@@ -949,13 +981,13 @@ function impact(x, z) {
     base.crush = Math.min(0.55, base.crush + 0.12);
     makeBaseBody();
     addFx([2, x, z, 1.5, 1, Math.floor(Math.random() * 9999)]);
-    const crumbs = items.filter((i) => i.def.id === 'kruemel');
-    for (let k = 0; k < Math.max(0, crumbs.length + 6 - 60); k++) removeItem(crumbs[k]);
-    for (let k = 0; k < 6; k++) {
-      const it = createItem(KRUEMEL, Math.floor(Math.random() * 1e6));
-      const a = Math.random() * Math.PI * 2;
-      addBody(it, new THREE.Vector3(x + Math.cos(a) * 0.8, base.top + 0.4, z + Math.sin(a) * 0.8), new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 3, Math.random() * 3, 0)));
-      it.body.velocity.set(Math.cos(a) * (5 + Math.random() * 9), 16 + Math.random() * 14, Math.sin(a) * (5 + Math.random() * 9));
+    // Krümel nur als Effekt (keine Physik-Körper, die alles in Unruhe versetzen)
+    const crumbCols = [col([238, 222, 186]), col([226, 204, 160]), col([196, 132, 66])];
+    for (let k = 0; k < 14; k++) {
+      const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 8, fly = 0.35;
+      const lx = x + Math.cos(a) * (0.6 + v * fly), lz = z + Math.sin(a) * (0.6 + v * fly);
+      particles.spawn({ pos: new THREE.Vector3(x + Math.cos(a) * 0.6, base.top + 0.3, z + Math.sin(a) * 0.6), vel: new THREE.Vector3(Math.cos(a) * v, 12 + Math.random() * 12, Math.sin(a) * v),
+        color: crumbCols[k % 3], size: 0.05 + Math.random() * 0.07, max: 20, gravity: -200, drag: 1.5, floor: surfaceY(lx, lz) + 0.04 });
     }
     if (base.soak > 0.3 && base.lastDrink >= 0) splash(x, base.top, z, DRINKS[base.lastDrink].c, 30);
   }
@@ -1226,6 +1258,27 @@ carousel.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 // ---------- Vorschaubilder ----------
+// Fertige Bilder unter thumbs/ (scripts/canape-assets.mjs). Passen sie nicht mehr zur Zutatenliste, wird gerendert.
+function thumbSignature() {
+  return [BASES.map((b) => b.id), PLATTERS.map((p) => p.id), T.SPREADS.map((s) => s.id), DRINKS.map((d) => d.id), TOPPINGS.filter((t) => !t.hidden).map((t) => t.id)].map((a) => a.join(',')).join('|');
+}
+async function loadThumbFiles() {
+  if (/thumbs=render/.test(location.search)) return false;
+  try {
+    const r = await fetch('thumbs/index.json', { cache: 'no-cache' });
+    if (!r.ok) return false;
+    const m = await r.json();
+    if (m.sig !== thumbSignature()) return false;
+    const f = (k) => 'thumbs/' + m.files[k];
+    for (const b of BASES) thumbs.base[b.id] = f('base:' + b.id);
+    for (const p of PLATTERS) thumbs.platter[p.id] = f('platter:' + p.id);
+    T.SPREADS.forEach((s, i) => { thumbs.spread[i] = f('spread:' + i); });
+    DRINKS.forEach((d, i) => { thumbs.drink[i] = f('drink:' + i); });
+    TOPPINGS.forEach((t, i) => { if (!t.hidden) thumbs.top[i] = f('top:' + i); });
+    thumbs.glaze = f('glaze');
+    return true;
+  } catch { return false; }
+}
 async function renderThumbs() {
   const size = 176;
   const tr = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -1324,6 +1377,7 @@ window.addEventListener('keydown', (e) => {
 
 function clearAll() {
   endPour(); endTorch(); endGlaze();
+  particles.list.length = 0;
   while (pins.length) removePin(pins[0]);
   for (const it of items.slice()) removeItem(it);
   clearPuddles();
@@ -1684,8 +1738,10 @@ function loop(t) {
       const b = it.body, calm = b.velocity.lengthSquared() < 1.5 && b.angularVelocity.lengthSquared() < 0.6;
       it.restT = calm ? (it.restT || 0) + dt : 0;
       const resting = b.sleepState === CANNON.Body.SLEEPING || b.type === CANNON.Body.STATIC || paused || it.restT > 0.35;
-      if (resting && !it.draped) drapeItem(it);
-      else if (!resting && it.draped && b.velocity.lengthSquared() > 4) undrapeItem(it);
+      // Puffer: erst bei deutlicher Bewegung wieder steif, sonst springt die Form hin und her
+      if (resting && !it.draped && !(it.undrapeT > 0)) drapeItem(it);
+      else if (it.draped && b.velocity.lengthSquared() > 100) { undrapeItem(it); it.undrapeT = 0.6; }
+      if (it.undrapeT > 0) it.undrapeT -= dt;
     }
   }
   for (const p of pins) if (p.anim < 1) { p.anim = Math.min(1, p.anim + dt * 4); const e = 1 - Math.pow(1 - p.anim, 3); p.obj.position.y = p.bottom + 3 * (1 - e); }
@@ -1708,7 +1764,7 @@ async function start() {
   progress(0.05); await tick();
   buildTable(); progress(0.15); await tick();
   setBase('toast'); progress(0.3); await tick();
-  await renderThumbs();
+  if (!(await loadThumbFiles())) await renderThumbs();
   buildCarousel();
   buildSettingChips();
   resize();
@@ -1719,7 +1775,7 @@ async function start() {
   setTimeout(() => $('#loader').remove(), 600);
   requestAnimationFrame(loop);
   window.__canape = {
-    items, pins, puddles, fx, world, camera, scene, cam, stats, snapshot, restore,
+    items, pins, puddles, fx, world, camera, scene, cam, stats, snapshot, restore, thumbs, thumbSignature,
     get base() { return base; }, get contest() { return contest; },
     setMode, setSetting: (id) => { const c = applySetting(id); cam.pol = c.pol; },
   };

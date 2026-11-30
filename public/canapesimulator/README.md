@@ -10,9 +10,9 @@ Die Seite liegt unter `public/canapesimulator/`. Vite kopiert den Ordner unverä
 - **Platten:** Holzbrett (Standard), Marmorplatte, Teller (mit Rand, an dem Beläge liegen bleiben), Schieferplatte. Die Platte steht auf einem gedeckten Tisch in einem Raum mit Fenster, Lampe, Geschirr, Weinflasche, Gläsern, Olivenschale und Kerze.
 - **Aufstriche:** elf Sorten inklusive Meerrettichcreme, mit dem Messer gestrichen. Jeder Strich trägt mehr auf, bis zu gut einem Zentimeter; Beläge liegen auf dem Hügel.
 - **Gelee:** gedrückt halten giesst Aspik über Brot, Aufstrich und alles, was auf dem Canapé liegt. Eine durchsichtige, glänzende Bernstein-Schicht umhüllt danach Brot und Beläge.
-- **Beläge:** 31 Zutaten von Rauchlachs bis Blattgold, dazu Essiggurke, Rote Zwiebel, geriebener Meerrettich und das Spiessli. Lachs und Schinken kommen in verschiedenen Grössen und schmiegen sich weich an die Unterlage, sobald sie ruhen.
+- **Beläge:** 31 Zutaten von Rauchlachs bis Blattgold, dazu Essiggurke, Rote Zwiebel, geriebener Meerrettich und das Spiessli. Lachs, Schinken und Salami sind dünne, biegsame Tranchen in verschiedenen Grössen; sie schmiegen sich an die Unterlage, sobald sie ruhen, und hängen über Kanten.
 - **Drüberleeren** (am Ende der Leiste): Orangenlimo, Cola, Eistee, Rotwein, Prosecco, Milch, Kafi, Himbeersirup. Das Brot saugt sich voll, verfärbt sich, sackt ein und wird rutschig. Was nicht mehr reingeht, wird zur Pfütze.
-- **Hammer:** drückt Beläge platt, schleudert die Umgebung weg, macht Risse ins Brot und Krümel. Spätere Aufstrich-Striche decken die Risse zu.
+- **Hammer:** drückt Beläge platt, schleudert die Umgebung weg, drückt eine Delle ins Brot und den Aufstrich und lässt Krümel fliegen (nur als Effekt, ohne Physik).
 - **Brenner:** bräunt und verkohlt, Käse schmilzt.
 - **Ansicht:** Ziehen auf der Platte, rechte Maustaste oder Shift+Ziehen, zwei Finger, oder die vier Knöpfe oben rechts. Funktioniert mit jedem Werkzeug, auch mit dem Messer.
 - **Fotomodus:** der rote Knopf öffnet die Settings Apéro, Spital, Hochzeit, Sterneküche, Kantine und Hundenapf. Das Foto landet mit Nummer, Zeit und einem Kellner-Urteil in der Sammlung.
@@ -38,6 +38,16 @@ Auf wobillig.ch läuft der Wettbewerb über `api/canape.ts` und `server/canape-c
 - `COMMUNITY_WRITES_PAUSED=true` pausiert auch den Wettbewerb.
 
 Im Claude-Artefakt nutzt `js/contest.js` stattdessen den Speicher der Artefakt-Laufzeit (`window.claude.use('db')`). Die Rundenlänge und der Start stehen an beiden Orten und müssen gleich bleiben.
+
+## Bilder und Texturen
+
+Die Vorschaubilder der Leiste (`thumbs/`) und die grossen Texturen für Holz, Marmor, Schiefer, Wand und Boden (`tex/`) liegen als Dateien bei, damit die Seite schnell startet. Erzeugt werden sie mit:
+
+```sh
+node scripts/canape-assets.mjs
+```
+
+Nach jeder neuen Zutat, Unterlage, Platte oder jedem neuen Getränk erneut ausführen. Passt `thumbs/index.json` nicht mehr zur Zutatenliste, rendert die Seite die Vorschaubilder selbst; fehlt eine Textur, berechnet sie diese selbst. Beides funktioniert, startet aber langsamer.
 
 ## Aufbau
 
