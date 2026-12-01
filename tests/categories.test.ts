@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categoryCounts, categoryPeriod, categoryPeriodStart, emptyCategoryCounts, featuredCategories, rankedCategories } from '../src/categories';
+import { categoryCounts, categoryPeriod, categoryPeriodStart, emptyCategoryCounts, rankedCategories } from '../src/categories';
 import { CategoryWriteConflict, emptyCategoryState, popularityCounts, rankingCounts, recordCategoryClick, type CategoryState, type CategoryStore } from '../server/category-popularity';
 
 function memoryStore(initial = emptyCategoryState()): CategoryStore {
@@ -15,27 +15,12 @@ function memoryStore(initial = emptyCategoryState()): CategoryStore {
 const now = Date.parse('2026-10-19T12:00:00Z');
 
 describe('shared category popularity', () => {
-  it('keeps coffee first and ranks the remaining categories with stable ties', () => {
-    expect(rankedCategories(emptyCategoryCounts())).toEqual(['coffee', 'beer', 'ramen', 'burger', 'softdrink', 'cocktail', 'wine', 'pizza', 'kebab']);
-    const counts = { coffee: 40, beer: 30, ramen: 0, burger: 0, softdrink: 2, cocktail: 0, wine: 0, pizza: 1, kebab: 20 };
-    expect(rankedCategories(counts)).toEqual(['coffee', 'beer', 'kebab', 'softdrink', 'pizza', 'ramen', 'burger', 'cocktail', 'wine']);
-    expect(rankedCategories(counts, new Set(['pizza']))).toEqual(['coffee', 'beer', 'kebab', 'softdrink', 'ramen', 'burger', 'cocktail', 'wine']);
-    expect(rankedCategories(counts, new Set(['ramen', 'softdrink']))).toEqual(['coffee', 'beer', 'kebab', 'pizza', 'burger', 'cocktail', 'wine']);
-    expect(rankedCategories(counts, new Set(['burger', 'cocktail']))).toEqual(['coffee', 'beer', 'kebab', 'softdrink', 'pizza', 'ramen', 'wine']);
-    const coffeeLeastPopular = { coffee: 0, beer: 100, ramen: 0, burger: 0, softdrink: 0, cocktail: 0, wine: 0, pizza: 200, kebab: 300 };
-    expect(rankedCategories(coffeeLeastPopular)).toEqual(['coffee', 'kebab', 'pizza', 'beer', 'ramen', 'burger', 'softdrink', 'cocktail', 'wine']);
-    expect(rankedCategories(coffeeLeastPopular, new Set(['pizza']))).toEqual(['coffee', 'kebab', 'beer', 'ramen', 'burger', 'softdrink', 'cocktail', 'wine']);
-  });
-  it('keeps coffee and pizza first and features the two most clicked others, rotating the fourth place every other period', () => {
-    const counts = { ...emptyCategoryCounts(), beer: 50, cocktail: 40, softdrink: 30, ramen: 5, kebab: 999 };
-    const available = rankedCategories(counts);
-    expect(featuredCategories(counts, available, 10)).toEqual(['coffee', 'pizza', 'beer', 'cocktail']);
-    expect(featuredCategories(counts, available, 12)).toEqual(['coffee', 'pizza', 'beer', 'cocktail']);
-    // Odd periods give the fourth place to the other categories in turn.
-    expect([11, 13, 15, 17].map(period => featuredCategories(counts, available, period)[3])).toEqual(['ramen', 'burger', 'wine', 'softdrink']);
-    expect(featuredCategories(counts, available, 11).slice(0, 3)).toEqual(['coffee', 'pizza', 'beer']);
-    expect(featuredCategories(counts, rankedCategories(counts, new Set(['pizza', 'ramen', 'burger', 'softdrink', 'cocktail', 'wine'])), 11)).toEqual(['coffee', 'beer']);
-    expect(featuredCategories(counts, rankedCategories(counts, new Set(['pizza'])), 10)).toEqual(['coffee', 'beer', 'cocktail', 'softdrink']);
+  it('ranks all available categories by popularity, with stable ties', () => {
+    expect(rankedCategories(emptyCategoryCounts()).slice(0, 4)).toEqual(['coffee', 'pizza', 'beer', 'apartments']);
+    const counts = { ...emptyCategoryCounts(), kebab: 100, apartments: 90, cocktail: 80, beer: 70, pizza: 60 };
+    expect(rankedCategories(counts).slice(0, 5)).toEqual(['kebab', 'apartments', 'cocktail', 'beer', 'pizza']);
+    expect(rankedCategories(counts, new Set(['apartments', 'kebab'])).slice(0, 4)).toEqual(['cocktail', 'beer', 'pizza', 'coffee']);
+    expect(rankedCategories({ ...counts, coffee: 100 }).slice(0, 2)).toEqual(['coffee', 'kebab']);
   });
   it('decides the row once per two UTC days from the clicks before that period', () => {
     const start = categoryPeriodStart(categoryPeriod(now));
@@ -53,8 +38,9 @@ describe('shared category popularity', () => {
     await recordCategoryClick(store, 'kebab', 'visitor-a', now);
     await recordCategoryClick(store, 'kebab', 'visitor-a', now);
     await recordCategoryClick(store, 'pizza', 'visitor-a', now);
+    await recordCategoryClick(store, 'apartments', 'visitor-a', now);
     await recordCategoryClick(store, 'kebab', 'visitor-b', now);
-    expect(popularityCounts((await store.read()).state, now)).toEqual({ coffee: 0, beer: 0, ramen: 0, burger: 0, softdrink: 0, cocktail: 0, wine: 0, pizza: 1, kebab: 2 });
+    expect(popularityCounts((await store.read()).state, now)).toEqual({ ...emptyCategoryCounts(), pizza: 1, kebab: 2, apartments: 1 });
     await recordCategoryClick(store, 'kebab', 'visitor-a', now + 86400000);
     expect(popularityCounts((await store.read()).state, now + 86400000).kebab).toBe(3);
     expect((await store.read()).state.visitors).toEqual({ 'visitor-a': ['kebab'] });
@@ -70,7 +56,7 @@ describe('shared category popularity', () => {
       '2026-09-20': { ...emptyCategoryCounts(), coffee: 2 },
     }, visitorDay: '2026-10-18', visitors: { old: ['kebab'] } };
     const store = memoryStore(state);
-    expect(popularityCounts(state, now)).toEqual({ coffee: 2, beer: 0, ramen: 0, burger: 0, softdrink: 0, cocktail: 0, wine: 0, pizza: 0, kebab: 0 });
+    expect(popularityCounts(state, now)).toEqual({ ...emptyCategoryCounts(), coffee: 2 });
     await recordCategoryClick(store, 'kebab', 'new', now);
     const saved = (await store.read()).state;
     expect(saved.days).not.toHaveProperty('2026-09-19');

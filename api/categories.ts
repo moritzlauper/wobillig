@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createHmac } from 'node:crypto';
-import { isCategory } from '../src/categories.js';
+import { isPopularityCategory } from '../src/categories.js';
 import { categoryStore, rankingCounts, recordCategoryClick } from '../server/category-popularity.js';
 
 export default async function handler(req: IncomingMessage & { body?: unknown }, res: ServerResponse) {
@@ -31,7 +31,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     }
     if (typeof body === 'string') { try { body = JSON.parse(body); } catch { return reply(400, {}); } }
     if (JSON.stringify(body)?.length > 512) return reply(413, {});
-    if (!body || typeof body !== 'object' || !('category' in body) || !isCategory(body.category)) return reply(400, {});
+    if (!body || typeof body !== 'object' || !('category' in body) || !isPopularityCategory(body.category)) return reply(400, {});
     const secret = process.env.BLOB_READ_WRITE_TOKEN;
     if (!secret) throw new Error('Missing category storage secret');
     // As with price contributions: daily, purpose-specific hash; no raw IP is stored.

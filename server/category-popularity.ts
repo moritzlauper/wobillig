@@ -1,7 +1,7 @@
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
-import { categories, categoryCounts, categoryPeriod, categoryPeriodStart, emptyCategoryCounts, type Category, type CategoryCounts } from '../src/categories.js';
+import { popularityCategories, categoryCounts, categoryPeriod, categoryPeriodStart, emptyCategoryCounts, type PopularityCategory, type CategoryCounts } from '../src/categories.js';
 
-export type CategoryState = { days: Record<string, CategoryCounts>; visitorDay: string; visitors: Record<string, Category[]> };
+export type CategoryState = { days: Record<string, CategoryCounts>; visitorDay: string; visitors: Record<string, PopularityCategory[]> };
 export type CategoryStore = { read(): Promise<{ state: CategoryState; etag?: string }>; write(state: CategoryState, etag?: string): Promise<void> };
 export const emptyCategoryState = (): CategoryState => ({ days: {}, visitorDay: '', visitors: {} });
 export class CategoryWriteConflict extends Error {}
@@ -13,7 +13,7 @@ export function popularityCounts(state: CategoryState, now = Date.now()): Catego
   for (const [day, value] of Object.entries(state.days)) {
     if (day < cutoff(now) || day > dayKey(now)) continue;
     const counts = categoryCounts(value);
-    for (const category of categories) result[category] += counts[category];
+    for (const category of popularityCategories) result[category] += counts[category];
   }
   return result;
 }
@@ -45,7 +45,7 @@ export function categoryStore(): CategoryStore {
   };
 }
 
-export async function recordCategoryClick(store: CategoryStore, category: Category, visitor: string, now = Date.now()) {
+export async function recordCategoryClick(store: CategoryStore, category: PopularityCategory, visitor: string, now = Date.now()) {
   const today = dayKey(now);
   for (let attempt = 0; attempt < 5; attempt++) {
     const { state, etag } = await store.read();

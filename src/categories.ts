@@ -1,13 +1,17 @@
 export const categories = ['coffee', 'beer', 'ramen', 'burger', 'softdrink', 'cocktail', 'wine', 'pizza', 'kebab'] as const;
 export type Category = typeof categories[number];
-export type CategoryCounts = Record<Category, number>;
-export const emptyCategoryCounts = (): CategoryCounts => ({ coffee: 0, beer: 0, ramen: 0, burger: 0, softdrink: 0, cocktail: 0, wine: 0, pizza: 0, kebab: 0 });
+// This order breaks ties and provides a useful default before any visits are recorded.
+export const popularityCategories = ['coffee', 'pizza', 'beer', 'apartments', 'ramen', 'burger', 'softdrink', 'cocktail', 'wine', 'kebab'] as const;
+export type PopularityCategory = typeof popularityCategories[number];
+export type CategoryCounts = Record<PopularityCategory, number>;
+export const emptyCategoryCounts = (): CategoryCounts => ({ coffee: 0, beer: 0, ramen: 0, burger: 0, softdrink: 0, cocktail: 0, wine: 0, pizza: 0, kebab: 0, apartments: 0 });
 export const isCategory = (value: unknown): value is Category => categories.includes(value as Category);
+export const isPopularityCategory = (value: unknown): value is PopularityCategory => popularityCategories.includes(value as PopularityCategory);
 
 export function categoryCounts(value: unknown): CategoryCounts {
   const counts = emptyCategoryCounts();
   if (value && typeof value === 'object') {
-    for (const category of categories) {
+    for (const category of popularityCategories) {
       const count = (value as Record<string, unknown>)[category];
       if (typeof count === 'number' && Number.isSafeInteger(count) && count >= 0) counts[category] = count;
     }
@@ -20,22 +24,7 @@ const dayMs = 86400000;
 export const categoryPeriod = (now = Date.now()) => Math.floor(now / dayMs / 2);
 export const categoryPeriodStart = (period: number) => period * 2 * dayMs;
 
-// Coffee and pizza always lead the row; the two most clicked other categories follow.
-// Every other period the fourth place goes to another category in turn, so it can collect clicks too.
-// Kebab & Falafel always stays behind "Weitere", however often it is clicked.
-export function featuredCategories(counts: CategoryCounts, available: readonly Category[], period: number, size = 4): Category[] {
-  const fixed = (['coffee', 'pizza'] as const).filter(category => available.includes(category));
-  const pool = available.filter(category => !fixed.includes(category as 'coffee' | 'pizza') && category !== 'kebab')
-    .sort((a, b) => counts[b] - counts[a] || categories.indexOf(a) - categories.indexOf(b));
-  const slots = Math.max(0, size - fixed.length);
-  const chosen = pool.slice(0, slots);
-  const challengers = pool.slice(slots);
-  if (period % 2 === 1 && chosen.length && challengers.length) chosen[chosen.length - 1] = challengers[Math.floor(period / 2) % challengers.length];
-  return [...fixed, ...chosen];
-}
-
-export function rankedCategories(counts: CategoryCounts, hidden: ReadonlySet<Category> = new Set()): Category[] {
-  // Coffee is always first; popularity only orders the remaining categories.
-  return categories.filter(category => !hidden.has(category))
-    .sort((a, b) => a === 'coffee' ? -1 : b === 'coffee' ? 1 : counts[b] - counts[a]);
+export function rankedCategories(counts: CategoryCounts, hidden: ReadonlySet<PopularityCategory> = new Set()): PopularityCategory[] {
+  return popularityCategories.filter(category => !hidden.has(category))
+    .sort((a, b) => counts[b] - counts[a] || popularityCategories.indexOf(a) - popularityCategories.indexOf(b));
 }

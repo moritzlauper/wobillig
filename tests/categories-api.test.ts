@@ -1,6 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
+import { emptyCategoryCounts } from '../src/categories';
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), write: vi.fn(), record: vi.fn() }));
 vi.mock('../server/category-popularity.js', async importOriginal => ({
@@ -25,7 +26,7 @@ beforeEach(() => {
   mocks.record.mockResolvedValue({ coffee: 0, beer: 0, pizza: 0, kebab: 1 });
 });
 it('returns only aggregate counts and never visitor identifiers', async () => {
-  expect((await request('GET')).data).toEqual({ counts: { coffee: 0, beer: 0, ramen: 0, burger: 0, softdrink: 0, cocktail: 0, wine: 0, pizza: 0, kebab: 0 } });
+  expect((await request('GET')).data).toEqual({ counts: emptyCategoryCounts() });
 });
 it('rejects foreign requests, invalid categories, methods and large bodies before recording', async () => {
   expect((await request('POST', { category: 'kebab' }, { origin: 'https://other.org' })).status).toBe(403);
@@ -43,6 +44,8 @@ it('accepts all category clicks with a private daily hash, including streamed bo
   expect(mocks.record.mock.calls[0][1]).toBe('kebab');
   expect(mocks.record.mock.calls[0][2]).toMatch(/^[a-f0-9]{64}$/);
   expect(JSON.stringify(result.data)).not.toContain('127.0.0.1');
+  expect((await request('POST', { category: 'apartments' })).status).toBe(200);
+  expect(mocks.record.mock.calls[1][1]).toBe('apartments');
 });
 it('fails gracefully when shared storage is unavailable', async () => {
   mocks.read.mockRejectedValue(new Error('offline'));

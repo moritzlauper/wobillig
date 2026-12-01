@@ -1,4 +1,4 @@
-import { categories, categoryCounts, categoryPeriod, emptyCategoryCounts, featuredCategories, rankedCategories, type Category } from './categories';
+import { categories, categoryCounts, emptyCategoryCounts, rankedCategories, type Category, type PopularityCategory } from './categories';
 import type { Drink } from './community';
 import { t } from './i18n';
 import type { PublicMap } from './custom-map-data';
@@ -21,6 +21,19 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
   const leaveListeners: (() => void)[] = [];
   const leave = () => { for (const listener of leaveListeners) listener(); };
   let createButton: HTMLButtonElement | undefined;
+  function recordClick(category: PopularityCategory) {
+    ++requestVersion;
+    pendingClicks = pendingClicks.then(async () => {
+      try {
+        const response = await fetch('/api/categories', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category }), signal: AbortSignal.timeout(8000) });
+        if (!response.ok) throw new Error(`Category statistics: ${response.status}`);
+        const result = await response.json();
+        if (!result.counts) throw new Error('Missing category counts');
+        counts = categoryCounts(result.counts);
+        if (more.hidden) render();
+      } catch (error) { console.warn('Category statistics unavailable:', error); }
+    });
+  }
   const buttons = Object.fromEntries(categories.map(category => {
     const button = document.createElement('button');
     button.id = `drink-${category}`; button.type = 'button';
@@ -30,18 +43,7 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
       close();
       leave();
       choose(category);
-      // Serialize responses so a slower earlier click cannot undo a newer ranking.
-      ++requestVersion;
-      pendingClicks = pendingClicks.then(async () => {
-        try {
-          const response = await fetch('/api/categories', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category }), signal: AbortSignal.timeout(8000) });
-          if (!response.ok) return;
-          const result = await response.json();
-          if (!result.counts) return;
-          counts = categoryCounts(result.counts);
-          if (more.hidden) render();
-        } catch { /* Category selection works even when shared statistics are unavailable. */ }
-      });
+      recordClick(category);
     };
     return [category, button];
   })) as Record<Category, HTMLButtonElement>;
@@ -56,14 +58,15 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
   }
   function render() {
     const focused = document.activeElement;
-    const order = rankedCategories(counts, unavailable);
-    // Only the featured categories stay in the row; every other category, new ones included, sits behind "Weitere".
-    // An extra category such as the apartments in Zürich holds the fourth place of the row for good.
-    const featured = featuredCategories(counts, order, categoryPeriod(), extraButton ? 3 : 4);
-    const collapsed = (category: Category) => !featured.includes(category);
+    const hidden: Set<PopularityCategory> = new Set(unavailable);
+    if (!extraButton) hidden.add('apartments');
+    const order = rankedCategories(counts, hidden);
+    const featured = order.slice(0, 4);
+    const collapsed = (category: PopularityCategory) => !featured.includes(category);
+    const buttonFor = (category: PopularityCategory) => category === 'apartments' ? extraButton! : buttons[category];
     for (const category of categories) buttons[category].hidden = !order.includes(category);
-    primary.replaceChildren(...featured.map(category => buttons[category]), ...(extraButton ? [extraButton] : []));
-    more.replaceChildren(...order.filter(collapsed).map(category => buttons[category]));
+    primary.replaceChildren(...featured.map(buttonFor));
+    more.replaceChildren(...order.filter(collapsed).map(buttonFor));
     // Retain the unavailable Pizza element for existing control synchronization.
     if (unavailable.has('pizza')) more.append(buttons.pizza);
     const savedIds = new Set(savedMapButtons.map(button => button.dataset.customMap));
@@ -88,7 +91,7 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
       toggle.setAttribute('aria-expanded', 'false');
     }
     syncActive();
-    if (focused instanceof HTMLButtonElement && categories.some(category => buttons[category] === focused)) {
+    if (focused instanceof HTMLButtonElement && (focused === extraButton || categories.some(category => buttons[category] === focused))) {
       (more.contains(focused) && more.hidden ? toggle : focused).focus({ preventScroll: true });
     }
   }
@@ -145,7 +148,7 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
     },
     setExtraCategory(button: HTMLButtonElement, choose: () => void) {
       extraButton = button;
-      button.onclick = () => { close(); choose(); };
+      button.onclick = () => { close(); choose(); recordClick('apartments'); };
       render();
     },
     setExtraActive(value: boolean) { extraActive = value; syncActive(); },

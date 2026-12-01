@@ -24,7 +24,7 @@ function streetfood(foodType: 'doner' | 'falafel', venues: number) {
 // Kebab & Falafel opens once three stands have a price, counting both datasets together.
 for (const [doner, falafel, visible] of [[1, 1, false], [2, 1, true], [0, 3, true]] as const) {
   test(`Kebab & Falafel needs three priced stands: ${doner} kebab, ${falafel} falafel`, async ({ page }) => {
-    await page.route('**/api/categories', route => route.fulfill({ json: { counts: { kebab: 9999 } } }));
+    await page.route('**/api/categories', route => route.fulfill({ json: { counts: {} } }));
     for (const [foodType, count] of [['doner', doner], ['falafel', falafel]] as const) {
       await page.route(`**/data/${foodType}.json`, route => route.fulfill({ json: streetfood(foodType, count) }));
     }
@@ -35,7 +35,7 @@ for (const [doner, falafel, visible] of [[1, 1, false], [2, 1, true], [0, 3, tru
     await expect(page.locator('#primary-categories #drink-kebab')).toHaveCount(0);
     if (visible) {
       await page.locator('#categories-toggle').click();
-      await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Kebab & Falafel']);
+      await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Wein', 'Kebab & Falafel']);
     } else {
       await expect(page.locator('#drink-kebab')).toBeHidden();
     }
@@ -60,7 +60,7 @@ test('missing or unreadable city datasets keep unavailable categories hidden', a
 });
 
 for (const width of [320, 390, 1280]) {
-  test(`Kebab & Falafel stays in More regardless of popularity at ${width}px`, async ({ page, context }) => {
+  test(`popular categories replace apartments in the top four at ${width}px`, async ({ page, context }) => {
     await page.setViewportSize({ width, height: 844 });
     let counts = { coffee: 100, beer: 80, pizza: 5, kebab: 4 };
     const clicks: string[] = [];
@@ -73,29 +73,27 @@ for (const width of [320, 390, 1280]) {
     });
     await page.goto('/');
     await expect(page.locator('#count')).not.toHaveText('Laden …');
-    await expect(page.locator('#primary-categories button')).toHaveText(['Kaffee', 'Pizza', 'Bier', 'Wohnungen']);
+    await expect(page.locator('#primary-categories button')).toHaveText(['Kaffee', 'Bier', 'Pizza', 'Kebab & Falafel']);
     expect(clicks).toEqual([]);
     await expect(page.locator('#toolbar-toggle')).toHaveCount(0);
     await page.getByRole('button', { name: 'Weitere Kategorien', exact: true }).click();
-    await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Kebab & Falafel']);
-    // On phones the venue search sits behind Filter.
-    await expect(page.locator('#search')).toBeVisible({ visible: width >= 760 });
+    await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Wohnungen', 'Wein']);
+    await expect(page.locator('#search')).toBeVisible();
     await expect(page.locator('#coffeeType')).toBeVisible();
     const menu = await page.locator('#additional-categories').boundingBox();
     expect(menu!.x).toBeGreaterThanOrEqual(0);
     expect(menu!.x + menu!.width).toBeLessThanOrEqual(width);
-    await page.screenshot({ path: `/tmp/wobillig-categories-${width}.png` });
+    await page.locator('#categories-toggle').click();
     await page.getByRole('button', { name: 'Kebab & Falafel', exact: true }).click();
     await expect(page.locator('#map-title')).toHaveText('wobillig Zürich');
     await expect(page.locator('#streetfood-portion')).toHaveValue('snack');
     // Cheap mode opens on the cheaper stands of both kebab and falafel.
     await expect(page.locator('#results .venue').first()).toContainText('Dürüm');
     await expect.poll(() => clicks).toEqual(['kebab']);
-    // However often it is clicked, Kebab & Falafel stays behind "Weitere".
-    await expect(page.locator('#primary-categories button')).toHaveText(['Kaffee', 'Pizza', 'Bier', 'Wohnungen']);
-    await expect(page.locator('#categories-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#primary-categories button')).toHaveText(['Kebab & Falafel', 'Kaffee', 'Bier', 'Pizza']);
+    await expect(page.locator('#categories-toggle')).toHaveAttribute('aria-pressed', 'false');
     await page.locator('#categories-toggle').click();
-    await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Kebab & Falafel']);
+    await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Wohnungen', 'Wein']);
     await page.keyboard.press('Escape');
     await page.locator('#drink-pizza').click();
     await expect(page.locator('#map-title')).toHaveText('wobillig Zürich');
@@ -103,14 +101,19 @@ for (const width of [320, 390, 1280]) {
     await expect(page.locator('#categories-toggle')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#categories-toggle')).toHaveAccessibleName('Weitere Kategorien');
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
-    // Even in a city without Pizza and without kebab prices, popular categories do not move up.
+    // Unavailable categories and Zürich-only apartments do not occupy a slot in Bern.
     const other = await context.newPage();
     await other.route('**/data/bern/pizza.json', route => route.fulfill({ json: {
       bars: [], generatedAt: '2026-10-20', discoveredAt: '2026-10-20', attribution: '',
     } }));
+    for (const foodType of ['doner', 'falafel'] as const) {
+      await other.route(`**/data/bern/${foodType}.json`, route => route.fulfill({ json: streetfood(foodType, 0) }));
+    }
     await other.goto('/bern');
     await expect(other.locator('#count')).not.toHaveText('Laden …');
-    await expect(other.locator('#primary-categories button')).toHaveText(['Kaffee', 'Bier']);
+    await expect(other.locator('#primary-categories')).not.toContainText('Pizza');
+    await expect(other.locator('#primary-categories')).not.toContainText('Wohnungen');
+    await expect(other.locator('#primary-categories')).not.toContainText('Kebab');
     await expect(other.locator('#drink-kebab')).toBeHidden();
   });
 }
@@ -122,7 +125,7 @@ test('keyboard, outside click and English menu work when popularity storage fail
   const toggle = page.getByRole('button', { name: 'More categories', exact: true });
   await toggle.focus();
   await toggle.press('ArrowDown');
-  await expect(page.getByRole('button', { name: 'Kebab & falafel', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Wine', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('#additional-categories')).toBeHidden();
   await expect(toggle).toBeFocused();
@@ -149,8 +152,23 @@ test('a delayed ranking does not move buttons while the menu is open', async ({ 
   const response = page.waitForResponse('**/api/categories');
   release();
   await response;
-  await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Kebab & Falafel']);
+  await expect(page.locator('#additional-categories button:visible:not(#create-map)')).toHaveText(['Wein', 'Kebab & Falafel']);
   await page.keyboard.press('Escape');
-  await expect(page.locator('#primary-categories button')).toHaveText(['Kaffee', 'Pizza', 'Bier', 'Wohnungen']);
-  await expect(page.locator('#drink-kebab')).toBeHidden();
+  await expect(page.locator('#primary-categories button')).toHaveText(['Kebab & Falafel', 'Kaffee', 'Pizza', 'Bier']);
+  await expect(page.locator('#category-apartments')).toBeHidden();
+});
+
+test('apartments can be selected and counted from the collapsed menu', async ({ page }) => {
+  const clicks: string[] = [];
+  await page.route('**/api/categories', async route => {
+    if (route.request().method() === 'POST') clicks.push(route.request().postDataJSON().category);
+    await route.fulfill({ json: { counts: { coffee: 5, pizza: 4, beer: 3, kebab: 2 } } });
+  });
+  await page.goto('/');
+  await expect(page.locator('#primary-categories button')).toHaveText(['Kaffee', 'Pizza', 'Bier', 'Kebab & Falafel']);
+  await page.locator('#categories-toggle').click();
+  await page.getByRole('button', { name: 'Wohnungen', exact: true }).click();
+  await expect.poll(() => clicks).toEqual(['apartments']);
+  await expect(page.locator('#categories-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#apartment-view')).toBeVisible();
 });
