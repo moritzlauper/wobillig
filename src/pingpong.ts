@@ -3,11 +3,13 @@ import 'leaflet/dist/leaflet.css';
 import './pingpong.css';
 import { escapeHtml as e } from './data';
 import { normalizeSearch } from './search';
+import schoolReviewData from '../pingpong/schulpruefung.json';
 
 type Access = 'public' | 'school' | 'unknown';
 type Entry = { id: string; name: string; street?: string; lat: number; lon: number; district: number; access: Access;
   parcel?: string; area?: string; school?: string; playground?: string; evidence?: string; free?: boolean; hours?: string;
-  note?: string; until?: string; accessArea?: string; municipalSite?: string; noNet?: boolean; approximate?: boolean; aerial?: string; tables?: number };
+  note?: string; until?: string; accessArea?: string; municipalSite?: string; noNet?: boolean; approximate?: boolean; aerial?: string; tables?: number;
+  schoolNote?: string; sharedSchools?: Record<string, string>; surveyId?: string; aerialYear?: string };
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const labels: Record<Access, string> = { public: 'Öffentlich', school: 'Schulareal', unknown: 'Zugang ungeklärt' };
 const map = L.map('map', { zoomControl: false, zoomSnap: 0.25, minZoom: 10, maxZoom: 21 }).setView([47.378, 8.539], 12);
@@ -24,6 +26,7 @@ let entries: Entry[] = [], filtered: Entry[] = [], limit = 35, fitOnReturn = fal
 const position = (r: Entry): L.LatLngTuple => [r.lat, r.lon];
 const status = (r: Entry) => `<span class="status ${r.access}">${r.until ? 'Saisonal öffentlich' : labels[r.access]}</span>`;
 const place = (r: Entry) => [r.name === r.street ? '' : r.street, `Kreis ${r.district}`].filter(Boolean).join(' · ');
+const sharedGrounds = (r: Entry) => r.sharedSchools ? Object.values(r.sharedSchools).join(' und ') : '';
 const osmUrl = (id: string) => 'https://www.openstreetmap.org/' + id;
 const link = (url: string, label: string) => `<a href="${e(url)}" target="_blank" rel="noopener">${label}</a>`;
 const params = new URLSearchParams(location.search);
@@ -60,14 +63,17 @@ function showDetails(r: Entry, zoomIn = false) {
   if (r.school) sources.push(link('https://www.stadt-zuerich.ch/stadtplan?poi=' + r.school, 'Schulverzeichnis'));
   if (r.parcel) sources.push(link('https://data.stadt-zuerich.ch/dataset/geo_liegenschafteninventar_ogd', 'Grundstück ' + e(r.parcel)));
   if (r.area) sources.push(link(osmUrl(r.area), 'Areal'));
-  if (r.evidence) sources.push(link(r.evidence, 'Standortbeleg'));
-  if (r.aerial) sources.push(link(r.aerial, 'Orthofoto Kanton Zürich 2024/25'));
+  if (r.evidence) sources.push(link(r.evidence, r.sharedSchools ? 'Gemeinsames Schulareal' : 'Standortbeleg'));
+  if (r.aerial) sources.push(link(r.aerial.startsWith('/') ? import.meta.env.BASE_URL + r.aerial.slice(1) : r.aerial,
+    'Orthofoto Kanton Zürich ' + e(r.aerialYear || '2024/25')));
   const hint = r.note || ({ public: 'Öffentlicher Zugang erfasst.', unknown: 'Der Tisch ist kartiert. Bitte kläre den Zugang vor Ort.',
     school: 'Schulbetrieb hat Vorrang. Bitte beachte die Öffnungszeiten am Eingang.' }[r.access]);
   const route = 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking';
   const permalink = new URL(location.href);
   permalink.search = ''; permalink.searchParams.set('ort', r.id);
   const markup = `<article class="details">${status(r)}<h2>${e(r.name)}</h2><small>${e(place(r))}</small>
+    ${r.sharedSchools ? `<p>Gemeinsames Schulareal von ${e(sharedGrounds(r))}.</p>` : ''}
+    ${r.schoolNote ? `<p>${e(r.schoolNote)}</p>` : ''}
     <p>${e(hint)} ${r.free && !r.until ? 'Kostenlose Nutzung erfasst.' : ''}</p>
     ${r.hours ? `<p>Erfasste Zeiten<br><b>${e(r.hours)}</b></p>` : ''}
     ${r.noNet ? '<p>In der Quelle als Tisch ohne Netz erfasst.</p>' : ''}
@@ -116,7 +122,7 @@ function renderList() {
   const results = filtered.slice(0, limit);
   const rows = results.map(r => {
     const button = document.createElement('button'); button.className = 'result';
-    const detail = [place(r), r.approximate ? 'Lage ungefähr' : siblings.get(r.id)].filter(Boolean).join(' · ');
+    const detail = [sharedGrounds(r), place(r), r.approximate ? 'Lage ungefähr' : siblings.get(r.id)].filter(Boolean).join(' · ');
     button.innerHTML = `<b>${e(r.name)}</b><small>${e(detail)}</small>${status(r)}`;
     button.onclick = () => showDetails(r, true);
     return button;
@@ -145,6 +151,21 @@ function openMethod() {
   $<HTMLAnchorElement>('report').href = `https://www.openstreetmap.org/note/new#map=${map.getZoom()}/${center.lat.toFixed(5)}/${center.lng.toFixed(5)}`;
   $<HTMLDialogElement>('method').showModal();
 }
+const reviewDetails = $<HTMLDetailsElement>('school-review');
+const schoolReview: { name: string; address: string; lat: number; lon: number; finding?: string; source?: string; communitySource?: string }[] = schoolReviewData.review;
+reviewDetails.querySelector('summary')!.textContent = `${schoolReview.length} Schulstandorte vor Ort prüfen`;
+reviewDetails.ontoggle = () => {
+  const list = reviewDetails.querySelector('ul')!;
+  if (!reviewDetails.open || list.childElementCount) return;
+  for (const school of schoolReview) {
+    const item = document.createElement('li');
+    const osmNote = `https://www.openstreetmap.org/note/new#map=19/${school.lat}/${school.lon}`;
+    item.innerHTML = `<b>${e(school.name)}</b> · ${e(school.address)}
+      <p>${e(school.finding || 'Für diesen Schulstandort ist die Nachprüfung offen.')}</p>
+      ${school.source ? link(school.source, 'Quelle') + ' · ' : ''}${school.communitySource ? link(school.communitySource, 'Frühere Tischmeldung') + ' · ' : ''}${link(osmNote, 'Hinweis vor Ort eintragen')}`;
+    list.append(item);
+  }
+};
 $('about').onclick = openMethod;
 for (let i = 1; i <= 12; i++) district.add(new Option('Kreis ' + i, String(i)));
 access.add(new Option('Gratis belegt', 'free'));
@@ -157,8 +178,8 @@ async function load() {
     a.name.localeCompare(b.name, 'de-CH') || a.district - b.district || a.lat - b.lat || a.lon - b.lon);
   const groups = new Map<string, Entry[]>();
   for (const r of entries) {
-    searchIndex.set(r.id, normalizeSearch([r.name, r.street || '', 'Kreis ' + r.district].join(' ')));
-    const key = r.playground || r.school || r.area;
+    searchIndex.set(r.id, normalizeSearch([r.name, sharedGrounds(r), r.street || '', 'Kreis ' + r.district].join(' ')));
+    const key = r.playground || (r.sharedSchools && r.area) || r.school || r.area;
     if (!key) continue;
     const group = groups.get(key);
     if (group) group.push(r); else groups.set(key, [r]);
@@ -167,7 +188,8 @@ async function load() {
   $('stand').textContent = `Datenabgleich vom ${dateFormat(data.date)}. Der Bestand wächst mit neuen Meldungen und Nachprüfungen.`;
   filter();
   query.oninput = filter; district.onchange = filter; access.onchange = filter;
-  const selected = entries.find(r => r.id === params.get('ort'));
+  const selectedId = params.get('ort');
+  const selected = entries.find(r => r.id === selectedId || r.surveyId === selectedId);
   if (selected) showDetails(selected, true);
 }
 load().catch(() => {

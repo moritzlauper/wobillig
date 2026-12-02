@@ -62,6 +62,10 @@ dialog button { padding: 6px 9px; font-size: 14px; }
 dialog h2 { font-size: 22px; margin: 0; }
 dialog h3 { font-size: 17px; margin: 18px 0 4px; }
 dialog p { margin: 6px 0 12px; }
+#school-review summary { cursor: pointer; color: var(--link); }
+#school-review ul { list-style: none; padding: 0; }
+#school-review li { padding: 10px 0; border-bottom: 1px solid var(--divider); font-size: 14px; }
+#school-review li p { margin: 3px 0; }
 @media (max-width: 700px) {
   .topbar { height: 45px; gap: 12px; padding: 0 14px; }
   .brand { font-size: 21px; }

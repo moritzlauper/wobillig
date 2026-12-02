@@ -47,3 +47,33 @@ test('winter access expires without requiring a fresh import', async ({ page }) 
   await page.getByRole('searchbox').fill('Freibad Allenmoos');
   await expect(page.locator('#count')).toHaveText('0 Einträge');
 });
+
+test('school search finds the same tables by either campus name', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto('/pingpong');
+  const search = page.getByRole('searchbox');
+  await expect(page.locator('#count')).toHaveText(/\d+ Einträge/);
+  for (const name of ['Münchhalde', 'Pavillon Riesbach']) {
+    await search.fill(name);
+    await expect(page.locator('#count')).toHaveText('2 Einträge');
+    await expect(page.locator('.result').first()).toContainText('Münchhalde und Pavillon Riesbach');
+  }
+  await page.locator('.result').first().click();
+  await expect(page.locator('.leaflet-popup')).toContainText('Gemeinsames Schulareal von Münchhalde und Pavillon Riesbach');
+});
+
+test('surveyed tables link to their aerial proof and the open school list explains the gaps', async ({ page }) => {
+  await page.goto('/pingpong?ort=survey%2Fvo299-1');
+  const popup = page.locator('.leaflet-popup');
+  await expect(popup).toContainText('Schule Schauenberg');
+  await expect(popup).toContainText('Schulbetrieb hat Vorrang');
+  const photo = await popup.getByRole('link', { name: 'Orthofoto Kanton Zürich 2026' }).getAttribute('href');
+  const response = await page.request.get(photo!);
+  expect(response.headers()['content-type']).toContain('image/jpeg');
+  await page.getByRole('button', { name: 'Quellen & Erfassung' }).click();
+  await page.locator('#school-review summary').click();
+  const school = page.locator('#school-review li').filter({ hasText: 'Apfelbaum' });
+  await expect(school).toContainText('Solarmodulen');
+  await expect(school.getByRole('link', { name: 'Hinweis vor Ort eintragen' })).toHaveAttribute('href', /note\/new#map=19\/47\./);
+  await expect(page.locator('#school-review li').filter({ hasText: 'Schauenberg' })).toHaveCount(0);
+});
