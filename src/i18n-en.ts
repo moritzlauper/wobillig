@@ -1,5 +1,6 @@
 // English texts keyed by the German original. Missing keys fall back to German.
 export const en: Record<string, string> = {
+  'Pingpong in Zürich': 'Table tennis in Zurich (DE)',
   'Preise ergänzen': 'Add prices',
   'Manuell eintragen': 'Enter manually',
   'Smart ergänzen': 'Add in your own words',

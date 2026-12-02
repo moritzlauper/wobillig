@@ -62,7 +62,11 @@ Das Feld «Bis CHF» zeigt ohne eigene Eingabe den höchsten Preis der passenden
 
 Lausanne und Genf öffnen standardmässig auf Englisch. `/lausanne` und `/geneve` leiten dorthin weiter, ebenso ältere `/genf`-Links. Genf umfasst neben der Stadt 15 Nachbargemeinden wie Carouge, Lancy und Vernier, französische Gemeinden gehören nicht dazu.
 
-Zu jeder Stadt gibt es vier Ranglisten, die auch ohne JavaScript lesbar sind: `/espresso-<stadt>`, `/cappuccino-<stadt>`, `/stange-<stadt>` und `/margherita-<stadt>` mit den Kürzeln `zuerich`, `bern`, `basel`, `winterthur`, `olten`, `luzern`, `lausanne` und `genf`, auf Englisch mit vorangestelltem `/en`. Sie zeigen die 25 günstigsten erfassten Lokale mit Quelle und Datum. Die Stangen-Liste zählt nur Offenbier, die Margherita-Liste nur Restaurants ohne Imbisse und Takeaways. Zusammen mit den Stadtseiten stehen 80 Seiten in der Sitemap.
+Zu jeder Stadt gibt es vier Ranglisten, die auch ohne JavaScript lesbar sind: `/espresso-<stadt>`, `/cappuccino-<stadt>`, `/stange-<stadt>` und `/margherita-<stadt>` mit den Kürzeln `zuerich`, `bern`, `basel`, `winterthur`, `olten`, `luzern`, `lausanne` und `genf`, auf Englisch mit vorangestelltem `/en`. Sie zeigen die 25 günstigsten erfassten Lokale mit Quelle und Datum. Die Stangen-Liste zählt nur Offenbier, die Margherita-Liste nur Restaurants ohne Imbisse und Takeaways. Zusammen mit den Stadtseiten und der Pingpongkarte stehen 81 Seiten in der Sitemap.
+
+### Pingpong in Zürich
+
+Die [Pingpongkarte](https://wobillig.ch/pingpong) ist in Zürich unter «Weitere» verlinkt. Sie zeigt kartierte Outdoor-Tische und belegte Anlagen mit Suche, Zugangs- und Kreisfilter sowie Luftbild. Der [Erfassungsprozess](pingpong/README.md) beschreibt die Quellen, den Datenabgleich und die Nachprüfung offener Schulstandorte.
 
 ## Datenstand
 

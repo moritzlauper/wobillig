@@ -66,7 +66,7 @@ export function seoPlugin(): Plugin {
           res.end();
           return;
         }
-        if (appPaths.some(page => page !== '/' && localPath(page, base) === path)) {
+        if ([...appPaths, '/pingpong'].some(page => page !== '/' && localPath(page, base) === path)) {
           req.url = req.url!.replace(/^[^?]*/, `${path}/index.html`);
           return next();
         }
@@ -90,7 +90,7 @@ export function seoPlugin(): Plugin {
           res.end();
           return;
         }
-        const routes = [...appPaths, ...guidePages.map(page => page.path), ...legalPages(base, origin).map(page => page.path)];
+        const routes = [...appPaths, '/pingpong', ...guidePages.map(page => page.path), ...legalPages(base, origin).map(page => page.path)];
         const route = routes.find(route => route !== '/' && localPath(route, base) === path);
         if (!route) return next();
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -100,7 +100,7 @@ export function seoPlugin(): Plugin {
     generateBundle() {
       for (const page of legalPages(base, origin)) this.emitFile({ type: 'asset', fileName: `${page.path.slice(1)}/index.html`, source: page.html });
       for (const page of guides()) this.emitFile({ type: 'asset', fileName: `${page.path.slice(1)}/index.html`, source: page.html });
-      const paths = [...appPaths, ...guidePages.map(page => page.path)];
+      const paths = [...appPaths, '/pingpong', ...guidePages.map(page => page.path)];
       // No invented lastmod: content and code can change independently of the data timestamp.
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(path => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n` });
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n` });

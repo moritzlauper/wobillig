@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Pingpong in Zürich – Karte der Outdoor-Tische | wobillig</title>
+  <meta name="description" content="Finde Pingpongtische in der Stadt Zürich. Entdecke öffentliche Spielplätze und Schulareale mit Quellen, Zugangshinweisen und Luftbildern.">
+  <link rel="canonical" href="https://wobillig.ch/pingpong">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="%BASE_URL%theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="%BASE_URL%" aria-label="wobillig Startseite">wobillig</a>
+    <span class="city">Zürich</span>
+    <button id="about" type="button">Quellen &amp; Erfassung</button>
+  </header>
+  <main>
+    <aside aria-labelledby="title">
+      <section class="filters">
+        <h1 id="title">Pingpong in Zürich</h1>
+        <p class="intro">Tische auf Spielplätzen, in Parks und auf Schularealen.</p>
+        <label class="searchbox"><span aria-hidden="true"></span><input id="search" type="search" autocomplete="off" aria-label="Schule, Anlage oder Strasse suchen" placeholder="Schule, Anlage oder Strasse"></label>
+        <div class="selectors">
+          <label>Zugang<select id="access"><option value="">Alle Zugänge</option><option value="public">Öffentlich</option><option value="school">Schulareal</option><option value="unknown">Ungeklärt</option></select></label>
+          <label>Stadtkreis<select id="district"><option value="">Ganze Stadt</option></select></label>
+        </div>
+      </section>
+      <div class="results-heading"><strong id="count" role="status">Lade Einträge …</strong><button id="mobile-toggle" type="button" aria-expanded="false" aria-controls="list">Liste öffnen</button></div>
+      <div id="list" aria-label="Gefundene Einträge"></div>
+    </aside>
+    <section class="canvas" aria-label="Pingpongkarte">
+      <div id="map" aria-label="Interaktive Karte der Tischtennistische"></div>
+      <div class="basemaps" role="group" aria-label="Kartenhintergrund"><button id="streets" aria-pressed="true">Karte</button><button id="aerial" aria-pressed="false">Luftbild</button></div>
+      <button id="overview" type="button" class="overview" title="Alle Treffer auf der Karte zeigen">Übersicht</button>
+    </section>
+  </main>
+  <dialog id="method" aria-labelledby="method-title">
+    <form method="dialog"><button aria-label="Schliessen" autofocus>Schliessen</button></form>
+    <h2 id="method-title">Quellen &amp; Erfassung</h2>
+    <p id="stand"></p>
+    <h3>Was zählt als Eintrag?</h3>
+    <p>Ein Punkt zeigt eine kartierte Tischposition. Wo die Stadt nur den Spielplatz nennt, zeigt der Punkt die ungefähre Lage der Anlage. Zahlen auf der Karte fassen Einträge beim Herauszoomen zusammen.</p>
+    <h3>Wer darf spielen?</h3>
+    <p>«Öffentlich» bezeichnet einen erfassten öffentlichen Zugang am Tisch oder auf der Anlage. Auf Schularealen gelten Schulbetrieb und örtlicher Aushang. Bei «Ungeklärt» fehlt ein Beleg für den öffentlichen Zugang. Bekannte private, kostenpflichtige und Hallenangebote werden ausgefiltert.</p>
+    <h3>Wie finden wir weitere Tische?</h3>
+    <p>Wir gleichen OpenStreetMap mit den Gerätelisten der Stadt und den Umrissen der Schulareale ab. Offene Schulstandorte prüfen wir anhand von Schulwebseiten und Luftbildern. Ein Luftbild kann die Lage zeigen. Für die Zugangsregeln braucht es einen eigenen Beleg.</p>
+    <p><a href="https://data.stadt-zuerich.ch/dataset/geo_poi_oeffentliche_spielplaetze">Spielplatzkataster</a> · <a href="https://data.stadt-zuerich.ch/dataset/geo_schulanlagen">Schulverzeichnis</a> · <a href="https://www.stadt-zuerich.ch/spielplaetze.html">Nutzung von Schulanlagen</a></p>
+    <p>Standortdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende (ODbL)</a>, Stadt Zürich (CC0). <a href="%BASE_URL%data/pingpong.json" download>Datensatz herunterladen</a></p>
+    <p>Fehlt ein Tisch? <a id="report" href="https://www.openstreetmap.org/note/new#map=13/47.377/8.54" target="_blank" rel="noopener">Hinweis auf OpenStreetMap setzen</a></p>
+  </dialog>
+  <noscript>Für die interaktive Karte bitte JavaScript einschalten. <a href="%BASE_URL%data/pingpong.json">Standorte als JSON öffnen</a></noscript>
+  <script type="module" src="/src/pingpong.ts"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+"""Rebuild the map and the school review queue from public evidence. See pingpong/README.md."""
+import argparse
+from collections import Counter, defaultdict
+from datetime import date
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+from urllib.parse import urlencode
+
+import requests
+from shapely import STRtree
+from shapely.geometry import LineString, Point, Polygon, shape
+from shapely.ops import polygonize, unary_union
+
+ROOT = Path(__file__).resolve().parents[1]
+WFS = "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/"
+TABLES = '(nwr["sport"~"(^|;)table_tennis(;|$)"];nwr["leisure"="table_tennis_table"];nwr["playground"="table_tennis"];nwr["table_tennis"="yes"];)'
+AREA = '[out:json][timeout:120][bbox:47.31,8.43,47.45,8.64];'
+FIELDS = ('geraete', 'elemente', 'besonderes', 'infrastruktur', 'infrastruk')
+SCHOOLS = {'school', 'kindergarten', 'college', 'university'}
+PUBLIC = {'yes', 'public', 'permissive', 'designated'}
+CLOSED = {'private', 'no', 'customers', 'members', 'permit', 'students', 'residents'}
+# These points and the municipal playground pin fall on opposite sides of an OSM
+# boundary (or outside a mapped site). Check the object, never just the radius.
+REVIEWED_PAIRS = {'sp075': 'node/8668647314', 'sp094': 'node/6570270350',
+                  'sp142': 'node/8625311520', 'sp080': 'node/5501749070',
+                  'sp085': 'node/5680137401'}
+SCHOOL_EVIDENCE = {
+    'vo045': 'https://www.gtsm.ch/de/news/tables-ping-pong-tische-pingo-outdoor-schule-ecole-brunnenhof-zurich',
+    'vo260': 'https://community.spontacts.com/community/Tischtennis/groups/SHJkaVHzJUa',
+}
+# Reviewed against the official school POI, municipal parcel and orthophoto.
+# Store table IDs, not a radius around the school which would include neighbours.
+SCHOOL_PARCELS = {
+    'vo301': ('CH999978869191', {'node/10748283207', 'node/4876507246', 'node/4876507247'}),
+    'vo211': ('CH179171889914', {'node/8607290810', 'node/8607290811'}),
+    'vo221': ('CH385499917743', {'node/8420507458', 'node/8420507459'}),
+}
+# Visually located on the 2024/25 cantonal orthophoto; the city lists the equipment.
+AERIAL = {'sp057': (8.570048, 47.357411)}
+# Paid baths with missing OSM fee tags (operator tariffs / closure).
+PAID_BATHS = {'way/37380208', 'way/38806268'}
+# City operator confirms free winter park access. Limit the exception to the
+# mapped tables in that bath and the announced season; review next winter.
+BATH_URL = 'https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/sport-und-badeanlagen/sommerbaeder/'
+WINTER = {
+    'way/11987164': ('allenmoos', {'node/6666602686', 'node/6666602687'}, '2027-04-04',
+                     'Im Winterpark gratis. November bis Februar 9–17 Uhr, März und April 9–18 Uhr.'),
+    'way/14390375': ('letzigraben', {'node/9153312375'}, '2027-04-04',
+                     'Winterpark mit freiem Eintritt. Bauarbeiten können den Zugang einschränken.'),
+    'way/27841237': ('mythenquai', {'node/9895974559', 'node/9895974560', 'node/9895974561'}, '2027-04-20',
+                     'Im Winterpark ist der Eintritt täglich von 6 bis 20 Uhr frei.'),
+}
+
+
+
+def osm_id(element):
+    return f"{element['type']}/{element['id']}"
+
+
+def coords(geometry):
+    return [(point['lon'], point['lat']) for point in geometry]
+
+
+def area_geometry(obj):
+    if obj['type'] == 'way':
+        points = coords(obj.get('geometry', []))
+        if len(points) >= 4 and points[0] == points[-1]:
+            return Polygon(points).buffer(0)
+    elif obj['type'] == 'relation' and obj['tags'].get('type') == 'multipolygon':
+        parts = {}
+        for role in ('outer', 'inner'):
+            lines = [LineString(coords(m['geometry'])) for m in obj['members']
+                     if m.get('geometry') and (m.get('role') or 'outer') == role]
+            parts[role] = unary_union(list(polygonize(unary_union(lines))))
+        return parts['outer'].difference(parts['inner'])
+    return None
+
+
+def distance(a, b):
+    # Local planar distance in metres over these short Zürich baselines.
+    return (((a.x - b.x) * 75400) ** 2 + ((a.y - b.y) * 111180) ** 2) ** .5
+
+
+def aerial_url(p, radius=90):
+    dx, dy = radius / 75400, radius / 111180
+    bbox = ','.join(f'{v:.7f}' for v in (p.x - dx, p.y - dy, p.x + dx, p.y + dy))
+    return 'https://wms.zh.ch/OrthoZHWMS?' + urlencode(dict(service='WMS', request='GetMap', version='1.1.1',
+        layers='ortho_s_2024', styles='', srs='EPSG:4326', bbox=bbox, width=1200, height=1200, format='image/jpeg'))
+
+
+def restricted(tags):
+    return (bool(CLOSED.intersection(tags.get('access', '').split(';')))
+            or tags.get('fee', 'no') not in ('no', 'none', '0', 'unknown')
+            or tags.get('foot') in CLOSED)
+
+
+def indoors(tags):
+    return (tags.get('indoor') not in (None, 'no') or tags.get('location') == 'indoor'
+            or tags.get('leisure') in ('sports_centre', 'sports_hall')
+            or tags.get('building') not in (None, 'no', 'roof')
+            or tags.get('club') or tags.get('amenity') in ('bar', 'pub', 'restaurant'))
+
+
+def download(url, params):
+    response = requests.get(url, params=params, timeout=150,
+                            headers={'User-Agent': 'wobillig/1.0 (+https://wobillig.ch/pingpong)'})
+    response.raise_for_status()
+    result = response.json()
+    if result.get('remark') or not (result.get('features') or result.get('elements')):
+        raise ValueError(f"Incomplete response from {url}: {result.get('remark')}")
+    return result
+
+
+def overpass(query):
+    for host in ('overpass.osm.ch', 'overpass-api.de'):
+        try:
+            return download(f'https://{host}/api/interpreter', {'data': AREA + query})
+        except (ValueError, requests.RequestException) as error:
+            print(f'{host}: {error}')
+    raise RuntimeError('No complete Overpass response')
+
+
+def wfs(service, layer):
+    return download(WFS + service, dict(service='WFS', version='1.0.0', request='GetFeature',
+                                        typeName=layer, outputFormat='application/json', srsName='EPSG:4326'))
+
+
+class Areas:
+    def __init__(self, elements):
+        self.items, polygons = [], []
+        for item in elements:
+            polygon = area_geometry(item)
+            if polygon is not None and not polygon.is_empty:
+                self.items.append(item)
+                polygons.append(polygon)
+        self.tree = STRtree(polygons)
+
+    def at(self, point):
+        hits = self.tree.query(point, predicate='intersects')
+        return [self.items[i] for i in sorted(hits, key=lambda i: self.tree.geometries[i].area)]
+
+
+def collect(tables, contexts, restrictions, streets, schools, playgrounds, districts):
+    areas = Areas({osm_id(o): o for o in restrictions + contexts}.values())
+    boundaries = [(shape(d['geometry']), d['properties']['number']) for d in districts]
+    roads = [o for o in streets if o['tags'].get('name') and len(o.get('geometry', [])) >= 2]
+    # Scale longitude to obtain the nearest street in metres, including long street segments.
+    road_tree = STRtree([LineString([(x * 75400, y * 111180) for x, y in coords(o['geometry'])]) for o in roads])
+    public_playgrounds = {}
+    for f in playgrounds:
+        for a in areas.at(shape(f['geometry'])):
+            if a['tags'].get('leisure') in ('park', 'playground') and not restricted(a['tags']):
+                public_playgrounds.setdefault(osm_id(a), []).append(f)
+    school_at = {}
+    school_by_id = {f['properties']['poi_id']: f for f in schools}
+    for school in schools:
+        for a in areas.at(shape(school['geometry'])):
+            if a['tags'].get('amenity') in SCHOOLS:
+                school_at.setdefault(osm_id(a), []).append(school)
+
+    if 'vo222' in school_by_id:
+        # The municipal address pin sits just outside the named Dachslern schoolyard.
+        school_at.setdefault('way/533265872', [school_by_id['vo222']])
+
+    records, points, on_grounds = {}, {}, {}
+    school_hits = set()
+    excluded = Counter()
+
+    def district(p):
+        return next((n for polygon, n in boundaries if polygon.covers(p)), None)
+
+    def base(key, p, n, name, status):
+        points[key] = p
+        records[key] = {'id': key, 'lat': round(p.y, 7), 'lon': round(p.x, 7),
+                        'district': n, 'name': name, 'access': status}
+        return records[key]
+
+    # Keep neighbouring physical tables separate. A tagged vertex used by a
+    # tagged table outline represents the same object; prefer its outline.
+    vertices = {v for o in tables if o['type'] == 'way' for v in o.get('nodes', [])}
+    for o in sorted(tables, key=osm_id):
+        tags = o['tags']
+        if o['type'] == 'node' and o['id'] in vertices:
+            continue
+        if o['type'] == 'node':
+            p = Point(o['lon'], o['lat'])
+        else:
+            geom = area_geometry(o)
+            if geom is None or geom.is_empty:
+                continue
+            p = geom.representative_point()
+        n = district(p)
+        if n is None:
+            continue
+        if indoors(tags) or any(k.split(':')[0] in ('disused', 'abandoned', 'razed', 'removed', 'demolished', 'construction', 'proposed') for k in tags):
+            excluded['indoor_or_inactive'] += 1
+            continue
+        containing = [a for a in areas.at(p) if osm_id(a) != osm_id(o)]
+        grounds = [a for a in containing if a['tags'].get('building') in (None, 'no', 'roof')]
+        inside_building = len(grounds) != len(containing) and tags.get('location') not in ('roof', 'rooftop', 'outdoor') and tags.get('indoor') != 'no'
+        key = osm_id(o)
+        season = next((WINTER[osm_id(a)] for a in grounds if osm_id(a) in WINTER and key in WINTER[osm_id(a)][1]), None)
+        closed = (restricted(tags) or any(restricted(a['tags']) or osm_id(a) in PAID_BATHS for a in containing))
+        if (closed and not season) or inside_building:
+            excluded['restricted_or_inside'] += 1
+            continue
+        school = next((a for a in grounds if a['tags'].get('amenity') in SCHOOLS), None)
+        site = school or next((a for a in grounds if a['tags'].get('name')), None)
+        school_data = school_at.get(osm_id(school), []) if school else []
+        nearest_school = min(school_data, key=lambda f: distance(shape(f['geometry']), p), default=None)
+        address = ''
+        name = tags.get('name') or (site and site['tags'].get('name'))
+        parcel = None
+        if not nearest_school:
+            for school_id, (egrid, reviewed) in SCHOOL_PARCELS.items():
+                candidate = school_by_id.get(school_id)
+                if key in reviewed and candidate and distance(p, shape(candidate['geometry'])) < 120:
+                    nearest_school, parcel = candidate, egrid
+                    break
+        if nearest_school:
+            sp = nearest_school['properties']
+            name, address = f"Schule {sp['name']}", sp['adresse']
+        street_point = Point(p.x * 75400, p.y * 111180)
+        street_idx, metres = road_tree.query_nearest(street_point, all_matches=False, return_distance=True)
+        street = roads[street_idx[0]]['tags']['name'] if len(metres) and metres[0] <= 125 else ''
+        public_area = next((a for a in grounds if a['tags'].get('access') in PUBLIC), None)
+        status = 'school' if school or nearest_school else 'public' if tags.get('access') in PUBLIC or public_area else 'unknown'
+        row = base(key, p, n, name or street or f'Tischtennis im Kreis {n}', status)
+        if address or street:
+            row['street'] = address or street
+        if site or public_area:
+            row['area'] = osm_id(site or public_area)
+        if public_area and public_area != site:
+            row['accessArea'] = osm_id(public_area)
+        city_sites = [f for a in grounds for f in public_playgrounds.get(osm_id(a), [])
+                      if distance(shape(f['geometry']), p) < 180]
+        if city_sites and status != 'school':
+            park = min(city_sites, key=lambda f: distance(shape(f['geometry']), p))['properties']
+            row.update(access='public', municipalSite=park['poi_id'], name=park['name'], street=park['adresse'])
+        if season:
+            slug, _, until, note = season
+            row.update(access='public', evidence=BATH_URL + slug + '.html', until=until, free=True,
+                       note=note + ' Diese Winteröffnung endet am ' + date.fromisoformat(until).strftime('%d.%m.%Y') + '.')
+        if tags.get('net') == 'no' or tags.get('note') == 'no net':
+            row['noNet'] = True
+        if nearest_school:
+            row['school'] = sp['poi_id']
+            if parcel:
+                row['parcel'] = parcel
+            school_hits.add(sp['poi_id'])
+            if sp['poi_id'] in SCHOOL_EVIDENCE:
+                row['evidence'] = SCHOOL_EVIDENCE[sp['poi_id']]
+        if tags.get('fee') == 'no':
+            row['free'] = True
+        if tags.get('opening_hours'):
+            row['hours'] = tags['opening_hours']
+        if tags.get('capacity', '').isdigit() and int(tags['capacity']) > 1:
+            row['tables'] = int(tags['capacity'])
+        for a in grounds:
+            if a['tags'].get('leisure') in ('playground', 'park', 'garden'):
+                on_grounds.setdefault(osm_id(a), set()).add(key)
+
+    for f in playgrounds:
+        props = f['properties']
+        if not any(re.search(r'tischtennis|ping[\s-]?pong', props.get(k) or '', re.I) for k in FIELDS):
+            continue
+        origin = shape(f['geometry'])
+        poi = props['poi_id']
+        p = Point(AERIAL[poi]) if poi in AERIAL else origin
+        n = district(p)
+        if n is None:
+            continue
+        matched = set()
+        for a in areas.at(origin):
+            matched.update(k for k in on_grounds.get(osm_id(a), []) if distance(points[k], origin) < 230)
+        pair = REVIEWED_PAIRS.get(poi)
+        if pair in points and distance(points[pair], origin) < 45:
+            matched.add(pair)
+        if poi in AERIAL:
+            matched.update(k for k, other in points.items() if distance(p, other) <= 4)
+        if not matched:
+            restrictions_here = [a for a in areas.at(p) if restricted(a['tags'])]
+            if restrictions_here and poi != 'sp074a':
+                continue
+            key = f'city/{poi}'
+            row = base(key, p, n, props['name'], 'public')
+            if poi in AERIAL:
+                row['aerial'] = aerial_url(p, 18)
+            else:
+                row['approximate'] = True
+            if restrictions_here:
+                row.update(access='unknown', area=osm_id(restrictions_here[0]),
+                           note='Im städtischen Spielplatzkataster geführt, bei OpenStreetMap als privat markiert. Bitte beim GZ Heuried nachfragen.')
+            matched.add(key)
+        for key in matched:
+            row = records[key]
+            row['playground'] = poi
+            if row['access'] != 'school' and not row.get('note'):
+                row.update(name=props['name'], access='public', street=props['adresse'])
+
+    # Positions less than one metre apart have overlapping table surfaces.
+    # Prefer a polygon over its duplicate node. Never merge a playground pin
+    # with another location by proximity, nor neighbouring playable tables.
+    kept = defaultdict(list)
+    for key in sorted(list(records), key=lambda k: (not k.startswith('way/'), k)):
+        if key.startswith('city/'):
+            continue
+        row, p = records[key], points[key]
+        duplicate = next((other for other in kept[row['district']]
+                          if distance(points[other], p) < 1 and records[other]['access'] == row['access']), None)
+        if duplicate:
+            for field, value in row.items():
+                records[duplicate].setdefault(field, value)
+            del records[key]
+            excluded['duplicate'] += 1
+        else:
+            kept[row['district']].append(key)
+
+    review = []
+    for school in schools:
+        prop = school['properties']
+        p = shape(school['geometry'])
+        if prop['poi_id'] in school_hits or district(p) is None:
+            continue
+        review.append(dict(id=prop['poi_id'], name=prop['name'], address=prop['adresse'],
+                           lon=p.x, lat=p.y, website=prop.get('www'), aerial=aerial_url(p),
+                           nearestMappedMetres=round(min(distance(p, other) for other in points.values()))))
+    return sorted(records.values(), key=lambda r: r['id']), sorted(review, key=lambda r: r['name']), excluded
+
+
+def save(path, data, indent=None):
+    with tempfile.NamedTemporaryFile('w', encoding='utf8', dir=path.parent, delete=False) as f:
+        json.dump(data, f, ensure_ascii=False, indent=indent, separators=None if indent else (',', ':'))
+        f.write('\n')
+    os.chmod(f.name, 0o644)
+    Path(f.name).replace(path)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--reuse-downloads', action='store_true', help='Reprocess the same complete local snapshot')
+    args = parser.parse_args()
+    cache = ROOT / 'scraper/cache/pingpong'
+    cache.mkdir(parents=True, exist_ok=True)
+    bundle = cache / 'sources.json'
+    if args.reuse_downloads:
+        raw = json.loads(bundle.read_text())
+    else:
+        contexts = '(nwr["amenity"~"^(school|kindergarten|college|university|swimming_pool|public_bath)$"];nwr["leisure"~"^(park|playground|swimming_area|water_park|garden|sports_centre)$"];);out geom;'
+        restrictions = '(way(around.t:45)["building"];rel(around.t:45)["building"];way(around.t:120)["access"~"^(private|no|customers|members|permit)$"];rel(around.t:120)["access"~"^(private|no|customers|members|permit)$"];way(around.t:120)["fee"="yes"];rel(around.t:120)["fee"="yes"];);out geom;'
+        raw = {'date': date.today().isoformat(), 'tables': overpass(TABLES + ';out geom;')['elements'],
+               'contexts': overpass(contexts)['elements'], 'restrictions': overpass(TABLES + '->.t;' + restrictions)['elements'],
+               'streets': overpass(TABLES + '->.t;way(around.t:125)["highway"]["name"];out geom;')['elements'],
+               'schools': wfs('Schulanlagen', 'poi_volksschule_view')['features'],
+               'playgrounds': wfs('POI_oeffentliche_Spielplaetze', 'poi_spielplatz_view')['features']}
+        save(bundle, raw)
+    rows, review, excluded = collect(**{k: v for k, v in raw.items() if k != 'date'},
+                                    districts=json.loads((ROOT / 'public/data/districts.json').read_text())['features'])
+    if not rows or len({r['district'] for r in rows}) != 12:
+        raise ValueError('Incomplete Zürich coverage; preserving the existing map')
+    save(ROOT / 'pingpong/schulpruefung.json', {'date': raw['date'], 'schoolsConsidered': len(raw['schools']), 'review': review}, indent=2)
+    save(ROOT / 'public/data/pingpong.json', {'date': raw['date'], 'records': rows,
+         'license': 'OpenStreetMap contributors, ODbL 1.0; Stadt Zürich, CC0; Orthofoto Kanton Zürich (2024/25).'})
+    print(len(rows), 'map entries', Counter(r['access'] for r in rows), excluded, len(review), 'schools for review')
+
+
+if __name__ == '__main__':
+    main()

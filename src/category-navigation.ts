@@ -3,7 +3,7 @@ import type { Drink } from './community';
 import { t } from './i18n';
 import type { PublicMap } from './custom-map-data';
 
-export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => void) {
+export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => void, showPingpong = false) {
   const labels: Record<Category, string> = { coffee: t('Kaffee'), beer: t('Bier'), ramen: t('Ramen'), burger: t('Burger'), softdrink: t('Softdrinks'), cocktail: t('Cocktails'), wine: t('Wein'), pizza: 'Pizza', kebab: t('Kebab & Falafel') };
   root.innerHTML = `<div id="primary-categories" class="switch" role="group" aria-label="${t('Kategorie')}"></div>
     <div class="more-categories"><button id="categories-toggle" type="button" aria-expanded="false" aria-controls="additional-categories" aria-label="${t('Weitere Kategorien')}" title="${t('Weitere Kategorien')}"><span class="more-label">${t('Weitere')}</span><span class="filter-chevron" aria-hidden="true"></span></button>
@@ -18,6 +18,10 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
   let mapButtons: HTMLButtonElement[] = [], savedMapButtons: HTMLButtonElement[] = [];
   // A category outside the price data, such as the apartment map: it sits in the menu like the others.
   let extraButton: HTMLButtonElement | undefined, extraActive = false;
+  const pingpong = document.createElement('a');
+  pingpong.className = 'pingpong-link';
+  pingpong.href = import.meta.env.BASE_URL + 'pingpong/';
+  pingpong.textContent = t('Pingpong in Zürich');
   const leaveListeners: (() => void)[] = [];
   const leave = () => { for (const listener of leaveListeners) listener(); };
   let createButton: HTMLButtonElement | undefined;
@@ -69,6 +73,7 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
     more.replaceChildren(...order.filter(collapsed).map(buttonFor));
     // Retain the unavailable Pizza element for existing control synchronization.
     if (unavailable.has('pizza')) more.append(buttons.pizza);
+    if (showPingpong) more.append(pingpong);
     const savedIds = new Set(savedMapButtons.map(button => button.dataset.customMap));
     const publicButtons = mapButtons.filter(button => !savedIds.has(button.dataset.customMap));
     const publicIds = new Set(mapButtons.map(button => button.dataset.customMap));
@@ -85,7 +90,7 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
       group.append(heading, ...items); more.append(group);
     }
     if (createButton) more.append(createButton);
-    moreContainer.hidden = !order.some(collapsed) && !mapButtons.length && !savedMapButtons.length && !createButton;
+    moreContainer.hidden = !showPingpong && !order.some(collapsed) && !mapButtons.length && !savedMapButtons.length && !createButton;
     if (moreContainer.hidden) {
       more.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');

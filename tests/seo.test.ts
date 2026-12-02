@@ -113,7 +113,8 @@ describe('search-engine-visible production pages', () => {
   it('lists only canonical pages in the sitemap and gives every guide a deployed route and incoming city link', () => {
     const sitemap = files.get('sitemap.xml')!;
     const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
-    expect(sitemap.match(/<loc>/g)).toHaveLength(cityIds.length * locales.length * (guideTypes.length + 1));
+    expect(sitemap.match(/<loc>/g)).toHaveLength(cityIds.length * locales.length * (guideTypes.length + 1) + 1);
+    expect(sitemap).toContain(`<loc>${siteOrigin}/pingpong</loc>`);
     for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) expect(new URL(url).search).toBe('');
     expect(files.get('robots.txt')).toContain(`Sitemap: ${siteOrigin}/sitemap.xml`);
     for (const city of cityIds) {

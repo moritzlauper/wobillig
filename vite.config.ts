@@ -56,6 +56,7 @@ export default defineConfig({
     rollupOptions: {
       output: { entryFileNames: chunk => chunk.name === 'dealsPreview' ? 'assets/deals-preview.js' : 'assets/[name]-[hash].js' },
       input: {
+        pingpong: fileURLToPath(new URL('./pingpong/index.html', import.meta.url)),
         dealsPreview: fileURLToPath(new URL('./src/deal-preview.ts', import.meta.url)),
         zurich: fileURLToPath(new URL('./index.html', import.meta.url)),
         bern: fileURLToPath(new URL('./bern/index.html', import.meta.url)),

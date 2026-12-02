@@ -56,6 +56,10 @@
   },
   "rewrites": [
     {
+      "source": "/pingpong",
+      "destination": "/pingpong/index.html"
+    },
+    {
       "source": "/canapesimulator",
       "destination": "/canapesimulator/index.html"
     },
