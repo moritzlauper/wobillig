@@ -77,3 +77,59 @@ test('surveyed tables link to their aerial proof and the open school list explai
   await expect(school.getByRole('link', { name: 'Hinweis vor Ort eintragen' })).toHaveAttribute('href', /note\/new#map=19\/47\./);
   await expect(page.locator('#school-review li').filter({ hasText: 'Schauenberg' })).toHaveCount(0);
 });
+
+test('my location ranks matching tables, survives switching views and can be turned off', async ({ context, page }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 47.4136222, longitude: 8.5108462, accuracy: 12 });
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto('/pingpong');
+  const locate = page.getByRole('button', { name: 'Mein Standort' });
+  await expect(locate).toBeEnabled();
+  await expect(page.locator('.user-location')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Liste öffnen' }).click();
+  const first = page.locator('.result').first();
+  const alphabetical = await first.innerText();
+  await locate.click();
+  await expect(locate).toHaveAttribute('aria-pressed', 'true');
+  await expect(first).toContainText('Schule Schauenberg');
+  await expect(first).toContainText('Unter 10 m Luftlinie');
+  await page.getByRole('button', { name: 'Karte öffnen' }).click();
+  await expect(page.locator('.user-location')).toBeInViewport();
+  await page.locator('#access').selectOption('school');
+  await page.getByRole('searchbox').fill('Buhn');
+  await page.getByRole('button', { name: 'Liste öffnen' }).click();
+  await expect(first).toContainText('Schule Buhn');
+  await expect(first).toContainText(/km Luftlinie/);
+  const matchingCount = await page.locator('#count').innerText();
+  await first.click();
+  await expect(page.locator('.leaflet-popup')).toContainText(/km Luftlinie/);
+  await locate.click();
+  await expect(page.locator('.user-location')).toHaveCount(0);
+  await expect(page.locator('#count')).toHaveText(matchingCount);
+  await page.locator('#access').selectOption('');
+  await page.getByRole('searchbox').fill('');
+  await page.getByRole('button', { name: 'Liste öffnen' }).click();
+  await expect(first).toHaveText(alphabetical, { useInnerText: true });
+});
+
+test('denied location explains the permission and a second attempt can succeed', async ({ context, page }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 47.38, longitude: 8.54 });
+  await page.addInitScript(() => {
+    const geo = navigator.geolocation;
+    const original = geo.getCurrentPosition.bind(geo);
+    geo.getCurrentPosition = (_success, error) => {
+      geo.getCurrentPosition = original;
+      error?.({ code: 1, message: 'Denied', PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 });
+    };
+  });
+  await page.goto('/pingpong');
+  const locate = page.getByRole('button', { name: 'Mein Standort' });
+  await locate.click();
+  await expect(page.locator('#location-status')).toContainText('Standort gesperrt');
+  await expect(locate).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.user-location')).toHaveCount(0);
+  await locate.click();
+  await expect(page.locator('.user-location')).toBeInViewport();
+  await expect(page.locator('#location-status')).toContainText('Nächste Tische zuerst');
+});

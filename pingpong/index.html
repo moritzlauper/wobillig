@@ -27,7 +27,14 @@
           <label>Stadtkreis<select id="district"><option value="">Ganze Stadt</option></select></label>
         </div>
       </section>
-      <div class="results-heading"><strong id="count" role="status">Lade Einträge …</strong><button id="mobile-toggle" type="button" aria-expanded="false" aria-controls="list">Liste öffnen</button></div>
+      <div class="results-heading">
+        <strong id="count" role="status">Lade Einträge …</strong>
+        <button id="locate" type="button" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Mein Standort
+        </button>
+        <button id="mobile-toggle" type="button" aria-expanded="false" aria-controls="list">Liste öffnen</button>
+      </div>
+      <p id="location-status" role="status"></p>
       <div id="list" aria-label="Gefundene Einträge"></div>
     </aside>
     <section class="canvas" aria-label="Pingpongkarte">

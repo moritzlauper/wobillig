@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './pingpong.css';
-import { escapeHtml as e } from './data';
+import { distance, escapeHtml as e } from './data';
 import { normalizeSearch } from './search';
 import schoolReviewData from '../pingpong/schulpruefung.json';
 
@@ -22,8 +22,21 @@ L.control.zoom({ position: 'bottomright', zoomInTitle: 'Vergrössern', zoomOutTi
 const markers = L.layerGroup().addTo(map);
 const query = $<HTMLInputElement>('search'), access = $<HTMLSelectElement>('access'), district = $<HTMLSelectElement>('district');
 const list = $('list');
+const locate = $<HTMLButtonElement>('locate');
+const locationStatus = $('location-status');
+const locationLayer = L.layerGroup().addTo(map);
+const distances = new Map<Entry, number>();
+const kmFormat = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 1 });
+let userPosition: [number, number] | undefined;
 let entries: Entry[] = [], filtered: Entry[] = [], limit = 35, fitOnReturn = false;
-const position = (r: Entry): L.LatLngTuple => [r.lat, r.lon];
+const position = (r: Entry): [number, number] => [r.lat, r.lon];
+function distanceLabel(r: Entry) {
+  const km = distances.get(r);
+  if (km === undefined) return '';
+  if (km < 0.01) return 'Unter 10 m Luftlinie';
+  if (km < 1) return `${Math.round(km * 1000)} m Luftlinie`;
+  return `${kmFormat.format(km)} km Luftlinie`;
+}
 const status = (r: Entry) => `<span class="status ${r.access}">${r.until ? 'Saisonal öffentlich' : labels[r.access]}</span>`;
 const place = (r: Entry) => [r.name === r.street ? '' : r.street, `Kreis ${r.district}`].filter(Boolean).join(' · ');
 const sharedGrounds = (r: Entry) => r.sharedSchools ? Object.values(r.sharedSchools).join(' und ') : '';
@@ -47,7 +60,7 @@ function setList(open: boolean) {
   $('mobile-toggle').setAttribute('aria-expanded', String(open));
   $('mobile-toggle').textContent = open ? 'Karte öffnen' : 'Liste öffnen';
   map.invalidateSize({ pan: false });
-  if (!open && fitOnReturn) { fitOnReturn = false; fit(filtered); }
+  if (!open && fitOnReturn) { fitOnReturn = false; fitResults(); }
 }
 $('mobile-toggle').onclick = () => setList(!document.body.classList.contains('list-open'));
 new ResizeObserver(() => { if ($('map').offsetWidth) map.invalidateSize({ pan: false }); }).observe($('map'));
@@ -71,7 +84,7 @@ function showDetails(r: Entry, zoomIn = false) {
   const route = 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking';
   const permalink = new URL(location.href);
   permalink.search = ''; permalink.searchParams.set('ort', r.id);
-  const markup = `<article class="details">${status(r)}<h2>${e(r.name)}</h2><small>${e(place(r))}</small>
+  const markup = `<article class="details">${status(r)}<h2>${e(r.name)}</h2><small>${e([place(r), distanceLabel(r)].filter(Boolean).join(' · '))}</small>
     ${r.sharedSchools ? `<p>Gemeinsames Schulareal von ${e(sharedGrounds(r))}.</p>` : ''}
     ${r.schoolNote ? `<p>${e(r.schoolNote)}</p>` : ''}
     <p>${e(hint)} ${r.free && !r.until ? 'Kostenlose Nutzung erfasst.' : ''}</p>
@@ -86,6 +99,11 @@ function showDetails(r: Entry, zoomIn = false) {
 
 function fit(rows: Entry[], maxZoom = 18) {
   if (rows.length) map.fitBounds(L.latLngBounds(rows.map(position)), { padding: [30, 37], maxZoom, animate: false });
+}
+function fitResults() {
+  if (!userPosition) return fit(filtered);
+  if (!filtered.length) { map.setView(userPosition, 16, { animate: false }); return; }
+  map.fitBounds(L.latLngBounds([userPosition, position(filtered[0])]), { padding: [38, 48], maxZoom: 16, animate: false });
 }
 $('overview').onclick = () => fit(filtered);
 function drawMarkers() {
@@ -122,7 +140,7 @@ function renderList() {
   const results = filtered.slice(0, limit);
   const rows = results.map(r => {
     const button = document.createElement('button'); button.className = 'result';
-    const detail = [sharedGrounds(r), place(r), r.approximate ? 'Lage ungefähr' : siblings.get(r.id)].filter(Boolean).join(' · ');
+    const detail = [distanceLabel(r), sharedGrounds(r), place(r), r.approximate ? 'Lage ungefähr' : siblings.get(r.id)].filter(Boolean).join(' · ');
     button.innerHTML = `<b>${e(r.name)}</b><small>${e(detail)}</small>${status(r)}`;
     button.onclick = () => showDetails(r, true);
     return button;
@@ -141,11 +159,52 @@ function filter() {
   const terms = normalizeSearch(query.value).split(' ').filter(Boolean);
   filtered = entries.filter(r => (!district.value || r.district === Number(district.value)) &&
     (!access.value || (access.value === 'free' ? r.free : r.access === access.value)) && terms.every(t => searchIndex.get(r.id)!.includes(t)));
+  if (userPosition) filtered.sort((a, b) => distances.get(a)! - distances.get(b)!);
   limit = 35; list.scrollTop = 0; map.closePopup();
   $('count').textContent = filtered.length === 1 ? '1 Eintrag' : `${filtered.length} Einträge`;
   renderList(); drawMarkers();
-  if ($('map').offsetWidth) fit(filtered); else fitOnReturn = true;
+  if ($('map').offsetWidth) fitResults(); else fitOnReturn = true;
 }
+
+locate.onclick = () => {
+  if (userPosition) {
+    userPosition = undefined;
+    distances.clear();
+    locationLayer.clearLayers();
+    locate.setAttribute('aria-pressed', 'false');
+    locationStatus.textContent = '';
+    map.setMinZoom(10);
+    filter();
+    return;
+  }
+  if (!navigator.geolocation) {
+    locationStatus.textContent = 'Dieser Browser unterstützt die Standortbestimmung nicht.';
+    return;
+  }
+  locate.disabled = true;
+  locate.setAttribute('aria-busy', 'true');
+  locationStatus.textContent = 'Standort wird ermittelt …';
+  const finish = () => { locate.disabled = false; locate.removeAttribute('aria-busy'); };
+  navigator.geolocation.getCurrentPosition(({ coords }) => {
+    finish();
+    userPosition = [coords.latitude, coords.longitude];
+    for (const r of entries) distances.set(r, distance(userPosition, position(r)));
+    if (coords.accuracy > 0) L.circle(userPosition, { radius: coords.accuracy, stroke: false, fillColor: '#1766c2',
+      fillOpacity: 0.12, interactive: false }).addTo(locationLayer);
+    L.marker(userPosition, { icon: L.divIcon({ className: 'user-location', iconSize: [16, 16] }),
+      title: 'Mein Standort', alt: 'Mein Standort', interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(locationLayer);
+    locate.setAttribute('aria-pressed', 'true');
+    locationStatus.textContent = 'Nächste Tische zuerst · Entfernung in Luftlinie';
+    // A visitor outside Zürich can still see both their position and the nearest table.
+    map.setMinZoom(0);
+    filter();
+  }, error => {
+    finish();
+    if (error.code === 1) locationStatus.textContent = 'Standort gesperrt. Erlaube den Zugriff in den Website-Einstellungen deines Browsers.';
+    else if (error.code === 3) locationStatus.textContent = 'Die Standortsuche hat zu lange gedauert. Versuche es erneut.';
+    else locationStatus.textContent = 'Standort nicht verfügbar. Prüfe die Ortungsdienste und versuche es erneut.';
+  }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 10000 });
+};
 function openMethod() {
   const center = map.getCenter();
   $<HTMLAnchorElement>('report').href = `https://www.openstreetmap.org/note/new#map=${map.getZoom()}/${center.lat.toFixed(5)}/${center.lng.toFixed(5)}`;
@@ -187,6 +246,7 @@ async function load() {
   for (const group of groups.values()) if (group.length > 1) group.forEach((r, i) => siblings.set(r.id, `Position ${i + 1} von ${group.length}`));
   $('stand').textContent = `Datenabgleich vom ${dateFormat(data.date)}. Der Bestand wächst mit neuen Meldungen und Nachprüfungen.`;
   filter();
+  locate.disabled = false;
   query.oninput = filter; district.onchange = filter; access.onchange = filter;
   const selectedId = params.get('ort');
   const selected = entries.find(r => r.id === selectedId || r.surveyId === selectedId);
