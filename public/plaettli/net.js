@@ -3,7 +3,7 @@
 // - mqttTransport: no server at all (any static host). The game state is a retained message on a
 //   public MQTT broker; the player making a move checks it with the shared engine and publishes it.
 import { LANGS, SIZE, MAX_PLAYERS, BAG_OPTIONS, emptyBoard } from './rules.js';
-import { fail, actions, viewFor, newRoom, newCode, newPlayer, pickSeat, cleanName, TIME_OPTIONS, GAME_TIME_OPTIONS } from './engine.js';
+import { fail, actions, viewFor, newRoom, newCode, newPlayer, pickSeat, seat, joinable, cleanName, TIME_OPTIONS, GAME_TIME_OPTIONS } from './engine.js';
 import { Mqtt } from './mqtt.js';
 
 export const BROKER = 'wss://broker.hivemq.com:8884/mqtt';
@@ -119,7 +119,7 @@ const tile = (t) => (t && tileId(t.id) ? { id: t.id, l: letter(t.l), v: int(t.v,
 const list = (a, max, fn) => (Array.isArray(a) ? a.slice(-max).map(fn).filter(Boolean) : []);
 const word = (w) => (typeof w === 'string' && /^[A-ZÄÖÜ?]{2,15}$/.test(w) ? w : null);
 const cell = (rc) => (Array.isArray(rc) ? [int(rc[0], 0, SIZE - 1), int(rc[1], 0, SIZE - 1)] : null);
-const LOG_TYPES = ['start', 'play', 'swap', 'pass', 'undo', 'skip', 'timeout', 'outoftime', 'timeover', 'end'];
+const LOG_TYPES = ['start', 'join', 'play', 'swap', 'pass', 'undo', 'skip', 'timeout', 'outoftime', 'timeover', 'end'];
 const time = (x) => (TIME_OPTIONS.includes(Number(x)) ? Number(x) : 120);
 const bagSize = (x) => (BAG_OPTIONS.includes(Number(x)) ? Number(x) : 100);
 const gameTime = (x) => (GAME_TIME_OPTIONS.includes(Number(x)) ? Number(x) : 0);
@@ -206,6 +206,12 @@ function roomState(code) {
     if (room.status === 'ended') { // settings for the next game, and people who joined since
       if (st.settings) Object.assign(room, { lang: st.settings.lang, check: st.settings.check, time: st.settings.time, gameTime: st.settings.gameTime, bagSize: st.settings.bagSize, public: st.settings.public });
       for (const m of st.memberList()) if (!room.players.some((p) => p.id === m.id)) room.players.push(m);
+    } else if (joinable(room)) {
+      // Joined after the start, before the first word: dealt in on every phone alike (same bag, same
+      // order), and saved with the next move.
+      for (const m of st.memberList()) {
+        if (room.players.length < MAX_PLAYERS && !room.players.some((p) => p.id === m.id)) seat(room, m);
+      }
     }
     return room;
   };
@@ -425,7 +431,7 @@ export function mqttTransport(url) {
       room = st.lobby();
     } else {
       if (!st.game || !Object.hasOwn(actions, name)) fail('notPlaying');
-      room = structuredClone(st.game);
+      room = st.room(); // includes anyone who joined since the start
     }
     const player = room.players.find((p) => p.id === me) || fail('noPlayer');
     if (name === 'play' && room.check && !dicts[room.lang]) {

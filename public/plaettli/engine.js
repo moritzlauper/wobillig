@@ -43,11 +43,24 @@ export function pickSeat(room, name, isOnline) {
     if (isOnline(seat.id)) fail('nameTaken');
     return seat;
   }
-  if (room.status === 'playing') fail('started');
+  if (!joinable(room)) fail('started');
   if (room.players.length >= MAX_PLAYERS) fail('roomFull');
   return null;
 }
 export const newPlayer = (id, name) => ({ id, name, rack: [], score: 0 });
+/** New people can join until the first word is on the board, even once the game has started. */
+export const joinable = (room) => room.status !== 'playing' || !room.board.some((row) => row.some(Boolean));
+/** Adds a player. In a running game they get their tiles and clock right away and play after the others. */
+export function seat(room, p) {
+  room.players.push(p);
+  if (room.status !== 'playing') return p;
+  p.score = 0;
+  p.rack = [];
+  p.bank = room.gameTime ? room.gameTime * 1000 : null;
+  draw(room, p);
+  room.log.push({ t: 'join', pid: p.id });
+  return p;
+}
 
 function newBag(lang, randInt, size) {
   const { letters, blanks } = bagCounts(lang, size);
