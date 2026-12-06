@@ -12,7 +12,8 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   try {
     if (req.method === 'GET') {
       const { state } = await categoryStore().read();
-      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60');
+      // The ranking changes only with the two-day period (categoryPeriod), so the CDN keeps it for an hour.
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
       return reply(200, { counts: rankingCounts(state) });
     }
     const origin = req.headers.origin;

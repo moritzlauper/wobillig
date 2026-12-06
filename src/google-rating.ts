@@ -15,7 +15,7 @@ export function showGoogleRating(group: HTMLElement, city: City, id: string) {
   if (active?.key !== key) {
     clearGoogleRating();
     const controller = new AbortController();
-    const request = fetch(`/api/google-rating?${new URLSearchParams({ city, bar: id })}`, { cache: 'no-store', signal: controller.signal })
+    const request = fetch(`/api/google-rating?${new URLSearchParams({ city, bar: id })}`, { signal: controller.signal })
       .then(async response => response.ok ? (await response.json()).rating as GoogleRating | TripadvisorRating | null : null)
       .catch(() => null);
     // Keep only the currently displayed venue; rerenders share its request.

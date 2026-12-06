@@ -37,6 +37,14 @@ it('only queries known pizzerias and ramen venues with a server-side key', async
   expect(mocks.fetch).toHaveBeenCalledWith(bar, 'Zürich', 'private-test-key');
   expect(result.setHeader).toHaveBeenCalledWith('Cache-Control', 'no-store');
 });
+it('lets the CDN keep a found rating, but not a missing one', async () => {
+  expect((await request()).setHeader).not.toHaveBeenCalledWith('Cache-Control', expect.stringContaining('public'));
+  mocks.fetch.mockResolvedValue({ rating: 4.6, count: 120, url: 'https://maps.google.com/?cid=1' });
+  const other = (JSON.parse(readFileSync('public/data/pizza.json', 'utf8')) as Dataset).bars[1];
+  const found = await request(`?city=zurich&bar=${encodeURIComponent(other.id)}`);
+  expect(found.data).toMatchObject({ rating: { rating: 4.6 } });
+  expect(found.setHeader).toHaveBeenLastCalledWith('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
+});
 it('also rates ramen venues from their own file', async () => {
   const ramen = (JSON.parse(readFileSync('public/data/ramen.json', 'utf8')) as Dataset).bars[0];
   expect((await request(`?city=zurich&bar=${encodeURIComponent(ramen.id)}`)).status).toBe(200);

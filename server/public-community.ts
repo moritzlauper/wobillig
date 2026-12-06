@@ -9,7 +9,7 @@ export function publicCommunity(key: string, store: Store, now = Date.now()) {
   const old = cache.get(key);
   if (old && old.expires > now) return old.value;
   const value = store.read().then(({ state }) => select(state));
-  cache.set(key, { expires: now + 15000, value });
+  cache.set(key, { expires: now + 60000, value });
   value.catch(() => { if (cache.get(key)?.value === value) cache.delete(key); });
   return value;
 }

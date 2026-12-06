@@ -45,7 +45,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
       const params = new URL(req.url || '/', 'http://localhost').searchParams;
       if (params.get('view') === 'public' && !params.has('map') && !params.has('mapStatuses')) {
         const data = await publicCommunity(cityStoragePath(city, process.env.VERCEL_ENV === 'production'), store);
-        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
         res.removeHeader?.('Vary');
         return reply(200, data);
       }

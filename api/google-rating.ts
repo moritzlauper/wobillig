@@ -47,7 +47,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const ip = String(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress || 'unknown');
     if (!allowed(ip)) { res.setHeader('Retry-After', '60'); return reply(429, {}); }
     // Once this month's Google allowance is spent, TripAdvisor supplies the rating until its lifetime allowance ends.
-    if (await googleQuotaExhausted(googleRatingStore())) return reply(200, { rating: await tripadvisorRating(tripadvisorStore(), bar, cities[city].name, process.env.TRIPADVISOR_API_KEY) });
+    // A found rating is the same for every visitor: the CDN answers repeated openings of the venue,
+    // so they cost no Blob read. A missing rating may still arrive and is not cached.
+    const cacheable = (rating: unknown) => { if (rating) res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800'); return rating; };
+    if (await googleQuotaExhausted(googleRatingStore())) return reply(200, { rating: cacheable(await tripadvisorRating(tripadvisorStore(), bar, cities[city].name, process.env.TRIPADVISOR_API_KEY)) });
     const requestKey = `${city}:${id}`;
     let request = pending.get(requestKey);
     if (!request) {
@@ -56,7 +59,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       pending.set(requestKey, request);
     }
     // All deployments share the durable seven-day cache and monthly budget.
-    return reply(200, { rating: await request });
+    return reply(200, { rating: cacheable(await request) });
   } catch {
     return reply(503, {});
   }

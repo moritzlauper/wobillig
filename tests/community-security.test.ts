@@ -156,5 +156,6 @@ it('coalesces a burst of 200 public reads without exposing private state and exp
   const results = await Promise.all(Array.from({ length: 200 }, () => publicCommunity('zurich', store, 0)));
   expect(store.read).toHaveBeenCalledTimes(1);
   expect(JSON.stringify(results[0])).not.toContain('secret'); expect(results[0]).not.toHaveProperty('emailChallenges');
-  await publicCommunity('zurich', store, 15001); expect(store.read).toHaveBeenCalledTimes(2);
+  await publicCommunity('zurich', store, 59999); expect(store.read).toHaveBeenCalledTimes(1);
+  await publicCommunity('zurich', store, 60001); expect(store.read).toHaveBeenCalledTimes(2);
 });

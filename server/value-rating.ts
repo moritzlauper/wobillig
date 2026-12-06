@@ -13,6 +13,8 @@ export type ValueRatingState = {
 export type ValueRatingStore = {
   read(): Promise<{ state: ValueRatingState; etag?: string }>;
   write(state: ValueRatingState, etag?: string): Promise<void>;
+  // For showing a rating only: may be up to half a minute old. Votes always read fresh.
+  readRecent?(): Promise<{ state: ValueRatingState; etag?: string }>;
 };
 export class ValueRatingWriteConflict extends Error {}
 export const emptyValueRatingState = (): ValueRatingState => ({ version: 1, day: '', totals: {}, votes: {} });
@@ -22,9 +24,22 @@ function validState(state: ValueRatingState): boolean {
     && Boolean(state.votes) && typeof state.votes === 'object';
 }
 
+// Every opened coffee venue shows its rating. An instance answers repeated openings from memory,
+// which saves a Blob read each; a vote in the same instance clears it.
+const recentReads = new Map<string, { expires: number; value: Promise<{ state: ValueRatingState; etag?: string }> }>();
+const RECENT_MS = 30000;
+
 export function valueRatingStore(): ValueRatingStore {
   const path = `value-ratings/${process.env.VERCEL_ENV === 'production' ? 'production' : 'development'}.json`;
-  return {
+  const store: ValueRatingStore = {
+    readRecent(now = Date.now()) {
+      const recent = recentReads.get(path);
+      if (recent && recent.expires > now) return recent.value;
+      const value = store.read();
+      recentReads.set(path, { expires: now + RECENT_MS, value });
+      value.catch(() => { if (recentReads.get(path)?.value === value) recentReads.delete(path); });
+      return value;
+    },
     async read() {
       const result = await get(path, { access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' } });
       if (!result) return { state: emptyValueRatingState() };
@@ -34,6 +49,7 @@ export function valueRatingStore(): ValueRatingStore {
       return { state, etag: result.blob.etag };
     },
     async write(state, etag) {
+      recentReads.delete(path);
       try {
         await put(path, JSON.stringify(state), { access: 'private', contentType: 'application/json', addRandomSuffix: false,
           allowOverwrite: Boolean(etag), ...(etag ? { ifMatch: etag } : {}) });
@@ -43,6 +59,7 @@ export function valueRatingStore(): ValueRatingStore {
       }
     },
   };
+  return store;
 }
 
 // A daily, purpose-specific hash. No raw IP address is stored.
@@ -57,7 +74,7 @@ function summarize(state: ValueRatingState, key: string, visitor: string, today:
 }
 
 export async function readValueRating(store: ValueRatingStore, key: string, visitor: string, today: string): Promise<ValueRating> {
-  const { state } = await store.read();
+  const { state } = await (store.readRecent ? store.readRecent() : store.read());
   return summarize(state, key, visitor, today);
 }
 
