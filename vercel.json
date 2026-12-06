@@ -25,10 +25,6 @@
       "includeFiles": "public/data/**/locations.json",
       "maxDuration": 15
     },
-    "api/price-review.ts": {
-      "includeFiles": "public/data/**/locations.json",
-      "maxDuration": 30
-    },
     "api/prices.ts": {
       "includeFiles": "public/data/**/*.json",
       "maxDuration": 30
@@ -36,9 +32,6 @@
     "api/scan-menu.ts": {
       "includeFiles": "public/data/**/*.json",
       "maxDuration": 180
-    },
-    "api/map-review.ts": {
-      "maxDuration": 30
     },
     "api/canape.ts": {
       "maxDuration": 15
@@ -49,9 +42,9 @@
     "api/community-auth.ts": {
       "maxDuration": 60
     },
-    "api/community-review.ts": {
-      "maxDuration": 30,
-      "includeFiles": "public/data/**/*.json"
+    "api/review.ts": {
+      "includeFiles": "public/data/**/*.json",
+      "maxDuration": 30
     }
   },
   "rewrites": [
@@ -80,16 +73,24 @@
       "destination": "/en/privacy/index.html"
     },
     {
+      "source": "/api/map-review",
+      "destination": "/api/review?route=map"
+    },
+    {
+      "source": "/api/community-review",
+      "destination": "/api/review?route=community"
+    },
+    {
       "source": "/output/price-review/production",
-      "destination": "/api/price-review"
+      "destination": "/api/review?route=price"
     },
     {
       "source": "/output/price-review/production/",
-      "destination": "/api/price-review"
+      "destination": "/api/review?route=price"
     },
     {
       "source": "/output/price-review/production/index.html",
-      "destination": "/api/price-review"
+      "destination": "/api/review?route=price"
     },
     {
       "source": "/bern",

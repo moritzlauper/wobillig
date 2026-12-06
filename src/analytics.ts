@@ -1,7 +1,8 @@
-import { track, type BeforeSendEvent } from '@vercel/analytics';
+import type { BeforeSendEvent } from '@vercel/analytics';
 import type { City } from './cities';
 import type { Drink } from './community';
 import { locale } from './i18n';
+import { USAGE_BATCH_LIMIT, type UsageEvent, type UsageEventName } from './usage-events';
 
 type PriceAction = { category: Drink; action: 'add' | 'edit' };
 type Events = {
@@ -26,16 +27,42 @@ type Events = {
   data_downloaded: { format: 'csv' | 'json' };
 };
 
+// Vercel shows custom events only on Pro, so the site counts them itself (api/categories.ts, review page «Nutzung»).
+// Events are collected and sent in batches: when the page is hidden, after ten seconds or at the batch limit.
+const queue: UsageEvent[] = [];
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+export function flushUsage() {
+  clearTimeout(timer);
+  timer = undefined;
+  while (queue.length) {
+    const events = queue.splice(0, USAGE_BATCH_LIMIT);
+    // keepalive lets the request finish while the page unloads.
+    try { void fetch('/api/categories', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ events }) }).catch(() => undefined); }
+    catch { /* Counting must never interrupt the page. */ }
+  }
+}
+
+function enqueue(name: UsageEventName, data: UsageEvent['data']) {
+  queue.push({ name, data });
+  if (queue.length >= USAGE_BATCH_LIMIT) flushUsage();
+  else timer ??= setTimeout(flushUsage, 10000);
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushUsage(); });
+  addEventListener('pagehide', flushUsage);
+}
+
 // Only aggregate attributes: never pass forms, filenames, URLs or error messages.
-export function trackEvent<K extends keyof Events>(city: City, name: K, data: Events[K]) {
-  try { track(name, { ...data, city, language: locale() }); }
+export function trackEvent<K extends keyof Events & UsageEventName>(city: City, name: K, data: Events[K]) {
+  try { enqueue(name, { ...data, city, language: locale() }); }
   catch { /* Analytics must never interrupt saving, uploading or sharing. */ }
 }
 
-// The smart search sends one summary and the city: the Pro plan allows two properties per event.
 // The summary comes from smartAnalyticsLabel and holds only recognised filters, never the sentence.
 export function trackSmartSearch(city: City, search: string) {
-  try { track('smart_search_applied', { search: search.slice(0, 255), city }); }
+  try { enqueue('smart_search_applied', { search: search.slice(0, 160), city, language: locale() }); }
   catch { /* Analytics must never interrupt the search. */ }
 }
 

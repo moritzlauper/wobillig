@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mapReviewCards, mapReviewHtml } from '../server/map-review';
-import mapReviewHandler from '../api/map-review';
-import priceReviewHandler from '../api/price-review';
+import mapReviewHandler from '../server/routes/map-review';
+import priceReviewHandler from '../server/routes/price-review';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { reviewHtml } from '../server/price-review.mjs';
 import { mapFingerprint } from '../server/custom-maps';

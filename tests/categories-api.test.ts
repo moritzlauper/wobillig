@@ -3,7 +3,12 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
 import { emptyCategoryCounts } from '../src/categories';
 
-const mocks = vi.hoisted(() => ({ read: vi.fn(), write: vi.fn(), record: vi.fn() }));
+const mocks = vi.hoisted(() => ({ read: vi.fn(), write: vi.fn(), record: vi.fn(), usage: vi.fn() }));
+vi.mock('../server/usage-events.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../server/usage-events')>(),
+  usageStore: () => ({}),
+  recordUsage: mocks.usage,
+}));
 vi.mock('../server/category-popularity.js', async importOriginal => ({
   ...await importOriginal<typeof import('../server/category-popularity')>(),
   categoryStore: () => ({ read: mocks.read, write: mocks.write }),
@@ -34,7 +39,8 @@ it('rejects foreign requests, invalid categories, methods and large bodies befor
   expect((await request('POST', { category: 'fake' })).status).toBe(400);
   expect((await request('POST', '{invalid')).status).toBe(400);
   expect((await request('POST', {}, { 'content-type': 'text/plain' })).status).toBe(415);
-  expect((await request('POST', undefined, {}, [' '.repeat(513)])).status).toBe(413);
+  expect((await request('POST', undefined, {}, [' '.repeat(8193)])).status).toBe(413);
+  expect((await request('POST', { category: 'beer', padding: 'x'.repeat(600) })).status).toBe(413);
   expect((await request('DELETE')).status).toBe(405);
   expect(mocks.record).not.toHaveBeenCalled();
 });
@@ -50,4 +56,13 @@ it('accepts all category clicks with a private daily hash, including streamed bo
 it('fails gracefully when shared storage is unavailable', async () => {
   mocks.read.mockRejectedValue(new Error('offline'));
   expect((await request('GET')).status).toBe(503);
+});
+it('records a batch of usage events without touching the category counts', async () => {
+  const events = [{ name: 'smart_search_applied', data: { search: 'beer · cheap', city: 'zurich' } }];
+  expect((await request('POST', { events })).status).toBe(200);
+  expect(mocks.usage).toHaveBeenCalledWith({}, events);
+  expect(mocks.record).not.toHaveBeenCalled();
+  expect((await request('POST', { events: [{ name: 'page_url', data: {} }] })).status).toBe(400);
+  expect((await request('POST', { events }, { origin: 'https://evil.example' })).status).toBe(403);
+  expect(mocks.usage).toHaveBeenCalledTimes(1);
 });

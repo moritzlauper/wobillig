@@ -1,11 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { cities, isCity, cityStoragePath, type City } from '../src/cities.js';
-import { isMapId } from '../src/custom-map-data.js';
-import { InputError } from '../src/community.js';
-import { blobStore } from '../server/prices.js';
-import { authorizedMapReviewer, mapReviewHtml, reviewMap } from '../server/map-review.js';
-import { reviewAutomaticMap } from '../server/automatic-map-review.js';
-import { sameOrigin } from '../server/community-security.js';
+import { cities, isCity, cityStoragePath, type City } from '../../src/cities.js';
+import { isMapId } from '../../src/custom-map-data.js';
+import { InputError } from '../../src/community.js';
+import { blobStore } from '../prices.js';
+import { authorizedMapReviewer, mapReviewHtml, reviewMap } from '../map-review.js';
+import { reviewAutomaticMap } from '../automatic-map-review.js';
+import { sameOrigin } from '../community-security.js';
 
 export default async function handler(req: IncomingMessage & { body?: unknown }, res: ServerResponse) {
   res.setHeader('Cache-Control', 'private, no-store'); res.setHeader('Vary', 'Authorization');

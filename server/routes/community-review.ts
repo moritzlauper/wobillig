@@ -1,13 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { cities, isCity, cityStoragePath, type City } from '../src/cities.js';
-import { mergeStreetfood } from '../src/streetfood-selection.js';
-import { InputError } from '../src/community.js';
-import { blobStore } from '../server/prices.js';
-import { authorizedMapReviewer } from '../server/map-review.js';
-import { actorFor, sameOrigin } from '../server/community-security.js';
-import { claimLegacyMap, contributionReviewHtml, reviewContribution } from '../server/contribution-review.js';
-import { dismissFailedScan, failedScanPhoto } from '../server/failed-scans.js';
+import { cities, isCity, cityStoragePath, type City } from '../../src/cities.js';
+import { mergeStreetfood } from '../../src/streetfood-selection.js';
+import { InputError } from '../../src/community.js';
+import { blobStore } from '../prices.js';
+import { authorizedMapReviewer } from '../map-review.js';
+import { actorFor, sameOrigin } from '../community-security.js';
+import { claimLegacyMap, contributionReviewHtml, reviewContribution } from '../contribution-review.js';
+import { dismissFailedScan, failedScanPhoto } from '../failed-scans.js';
 export default async function handler(req: IncomingMessage & { body?: unknown }, res: ServerResponse) {
   res.setHeader('Cache-Control', 'private, no-store'); res.setHeader('Vary', 'Authorization');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow'); res.setHeader('X-Content-Type-Options', 'nosniff');

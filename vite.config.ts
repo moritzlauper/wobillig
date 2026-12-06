@@ -38,9 +38,16 @@ export default defineConfig({
       process.env.ANTHROPIC_API_KEY ||= loadEnv(server.config.mode, process.cwd(), 'ANTHROPIC_API_KEY').ANTHROPIC_API_KEY;
       process.env.STRIPE_SECRET_KEY ||= loadEnv(server.config.mode, process.cwd(), 'STRIPE_SECRET_KEY').STRIPE_SECRET_KEY;
       process.env.STRIPE_PUBLISHABLE_KEY ||= loadEnv(server.config.mode, process.cwd(), 'STRIPE_PUBLISHABLE_KEY').STRIPE_PUBLISHABLE_KEY;
-      for (const route of ['scan-menu', 'map-review', 'community-auth', 'community-review', 'price-review', 'deals', 'tip', 'value-rating', 'apartments', 'canape']) server.middlewares.use(`/api/${route}`, async (req, res, next) => {
+      for (const route of ['scan-menu', 'community-auth', 'deals', 'tip', 'value-rating', 'apartments', 'canape']) server.middlewares.use(`/api/${route}`, async (req, res, next) => {
         try {
           const { default: handler } = await server.ssrLoadModule(`/api/${route}.ts`);
+          await handler(req, res);
+        } catch (error) { next(error); }
+      });
+      // In production vercel.json rewrites these paths onto api/review.ts; the dev server loads the handlers directly.
+      for (const route of ['map-review', 'community-review', 'price-review']) server.middlewares.use(`/api/${route}`, async (req, res, next) => {
+        try {
+          const { default: handler } = await server.ssrLoadModule(`/server/routes/${route}.ts`);
           await handler(req, res);
         } catch (error) { next(error); }
       });

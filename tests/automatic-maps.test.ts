@@ -7,7 +7,7 @@ import { publicMapSummaries } from '../src/custom-map-data';
 const mocks = vi.hoisted(() => ({ store: vi.fn() }));
 vi.mock('../server/prices.js', async original => ({ ...await original<typeof import('../server/prices')>(), blobStore: mocks.store }));
 import prices from '../api/prices';
-import review from '../api/map-review';
+import review from '../server/routes/map-review';
 const id = 'd268dbea-93cf-45de-9d17-2b5c74090236';
 const otherId = 'd268dbea-93cf-45de-9d17-2b5c74090237';
 const suggestion = { action: 'requestAutomaticMap', mapId: id, name: 'Coop Aktionen Zürich',

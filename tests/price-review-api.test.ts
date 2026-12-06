@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({ readFile: vi.fn(), blobStore: vi.fn(), valueRa
 vi.mock('node:fs/promises', () => ({ readFile: mocks.readFile }));
 vi.mock('../server/prices.js', () => ({ blobStore: mocks.blobStore }));
 vi.mock('../server/value-rating.js', async importOriginal => ({ ...await importOriginal<typeof import('../server/value-rating')>(), valueRatingStore: mocks.valueRatingStore }));
-import handler from '../api/price-review';
+import handler from '../server/routes/price-review';
 
 const offer = { name: 'Lager', priceChf: 7, volumeMl: 500, observedAt: '2026-10-19', sourceUrl: '', alcoholFree: false };
 function state(path: string) {

@@ -1,12 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { cities, cityStoragePath, type City } from '../src/cities.js';
-import type { Dataset } from '../src/data.js';
-import { blobStore } from '../server/prices.js';
-import { reviewRows, reviewHtml, reviewCsv } from '../server/price-review.mjs';
-import { authorizedMapReviewer, mapReviewCards } from '../server/map-review.js';
-import { valueRatingOverview, valueRatingStore } from '../server/value-rating.js';
-import { apartmentAlertsReviewHtml, apartmentStore } from '../server/apartments.js';
+import { cities, cityStoragePath, type City } from '../../src/cities.js';
+import type { Dataset } from '../../src/data.js';
+import { blobStore } from '../prices.js';
+import { reviewRows, reviewHtml, reviewCsv } from '../price-review.mjs';
+import { authorizedMapReviewer, mapReviewCards } from '../map-review.js';
+import { valueRatingOverview, valueRatingStore } from '../value-rating.js';
+import { apartmentAlertsReviewHtml, apartmentStore } from '../apartments.js';
+import { usageOverviewHtml, usageStore } from '../usage-events.js';
 
 // Password-protected review area. Only price snapshots are exposed;
 // raw state, visitor hashes, limits and scan receipts never leave this handler.
@@ -51,12 +52,13 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     // The alerts sit at the top; if their store fails, the rest of the review still opens.
     const alertsEnvironment = process.env.VERCEL_ENV === 'production' ? 'production' : 'development';
     const alertsHtml = format === 'html' ? apartmentAlertsReviewHtml(await apartmentStore().read().then(result => result.state).catch(() => undefined), alertsEnvironment) : '';
+    const usageHtml = format === 'html' ? usageOverviewHtml(await usageStore().read().then(result => result.state).catch(() => undefined)) : '';
     if (format === 'csv') {
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', 'attachment; filename="price-changes.csv"');
     }
     res.statusCode = 200;
-    res.end(req.method === 'HEAD' ? undefined : format === 'csv' ? reviewCsv(rows) : reviewHtml(rows, 'production', undefined, true, maps, mapReviewCards(maps), valueRatings, alertsHtml));
+    res.end(req.method === 'HEAD' ? undefined : format === 'csv' ? reviewCsv(rows) : reviewHtml(rows, 'production', undefined, true, maps, mapReviewCards(maps), valueRatings, alertsHtml, usageHtml));
   } catch (cause) {
     console.error('Price review failed', cause instanceof Error ? cause.name : 'UnknownError');
     return error(503, 'Die Preisübersicht konnte nicht vollständig geladen werden. Bitte die Seite später erneut öffnen.');
