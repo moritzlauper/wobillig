@@ -1,5 +1,5 @@
 import { pathToFileURL } from 'node:url';
-import { get } from '@vercel/blob';
+import { get } from '../server/blob.mjs';
 
 export function pendingSummary(state, now = Date.now()) {
   const timestamps = [

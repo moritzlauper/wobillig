@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 8
     env:
       BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      WOBILLIG_STORE_URL: https://store.wobillig.ch
+      WOBILLIG_STORE_TOKEN: ${{ secrets.WOBILLIG_STORE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

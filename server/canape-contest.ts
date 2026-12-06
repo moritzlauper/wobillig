@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, BlobPreconditionFailedError } from './blob.mjs';
 
 // Canapé-Simulator: alle drei Tage eine Runde. Muss mit public/canapesimulator/js/contest.js übereinstimmen.
 export const CANAPE_EPOCH = Date.UTC(2026, 10, 27, 23, 0, 0); // 28. November 2026, 00:00 in Zürich

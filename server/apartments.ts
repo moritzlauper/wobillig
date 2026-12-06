@@ -5,7 +5,7 @@
 // the same function as the map (src/apartment-data.ts).
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, BlobPreconditionFailedError } from './blob.mjs';
 import nodemailer from 'nodemailer';
 import { InputError } from '../src/community.js';
 import { translate, type Locale } from '../src/i18n.js';

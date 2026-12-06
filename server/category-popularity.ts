@@ -1,4 +1,4 @@
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, BlobPreconditionFailedError } from './blob.mjs';
 import { popularityCategories, categoryCounts, categoryPeriod, categoryPeriodStart, emptyCategoryCounts, type PopularityCategory, type CategoryCounts } from '../src/categories.js';
 
 export type CategoryState = { days: Record<string, CategoryCounts>; visitorDay: string; visitors: Record<string, PopularityCategory[]> };

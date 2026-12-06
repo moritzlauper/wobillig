@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, BlobPreconditionFailedError } from './blob.mjs';
 import type { City } from '../src/cities.js';
 
 export type ValueRating = { average: number | null; count: number; mine: number | null };

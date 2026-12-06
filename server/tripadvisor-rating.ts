@@ -1,4 +1,4 @@
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, BlobPreconditionFailedError } from './blob.mjs';
 import { distance, type Bar } from '../src/data.js';
 import { sameName } from './google-rating.js';
 

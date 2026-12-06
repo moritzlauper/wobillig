@@ -1,0 +1,23 @@
+# wobillig-store on the own server (deploy/store/README.md). Started from this folder: docker compose up -d
+name: wobillig-store
+services:
+  store:
+    image: node:22-alpine
+    command: ["node", "/app/server.mjs"]
+    user: "1000:1000"
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+    volumes:
+      - ./server.mjs:/app/server.mjs:ro
+      - ./data:/data
+    ports:
+      - "127.0.0.1:3200:3000"
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    restart: unless-stopped

@@ -1,4 +1,4 @@
-import { get } from '@vercel/blob';
+import { get } from '../server/blob.mjs';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';

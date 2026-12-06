@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, BlobPreconditionFailedError } from './blob.mjs';
 import type { GoogleRating } from './google-rating.js';
 
 export const GOOGLE_RATING_MONTHLY_LIMIT = 1000;

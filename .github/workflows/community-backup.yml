@@ -22,8 +22,12 @@ jobs:
       - name: Save and verify private snapshot
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          WOBILLIG_STORE_URL: https://store.wobillig.ch
+          WOBILLIG_STORE_TOKEN: ${{ secrets.WOBILLIG_STORE_TOKEN }}
         run: node scripts/community-snapshot.mjs
       - name: Alert on overdue reviews
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          WOBILLIG_STORE_URL: https://store.wobillig.ch
+          WOBILLIG_STORE_TOKEN: ${{ secrets.WOBILLIG_STORE_TOKEN }}
         run: node scripts/review-queue-check.mjs

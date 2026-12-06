@@ -3,7 +3,7 @@ import type { SecurityCounter, Actor } from './community-security.js';
 import type { EmailChallenge } from './email-auth.js';
 import type { DealBatch, DealPilot } from '../src/deal-data.js';
 import { randomUUID } from 'node:crypto';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, BlobPreconditionFailedError } from './blob.mjs';
 import { InputError, allVenues, offerKey, matchesOfferKey, type PriceEntry, type PriceInput } from '../src/community.js';
 import type { Bar, Dataset, Offer } from '../src/data.js';
 import { communityVenues } from '../src/community.js';

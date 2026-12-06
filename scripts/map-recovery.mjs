@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import { get } from '@vercel/blob';
+import { get } from '../server/blob.mjs';
 
 // Operator-only: issue a private link after confirming who created a legacy map.
 // node --env-file=.env.local scripts/map-recovery.mjs zurich MAP_ID

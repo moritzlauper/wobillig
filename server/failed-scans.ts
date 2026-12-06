@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { del, get, put } from '@vercel/blob';
+import { del, get, put } from './blob.mjs';
 import type { City } from '../src/cities.js';
 import { InputError } from '../src/community.js';
 import { WriteConflict, type Store } from './prices.js';

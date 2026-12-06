@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { get, put } from '@vercel/blob';
+import { get, put } from '../server/blob.mjs';
 
 const cityNames = ['zurich', 'bern', 'basel', 'lausanne', 'geneva', 'winterthur', 'olten', 'luzern'];
 const slotMs = 6 * 60 * 60 * 1000;

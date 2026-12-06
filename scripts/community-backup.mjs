@@ -1,4 +1,4 @@
-import { get } from '@vercel/blob';
+import { get } from '../server/blob.mjs';
 import { mkdir, writeFile, readFile, chmod } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
