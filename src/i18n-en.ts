@@ -299,6 +299,7 @@ export const en: Record<string, string> = {
   // Static pages (src/seo.ts, build/seo-plugin.ts)
   'Zürich': 'Zurich',
   'Design': 'Theme',
+  'Spiele': 'Games',
   'Farbschema': 'Colour scheme',
   'Hell': 'Light',
   'Dunkel': 'Dark',

@@ -18,6 +18,11 @@ const themeControl = (locale: Locale = 'de') => {
   const tr = (text: string) => translate(locale, text);
   return `<label class="theme-control" hidden>${tr('Design')} <select id="theme-select" aria-label="${tr('Farbschema')}"><option value="system">System</option><option value="light">${tr('Hell')}</option><option value="dark">${tr('Dunkel')}</option></select></label>`;
 };
+// A small menu with the games that live on wobillig.ch. «wo isch züri?» runs as its own Vercel project on a subdomain.
+const gamesMenu = (locale: Locale, base: string) => `<details class="games-menu"><summary>${translate(locale, 'Spiele')}</summary><ul>`
+  + `<li><a href="https://woischzueri.wobillig.ch">wo isch züri?</a></li>`
+  + `<li><a href="${localPath('/plaettli', base)}">Plättli</a></li>`
+  + `<li><a href="${localPath('/canapesimulator', base)}">Canapé-Simulator</a></li></ul></details>`;
 // Every map page in every language; the German Zürich page is the root.
 const appPaths = cityIds.flatMap(city => locales.map(locale => cityPath(city, locale)));
 const guidePages = cityIds.flatMap(city => guideTypes.flatMap(type => locales.map(locale => ({ city, type, locale, path: guidePath(city, type, locale) }))));
@@ -45,7 +50,7 @@ export function seoPlugin(): Plugin {
         const other: Locale = locale === 'de' ? 'en' : 'de';
         const languageLink = `<a class="language-switch" data-locale="${other}" href="${localPath(cityPath(city, other), base)}" hreflang="${htmlLang[other]}" lang="${htmlLang[other]}">${other === 'en' ? 'English' : 'Deutsch'}</a>`;
         return html.replace('<!-- SEO_HEAD -->', `${themeHead()}<script src="${localPath('/map-navigation.js', base)}"></script>${seoHead(city, origin, undefined, locale)}${analyticsTag}`)
-          .replace('<!-- SEO_HEADING -->', `<header class="seo-map-header"><h1 id="map-title">${translate(locale, 'Kaffeepreise {city}', { city: translate(locale, cities[city].name) })}</h1>${languageLink}${themeControl(locale)}</header>`)
+          .replace('<!-- SEO_HEADING -->', `<header class="seo-map-header"><h1 id="map-title">${translate(locale, 'Kaffeepreise {city}', { city: translate(locale, cities[city].name) })}</h1>${languageLink}${gamesMenu(locale, base)}${themeControl(locale)}</header>`)
           .replace('<!-- SEO_CONTENT -->', cityContent(city, dataset(city), base, locale, dataset(city, 'bars'), dataset(city, 'pizza')) + `<footer class="site-legal-footer">${legalLinks(locale, base)}</footer>`);
       },
     },

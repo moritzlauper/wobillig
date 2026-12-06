@@ -10,5 +10,12 @@
   document.addEventListener('DOMContentLoaded', update);
   document.addEventListener('click', event => {
     if (event.target.closest?.('.seo-map-header [data-locale]')) update();
+    // The games menu closes on a click anywhere else.
+    const menu = document.querySelector('.games-menu[open]');
+    if (menu && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    const menu = document.querySelector('.games-menu[open]');
+    if (event.key === 'Escape' && menu) { menu.open = false; menu.querySelector('summary')?.focus(); }
   });
 })();
