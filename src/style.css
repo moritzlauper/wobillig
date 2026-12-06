@@ -92,8 +92,6 @@ a { color: var(--link); text-underline-offset: 2px; }
 #additional-categories { position: absolute; top: calc(100% + 4px); right: 0; z-index: 1700; min-width: 180px; padding: 4px; background: var(--surface); border: 1px solid var(--strong-border); border-radius: 4px; box-shadow: 0 4px 14px #0003; }
 #additional-categories { max-width: min(320px, calc(100vw - 24px)); max-height: 60dvh; overflow-y: auto; overflow-wrap: anywhere; }
 #additional-categories button { display: block; width: 100%; text-align: left; border: 0; min-height: 40px; }
-#additional-categories .pingpong-link { display: flex; align-items: center; min-height: 40px; padding: 7px 9px; color: var(--text); text-decoration: none; }
-#additional-categories .pingpong-link:hover { background: var(--hover); }
 #additional-categories .custom-map-menu-group { padding: 4px 0; }
 #additional-categories .create-map-item { margin-top: 4px; border-top: 1px solid var(--divider); color: var(--teal); }
 #additional-categories .create-map-item:only-child { margin-top: 0; border-top: 0; }
@@ -459,6 +457,59 @@ input::placeholder { color: var(--subtle); opacity: 1; }
 .contribution-security label { display: grid; gap: 8px; }
 .contribution-security input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; }
 .contribution-security p { line-height: 1.5; }
+/* Pingpong (src/pingpong-category.ts): a category of its own. Unlike the apartments, the category row stays,
+   so another category is one tap away; the food and drink controls, list and map make way. */
+#app.pingpong-active:not(.custom-map-active) > :not(.toolbar, #pingpong-view, #toast, dialog) { display: none !important; }
+#app.pingpong-active:not(.custom-map-active) .toolbar > :not(#category-navigation, #pingpong-controls) { display: none !important; }
+#pingpong-view { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.pingpong-controls { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.pingpong-summary { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+#pingpong-search { flex: 1; min-width: 0; max-width: 640px; }
+.pingpong-content { display: flex; flex: 1; min-height: 0; }
+.pingpong-list { flex: 0 0 300px; overflow-y: auto; border-right: 1px solid var(--strong-border); }
+.pingpong-map-panel { position: relative; display: flex; flex: 1; min-width: 0; min-height: 0; }
+#pingpong-canvas { flex: 1; min-width: 0; background: var(--map); }
+#pingpong-canvas:not(.photo) .leaflet-tile-pane { filter: var(--tile-filter); }
+#pingpong-canvas .leaflet-bar a, #pingpong-canvas .leaflet-control-attribution { background: var(--surface); color: var(--text); }
+#pingpong-canvas .leaflet-control-attribution a { color: var(--link); }
+.pingpong-map-buttons { display: flex; gap: 5px; align-self: flex-start; }
+.map-actions .pingpong-map-buttons button { display: grid; place-items: center; width: 32px; height: 32px; padding: 5px; flex-shrink: 0; }
+.pingpong-row { align-items: flex-start; }
+.pingpong-row-text { min-width: 0; }
+.pingpong-row strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pingpong-status { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--secondary); font-size: var(--font-control); white-space: nowrap; }
+.pingpong-status::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ping); }
+:is(.pingpong-status, .pingpong-marker).public { --ping: #12654f; }
+:is(.pingpong-status, .pingpong-marker).school { --ping: #885120; }
+:is(.pingpong-status, .pingpong-marker).unknown { --ping: #535e70; }
+.pingpong-marker { display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: var(--ping, #164c40); box-shadow: 0 1px 4px #0006; color: #fff; font: bold 13px/1 Arial, sans-serif; }
+.pingpong-marker.single::before { content: ''; width: 14px; height: 8px; border: 1px solid #fff; background: linear-gradient(to right, transparent 46%, #fff 46% 54%, transparent 54%); transform: rotate(-24deg); }
+.pingpong-more, .pingpong-empty { margin: 12px; }
+.pingpong-empty { color: var(--muted); font-size: var(--font-control); }
+#pingpong-canvas .leaflet-popup-content-wrapper, #pingpong-canvas .leaflet-popup-tip { color: var(--text); background: var(--surface); }
+#pingpong-canvas .leaflet-popup-content { font-size: 13px; line-height: 1.45; }
+.pingpong-details h2 { font-size: 16px; line-height: 1.2; margin: 6px 0 3px; }
+.pingpong-details p { margin: 6px 0; }
+.pingpong-details small { color: var(--muted); }
+.pingpong-details footer { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--divider); }
+#pingpong-canvas .pingpong-details a { color: var(--link); }
+#pingpong-sources h3 { font-size: 14px; margin: 16px 0 4px; }
+#pingpong-sources p { line-height: 1.5; }
+#pingpong-school-review summary { cursor: pointer; color: var(--link); }
+#pingpong-school-review ul { list-style: none; padding: 0; }
+#pingpong-school-review li { padding: 8px 0; border-bottom: 1px solid var(--divider); }
+#pingpong-school-review li p { margin: 3px 0; }
+@media (max-width: 760px) {
+  /* One row below the categories: search, access and Kreis. */
+  .pingpong-controls { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 5px; margin: 0; }
+  #pingpong-search { max-width: none; }
+  .pingpong-controls select { width: 100%; min-width: 0; }
+  .pingpong-content { flex-direction: column; overflow: hidden; }
+  .pingpong-list { display: none; flex: 1; min-height: 0; width: 100%; border-right: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pingpong-show-list .pingpong-list { display: block; }
+  .pingpong-show-list .pingpong-map-panel { display: none; }
+  .pingpong-map-panel { flex: 1; min-height: 0; }
+}
 /* Apartment map (src/apartments.ts): a category of its own. The category row and toolbar stay,
    the food and drink controls, list and map make way for the apartment controls and view. */
 #app.apartments-active:not(.custom-map-active) > :not(.toolbar, #apartment-view, #toast, dialog) { display: none !important; }

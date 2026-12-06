@@ -29,6 +29,7 @@ import { applyVenueCorrections, type VenueCorrection } from './venue-corrections
 import { categoryNavigation } from './category-navigation';
 import { customMaps } from './custom-maps';
 import { apartments, APARTMENT_MAP_ID } from './apartments';
+import { isPingpongPath, pingpong, PINGPONG_MAP_ID } from './pingpong-category';
 import { pizzaMenuContent } from './pizza-menu';
 import { pizzaVarieties, beerVarieties, cocktailVarieties, softdrinkVarieties, hasBeerSelection, hasGlutenFreePizza, matchesBeerName, matchesPizza } from './data';
 import { beerGroupLabels, parseBeerSelection } from './beer-selection';
@@ -77,6 +78,7 @@ let cocktailOptions: ReturnType<typeof cocktailVarieties> = [];
 let locationCatalogue: Bar[] = [];
 let customMapUI: ReturnType<typeof customMaps> | undefined;
 let apartmentUI: ReturnType<typeof apartments> | undefined;
+let pingpongUI: ReturnType<typeof pingpong> | undefined;
 let addedVenues: Bar[] = [];
 let venueCorrections: VenueCorrection[] = [];
 let userMarker: L.CircleMarker | undefined;
@@ -220,7 +222,7 @@ $('app').innerHTML = `
 </form></dialog>
 <dialog id="info" aria-label="${t('Daten')}"><div class="dialog-top"><strong>${t('Daten')}</strong><button id="close-info">${t('Schliessen')}</button></div><section class="data-download" aria-labelledby="download-title"><strong id="download-title">${e(t('Daten für {city} herunterladen', { city: cityName }))}</strong><p>${t('Alle erfassten Angebote für Bier, Kaffee und Pizza, unabhängig von deinen Filtern. Mit Originalpreisen in CHF, Mengen, Quellen, Datum und Prüfstatus sowie verfügbaren gemeinsamen Korrekturen.')}</p><div class="download-actions"><button id="download-csv" class="primary" disabled>${t('CSV herunterladen')}</button><button id="download-json" disabled>${t('JSON herunterladen')}</button></div><p class="muted">${t('CSV: eine Zeile pro Angebot, UTF-8, Semikolon als Trennzeichen. JSON enthält zusätzlich Lokale ohne Preis und die vollständigen Angebotsdetails. Abgelaufene Angebote sind im CSV gekennzeichnet; im JSON bleibt das Fotodatum erhalten.')}</p><p id="download-status" class="muted" role="status">${t('Daten werden geladen …')}</p></section><p id="coverage"></p><p>${t('Der Stadtdurchschnitt verwendet den günstigsten passenden Preis je Lokal für die gewählte Sorte, Biergrösse und Ausschankart. Alkoholfrei und die optionale Umrechnung auf 5 dl werden berücksichtigt. «Draussen sitzen» wird wie in der Liste berücksichtigt, das Preislimit und die Suche nicht. Der Lokaltyp zählt mit: Ohne Auswahl bleiben Imbisse ausgeschlossen. Lokale ohne passenden Preis zählen nicht mit. Bei «Alle» wird das jeweils günstigste passende Angebot verwendet.')}</p>${cityId === 'basel' ? `<p>${t('Draussen sitzen: In Basel zählen neben den Angaben aus OpenStreetMap auch Lokale mit einer gültigen Boulevard-Bewilligung des Kantons. Zugeordnet sind nur Bewilligungen, deren Name und Standort eindeutig zu einem Lokal passen. Saisonbewilligungen zählen nur während der bewilligten Zeit.')} ${t('Bewilligungen:')} <a href="https://data.bs.ch/explore/dataset/100018/" target="_blank" rel="noopener noreferrer">${t('Kanton Basel-Stadt, Allmendbewilligungen (CC BY 4.0)')}</a>.</p>` : ''}<p>${t('Preise stammen aus verlinkten Speise- und Getränkekarten oder wurden von Besuchern eingetragen. Eingetragene Preise und Foto-Uploads behalten Vorrang, ausser eine belegbar neuere Website-Karte nennt einen abweichenden Preis. Quelle, Menge und Datum stehen beim Angebot.')}</p><p>${t('Pizza: Preis pro ganzer, normaler Margherita im Lokal. Grössen können je nach Restaurant abweichen. Kinderpizzen, Spezialvarianten und reine Liefer- oder Take-away-Preise sind ausgeschlossen.')}</p><p>${t('Bier: Cafés erscheinen mit einem erfassten, aktuellen Bierangebot unabhängig von ihren Öffnungszeiten. Cafés ohne Bierangebot werden auch bei «Ohne passenden Preis anzeigen» ausgeblendet.')}</p><p>${t('Stange: 3 dl oder ausdrücklich als Stange bezeichnete kleine Portion; bekannte Flaschen und Dosen sind ausgeschlossen. Fehlt die Ausschankart in der Quelle, wird sie anhand von Menü, Bezeichnung und Menge geschätzt. Solche Angaben sind als «geschätzt» gekennzeichnet und zählen im Ausschank-Filter mit. Fehlende Mengen bleiben offen. Die optionale Umrechnung auf 5 dl ist ein Vergleichspreis.')}</p><p><a href="${import.meta.env.BASE_URL.replace(/\/$/, '')}${legalPaths(locale()).privacy}">${t('Wie wobillig deine Daten verarbeitet')}</a><br>${t('Standorte und Karte:')} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">${t('© OpenStreetMap-Mitwirkende, ODbL')}</a>.</p></dialog>`;
 
-const categoryNav = categoryNavigation($('category-navigation'), chooseDrink, cityId === 'zurich');
+const categoryNav = categoryNavigation($('category-navigation'), chooseDrink);
 const cityMenu = $<HTMLDetailsElement>('city-more');
 document.addEventListener('click', event => {
   if (!cityMenu.contains(event.target as Node)) cityMenu.open = false;
@@ -384,7 +386,7 @@ function syncSearchRow() {
   document.querySelector('.toolbar')!.classList.toggle('search-open', !$('filters').hidden || Boolean($<HTMLInputElement>('search').value || $<HTMLInputElement>('pizza-query').value));
 }
 function syncControls() {
-  if (customMapUI?.isOpen || apartmentUI?.isOpen) return;
+  if (customMapUI?.isOpen || apartmentUI?.isOpen || pingpongUI?.isOpen) return;
   const heading = t('wobillig {city}', { city: cityName });
   if ($('map-title').textContent !== heading) $('map-title').textContent = heading;
   document.title = coffee() ? coffeePageTitle : t('{heading} vergleichen | wobillig', { heading });
@@ -1595,7 +1597,7 @@ async function init() {
   exampleList = exampleList.slice(0, SMART_SEARCH_PLACEHOLDER_LIMIT);
   rotatePlaceholder();
   placeholderInterval = setInterval(rotatePlaceholder, 4500);
-  if (initial.has('map') && initial.get('map') !== APARTMENT_MAP_ID) await customMapUI?.load(initial.get('map')!);
+  if (initial.has('map') && ![APARTMENT_MAP_ID, PINGPONG_MAP_ID].includes(initial.get('map')!)) await customMapUI?.load(initial.get('map')!);
   const sharedSearch = initial.get('s')?.trim();
   if (sharedSearch) await applySmartSearch(sharedSearch.slice(0, 200), 'link');
   const linkedId = initial.get('bar');
@@ -1618,13 +1620,17 @@ customMapUI = customMaps(cityId, () => selectableLocations(venues, locationCatal
 // The apartment listings cover the city of Zürich only.
 if (cityId === 'zurich') {
   apartmentUI = apartments(categoryNav, () => { render(); map.invalidateSize(); }, toast);
+  pingpongUI = pingpong(categoryNav, () => { render(); map.invalidateSize(); }, toast);
   // Links from alert emails open the apartment map right away, without waiting for the price data.
   if (initial.get('map') === APARTMENT_MAP_ID) void apartmentUI.openFromLink();
+  // wobillig.ch/pingpong is the pingpong category of the Zürich map.
+  else if (isPingpongPath(location.pathname, import.meta.env.BASE_URL) || initial.get('map') === PINGPONG_MAP_ID) void pingpongUI.open(initial.get('ort'));
   else if (!hasCategoryParam(initial) && !['bar', 's', 'map'].some(key => initial.has(key))) {
-    // Like any other category, the apartments open again when they were chosen last time.
+    // Like any other category, the apartments and pingpong open again when they were chosen last time.
     let remembered: string | null = null;
     try { remembered = localStorage.getItem(`wobillig-category:${cityId}`); } catch { /* storage blocked */ }
     if (remembered === APARTMENT_MAP_ID) void apartmentUI.open();
+    else if (remembered === PINGPONG_MAP_ID) void pingpongUI.open();
   }
 }
 syncControls();

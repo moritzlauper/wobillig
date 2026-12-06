@@ -66,7 +66,7 @@ Zu jeder Stadt gibt es vier Ranglisten, die auch ohne JavaScript lesbar sind: `/
 
 ### Pingpong in Zürich
 
-Die [Pingpongkarte](https://wobillig.ch/pingpong) ist in Zürich unter «Weitere» verlinkt. Sie zeigt kartierte Outdoor-Tische und belegte Anlagen mit Suche, Zugangs- und Kreisfilter sowie Luftbild. Der [Erfassungsprozess](pingpong/README.md) beschreibt die Quellen, den Datenabgleich und die Nachprüfung offener Schulstandorte.
+Pingpong ist in Zürich eine Kategorie unter «Weitere» und wechselt wie die anderen Kategorien (`src/pingpong-category.ts`); [wobillig.ch/pingpong](https://wobillig.ch/pingpong) öffnet die Karte direkt in dieser Kategorie. Sie zeigt kartierte Outdoor-Tische und belegte Anlagen mit Suche, Zugangs- und Kreisfilter sowie Luftbild. Der [Erfassungsprozess](pingpong/README.md) beschreibt die Quellen, den Datenabgleich und die Nachprüfung offener Schulstandorte.
 
 ## Datenstand
 

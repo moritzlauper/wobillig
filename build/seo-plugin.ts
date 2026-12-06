@@ -49,8 +49,13 @@ export function seoPlugin(): Plugin {
         const city = cityFromPath(page), locale = localeFromPath(page);
         const other: Locale = locale === 'de' ? 'en' : 'de';
         const languageLink = `<a class="language-switch" data-locale="${other}" href="${localPath(cityPath(city, other), base)}" hreflang="${htmlLang[other]}" lang="${htmlLang[other]}">${other === 'en' ? 'English' : 'Deutsch'}</a>`;
-        return html.replace('<!-- SEO_HEAD -->', `${themeHead()}<script src="${localPath('/map-navigation.js', base)}"></script>${seoHead(city, origin, undefined, locale)}${analyticsTag}`)
-          .replace('<!-- SEO_HEADING -->', `<header class="seo-map-header"><h1 id="map-title">${translate(locale, 'Kaffeepreise {city}', { city: translate(locale, cities[city].name) })}</h1>${languageLink}${gamesMenu(locale, base)}${themeControl(locale)}</header>`)
+        // The pingpong page is the Zürich map opened at its pingpong category, with its own title and description.
+        const pingpong = page === '/pingpong/';
+        const heading = pingpong ? 'Pingpong in Zürich' : translate(locale, 'Kaffeepreise {city}', { city: translate(locale, cities[city].name) });
+        const appHead = `${themeHead()}<script src="${localPath('/map-navigation.js', base)}"></script>`;
+        return html.replace('<!-- SEO_HEAD -->', `${appHead}${seoHead(city, origin, undefined, locale)}${analyticsTag}`)
+          .replace('<!-- APP_HEAD -->', `${appHead}${analyticsTag}`)
+          .replace('<!-- SEO_HEADING -->', `<header class="seo-map-header"><h1 id="map-title">${heading}</h1>${pingpong ? '' : languageLink}${gamesMenu(locale, base)}${themeControl(locale)}</header>`)
           .replace('<!-- SEO_CONTENT -->', cityContent(city, dataset(city), base, locale, dataset(city, 'bars'), dataset(city, 'pizza')) + `<footer class="site-legal-footer">${legalLinks(locale, base)}</footer>`);
       },
     },
