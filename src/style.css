@@ -133,7 +133,6 @@ a { color: var(--link); text-underline-offset: 2px; }
 .smart-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 8px 3px 10px; border-radius: 14px; border-color: var(--teal-border); background: var(--teal-surface); color: var(--teal); }
 .smart-chip:hover { background: var(--teal-hover); }
 .smart-chip span { font-size: 16px; line-height: 1; }
-.smart-note { color: var(--muted); }
 #coffeeType { max-width: 200px; }
 .pizza-controls { display: flex; gap: 8px; min-width: 0; }
 .pizza-controls select { min-width: 0; max-width: 210px; }

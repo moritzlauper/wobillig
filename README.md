@@ -238,7 +238,7 @@ Jede Seite liefert Titel, Beschreibung, Canonical, hreflang und strukturierte Da
 
 Wer einen Dienst, ein Cookie, einen Datenempfänger, ein Analyse-Ereignis oder eine Speicherfrist ändert, passt die Datenschutzerklärung in beiden Sprachen an und setzt das Datum «Stand» neu. Die Erklärung ersetzt keine rechtliche Prüfung.
 
-Für Statistiken laufen Vercel Web Analytics und GoatCounter, beide ohne Cookies. Die eigenen Ereignisse in `src/analytics.ts` übermitteln nur Kategorie, Stadt, Sprache und das Ergebnis einer Aktion, keine Formularinhalte, Lokalnamen, Suchbegriffe oder Koordinaten.
+Für Statistiken laufen Vercel Web Analytics und GoatCounter, beide ohne Cookies. Die eigenen Ereignisse in `src/analytics.ts` übermitteln nur Kategorie, Stadt, Sprache und das Ergebnis einer Aktion, keine Formularinhalte, Lokalnamen, Suchbegriffe oder Koordinaten. Die Smart-Suche meldet mit `smart_search_applied` eine Zusammenfassung der erkannten Filter aus den festen Wortlisten (`smartAnalyticsLabel` in `src/smart-search.ts`), etwa «beer · stange · bis 5 · kreis 4». Der eingetippte Satz und Wörter, die die Regeln nicht kennen, gehen nie mit; für sie steht nur `rest lokal`, `rest bier`, `rest pizza` oder `rest unbekannt`.
 
 ## Quellen und Lizenzen
 

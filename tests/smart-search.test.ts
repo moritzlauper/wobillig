@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSmartQuery, normalizeSmart, parseSmartQuery, planSmartQuery, smartExamples } from '../src/smart-search';
+import { isSmartQuery, normalizeSmart, parseSmartQuery, planSmartQuery, smartAnalyticsLabel, smartExamples, type SmartLeftover, type SmartSource } from '../src/smart-search';
 import { categories, type Category } from '../src/categories';
 import { cities, type City } from '../src/cities';
 
@@ -139,5 +139,36 @@ describe('smartExamples', () => {
       }
     }
     expect(smartExamples('zurich', 'de', new Set<Category>(['coffee'])).every(example => parse(example).drink === 'coffee')).toBe(true);
+  });
+});
+
+describe('smartAnalyticsLabel', () => {
+  const label = (text: string, context: { source?: SmartSource; leftover?: SmartLeftover; districtName?: string; current?: Category } = {}) => {
+    const query = parse(text);
+    const plan = planSmartQuery(query, all, context.current || 'coffee');
+    return smartAnalyticsLabel(query, plan, { category: plan.filters.drink || context.current || 'coffee', source: context.source || 'eingabe', leftover: context.leftover, districtName: context.districtName });
+  };
+
+  it('sums up the recognised filters in fixed words', () => {
+    expect(label('Bier unter 6 Franken in Kreis 4, jetzt offen, mit Terrasse')).toBe('beer · bis 6 · kreis 4 · jetzt offen · draussen');
+    expect(label('Stange um 23 Uhr offen in Wiedikon', { districtName: 'Wiedikon' })).toMatch(/^beer · stange · Wiedikon · offen 23:00$/);
+    expect(label('Günstigster Kaffee in der Nähe')).toBe('coffee · günstigste · nähe');
+    expect(label('Cappuccino jetzt offen', { source: 'beispiel' })).toBe('beispiel · coffee · cappuccino · jetzt offen');
+  });
+
+  it('never contains the typed words that the rules did not read, such as an address or a name', () => {
+    for (const text of ['Kaffee an der Langstrasse 120 bei Anna Muster', 'Bier Hohlstrasse 25 8004 Zürich', 'Peter Meier 079 123 45 67']) {
+      const query = parse(text);
+      expect(query.rest.length).toBeGreaterThan(0);
+      const result = label(text, { leftover: 'unbekannt' });
+      for (const word of query.rest) expect(result.toLowerCase()).not.toContain(word.toLowerCase());
+      expect(result).toMatch(/rest unbekannt$/);
+    }
+  });
+
+  it('reports a category the city does not show', () => {
+    const query = parse('Ramen');
+    const plan = planSmartQuery(query, new Set<Category>(['coffee']), 'coffee');
+    expect(smartAnalyticsLabel(query, plan, { category: 'coffee', source: 'link' })).toBe('link · ramen fehlt · coffee');
   });
 });

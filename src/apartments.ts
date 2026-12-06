@@ -784,7 +784,6 @@ export function apartments(navigation: ReturnType<typeof categoryNavigation>, on
       if (request === smartRequest) applyQuery(result.query);
     } catch {
       // Without the server (local development) or when Claude is unavailable, the rules' reading stays.
-      if (request === smartRequest && rest.length) toast(t('Nicht berücksichtigt: {words}', { words: rest.join(', ') }));
     }
   }
   // With a rent limit of its own, «Günstig» steps aside; pressing it again drops the limit.

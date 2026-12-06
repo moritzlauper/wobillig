@@ -3,7 +3,7 @@ import { contributionFetch } from './contribution-security';
 import { cities, cityFromPath, cityLink, defaultCityLocale, type City } from './cities';
 import L from 'leaflet';
 import { inject } from '@vercel/analytics';
-import { analyticsBeforeSend, trackEvent } from './analytics';
+import { analyticsBeforeSend, trackEvent, trackSmartSearch } from './analytics';
 import 'leaflet/dist/leaflet.css';
 import './style.css';
 import { cityAverage, coverageLabel, missingPriceLabel } from './coverage';
@@ -14,7 +14,7 @@ import { cheapModeFromSearch, dropDefaultCheap, filtersFromSearch, writeFilters 
 import { createExport, downloadExport } from './export';
 import { googleMapsLink, withKnownAddress, withKnownDetails, locationAtPosition, nearbyLocations, selectableLocations } from './locations';
 import { matchesSearch, normalizeSearch, searchSuggestions } from './search';
-import { isSmartQuery, parseSmartQuery, planSmartQuery, smartExamples, type SmartPlan, type SmartQuery } from './smart-search';
+import { isSmartQuery, parseSmartQuery, planSmartQuery, smartAnalyticsLabel, smartExamples, type SmartLeftover, type SmartPlan, type SmartQuery, type SmartSource } from './smart-search';
 import { createDistrictLookup, districtCities, districtLabel, type Districts } from './districts';
 import { isOpenAt, openTime, zurichTime } from './opening-hours';
 import { createSearchHistory } from './search-history';
@@ -99,8 +99,6 @@ let draft: string | undefined;
 const typed = () => draft ?? f.query;
 // The sentence being typed, read by the smart search rules; cleared once it is applied.
 let smartPreview: { text: string; query: SmartQuery } | undefined;
-// Words of the last applied sentence that no rule, venue, beer or pizza matched.
-let smartNote = '';
 let exampleList: string[] = [], exampleIndex = 0, dropdownExamples: string[] = [];
 // Stop the automatic placeholder rotation after seven examples per page visit.
 const SMART_SEARCH_PLACEHOLDER_LIMIT = 7;
@@ -664,26 +662,29 @@ function smartSummary(query: SmartQuery): string {
 function smartCategoryLabel(category: Category) {
   return ({ coffee: t('Kaffee'), beer: t('Bier'), ramen: t('Ramen'), burger: t('Burger'), softdrink: t('Softdrinks'), cocktail: t('Cocktails'), wine: t('Wein'), pizza: 'Pizza', kebab: t('Kebab & Falafel') } as Record<Category, string>)[category];
 }
-async function applySmartSearch(text: string, example = false) {
+async function applySmartSearch(text: string, source: SmartSource = 'eingabe') {
   const query = parseSmartQuery(text, cityId);
   if (query.district) await loadDistricts();
   const plan = planSmartQuery(query, availableCategories(), f.drink!);
   cancelAddressRequest(); clearAddressSelection(); closeSearchSuggestions();
-  smartPreview = undefined; selected = undefined; smartNote = '';
+  smartPreview = undefined; selected = undefined;
   smartResultLimit = plan.resultLimit;
   Object.assign(f, plan.filters);
   cheapMode = plan.cheap;
   f.query = ''; draft = undefined; smartText = text.trim();
   rebuild();
-  // Unknown words may still name a venue, a beer or a pizza; otherwise they are reported, never searched for nothing.
+  // Unknown words may still name a venue, a beer or a pizza; otherwise they are left aside, never searched for nothing.
   const rest = query.rest.join(' ');
+  let leftover: SmartLeftover | undefined;
   if (rest) {
-    if (bars.some(b => isVenueEligible(b, f) && matchesSearch(b, rest))) f.query = rest;
-    else if (beer() && bars.some(b => b.offers.some(o => offerCategory(o) === 'beer' && matchesBeerName(o.name, rest)))) Object.assign(f, { beerQuery: rest, beerSelection: undefined, volume: 'all' });
-    else if (pizza() && bars.some(b => [...b.offers, ...(b.pizzaMenu || [])].some(o => matchesPizza(o, { ...f, pizzaQuery: rest }, b)))) Object.assign(f, { pizzaQuery: rest, pizzaSelection: 'all' });
-    else smartNote = rest;
+    if (bars.some(b => isVenueEligible(b, f) && matchesSearch(b, rest))) { f.query = rest; leftover = 'lokal'; }
+    else if (beer() && bars.some(b => b.offers.some(o => offerCategory(o) === 'beer' && matchesBeerName(o.name, rest)))) { Object.assign(f, { beerQuery: rest, beerSelection: undefined, volume: 'all' }); leftover = 'bier'; }
+    else if (pizza() && bars.some(b => [...b.offers, ...(b.pizzaMenu || [])].some(o => matchesPizza(o, { ...f, pizzaQuery: rest }, b)))) { Object.assign(f, { pizzaQuery: rest, pizzaSelection: 'all' }); leftover = 'pizza'; }
+    else leftover = 'unbekannt';
   }
-  trackEvent(cityId, 'smart_search_applied', { category: f.drink!, example, rest: Boolean(rest), unknown: Boolean(smartNote) });
+  // Only the recognised filters: the sentence and the leftover words stay in the browser.
+  const districtName = query.district ? districts?.features.find(d => d.properties.number === query.district)?.properties.name : undefined;
+  trackSmartSearch(cityId, smartAnalyticsLabel(query, plan, { category: f.drink!, source, leftover, districtName }));
   if (plan.unavailable) toast(t('{category} gibt es in {city} noch nicht.', { category: smartCategoryLabel(plan.unavailable), city: cityName }));
   $('search').blur();
   showView(document.body.classList.contains('show-list'));
@@ -700,7 +701,7 @@ async function applySmartSearch(text: string, example = false) {
 function resetSmartFilters() {
   Object.assign(f, { district: undefined, open: undefined, outdoor: false, type: '', alcoholFree: false, glutenFree: false, pizzaQuery: '', beerQuery: '', max: Infinity });
   if (f.sort === 'distance' || f.sort === 'price_desc') f.sort = 'price';
-  smartResultLimit = undefined; smartNote = ''; smartText = ''; cheapMode = true;
+  smartResultLimit = undefined; smartText = ''; cheapMode = true;
   rebuild();
 }
 // Filters without their own control in the toolbar, each removable with one tap.
@@ -717,15 +718,14 @@ function renderSmartChips() {
   if (beer() && f.glutenFree) chips.push({ label: t('Glutenfrei'), clear: () => { f.glutenFree = false; } });
   if (f.sort === 'distance') chips.push({ label: t('In der Nähe'), clear: () => { f.sort = 'price'; } });
   const box = $('smart-chips');
-  const html = chips.map((chip, index) => `<button type="button" class="smart-chip" data-chip="${index}" title="${e(t('{filter} entfernen', { filter: chip.label }))}" aria-label="${e(t('{filter} entfernen', { filter: chip.label }))}">${e(chip.label)}<span aria-hidden="true">×</span></button>`).join('')
-    + (smartNote ? `<span class="smart-note">${e(t('Nicht berücksichtigt: «{words}»', { words: smartNote }))}</span>` : '');
+  const html = chips.map((chip, index) => `<button type="button" class="smart-chip" data-chip="${index}" title="${e(t('{filter} entfernen', { filter: chip.label }))}" aria-label="${e(t('{filter} entfernen', { filter: chip.label }))}">${e(chip.label)}<span aria-hidden="true">×</span></button>`).join('');
   box.hidden = !html;
   if (box.innerHTML === html) return;
   box.innerHTML = html;
   box.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach(button => button.onclick = () => {
     const index = Number(button.dataset.chip), chip = chips[index];
     cancelAddressRequest(); closeSearchSuggestions();
-    chip.clear(); smartNote = ''; selected = undefined;
+    chip.clear(); selected = undefined;
     render();
     // Keep focus near the removed chip without reopening the search or mobile keyboard.
     const remaining = box.querySelectorAll<HTMLButtonElement>('[data-chip]');
@@ -864,7 +864,7 @@ function zoomToSearchResults() {
 function selectSearchSuggestion(index: number, remember = true) {
   const bar = suggestions[index];
   if (!bar) return;
-  if ('smart' in bar) { void applySmartSearch(bar.smart, bar.example); return; }
+  if ('smart' in bar) { void applySmartSearch(bar.smart, bar.example ? 'beispiel' : 'eingabe'); return; }
   draft = undefined;
   if (remember) searchHistory.remember(bar);
   cancelAddressRequest();
@@ -1009,7 +1009,7 @@ $('search').oninput = event => {
   draft = $<HTMLInputElement>('search').value;
   const query = parseSmartQuery(draft, cityId);
   smartPreview = isSmartQuery(query) ? { text: draft, query } : undefined;
-  activeSuggestion = -1; searchOpen = true; smartNote = '';
+  activeSuggestion = -1; searchOpen = true;
   $('search-clear').hidden = !draft.trim();
   // Emptying the field is a reset rather than a search, so the full list returns at once.
   if (!draft.trim() && (f.query || addressSelection)) commitSearch();
@@ -1227,7 +1227,6 @@ $('reset').onclick = () => {
   $<HTMLInputElement>('search').value = '';
   $<HTMLSelectElement>('type').value = ''; $<HTMLSelectElement>('sort').value = 'price';
   for (const id of ['unknown', 'outdoor', 'alcohol-free', 'gluten-free', 'open-now']) $<HTMLInputElement>(id).checked = id === 'unknown';
-  smartNote = '';
   render();
 };
 let locating = false;
@@ -1598,7 +1597,7 @@ async function init() {
   placeholderInterval = setInterval(rotatePlaceholder, 4500);
   if (initial.has('map') && initial.get('map') !== APARTMENT_MAP_ID) await customMapUI?.load(initial.get('map')!);
   const sharedSearch = initial.get('s')?.trim();
-  if (sharedSearch) await applySmartSearch(sharedSearch.slice(0, 200));
+  if (sharedSearch) await applySmartSearch(sharedSearch.slice(0, 200), 'link');
   const linkedId = initial.get('bar');
   if (linkedId) {
     const linkedBar = bars.find(b => b.id === linkedId);

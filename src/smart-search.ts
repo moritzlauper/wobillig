@@ -362,6 +362,38 @@ export function planSmartQuery(query: SmartQuery, available: ReadonlySet<Categor
   return { filters, cheap: query.max === undefined && !query.priceOrder, near: Boolean(query.near), ...(query.priceOrder ? { resultLimit: query.resultLimit || 1 } : {}), ...(unavailable ? { unavailable } : {}) };
 }
 
+// How a search was started, and what the words the rules did not know turned out to be.
+export type SmartSource = 'eingabe' | 'beispiel' | 'link';
+export type SmartLeftover = 'lokal' | 'bier' | 'pizza' | 'unbekannt';
+
+// The summary of a search for the statistics, such as «beer · stange · bis 5 · kreis 4 · jetzt offen».
+// It holds only values from the rules' own word lists, numbers and times. The typed sentence and the
+// leftover words never go into it, so an address or a name cannot end up in the statistics.
+export function smartAnalyticsLabel(query: SmartQuery, plan: SmartPlan, context: { category: Category; source: SmartSource; leftover?: SmartLeftover; districtName?: string }): string {
+  const { category, source, leftover, districtName } = context;
+  const price = query.max !== undefined ? `bis ${query.max}`
+    : query.priceOrder ? `${query.priceOrder === 'desc' ? 'teuerste' : 'günstigste'}${plan.resultLimit && plan.resultLimit > 1 ? ` ${plan.resultLimit}` : ''}`
+    : query.cheap ? 'günstig' : '';
+  return [
+    source === 'eingabe' ? '' : source,
+    plan.unavailable ? `${plan.unavailable} fehlt` : '',
+    category,
+    query.coffeeType,
+    query.stange ? 'stange' : query.volumeMl ? `${query.volumeMl} ml` : '',
+    query.beerType, query.beerSelection, query.pizzaGroup, query.margherita ? 'margherita' : '',
+    query.cocktailSelection, query.wineSelection, query.softdrinkSelection,
+    query.streetfoodFood === 'all' ? '' : query.streetfoodFood, query.plate ? 'teller' : '',
+    query.diet, query.glutenFree ? 'glutenfrei' : '', query.alcoholFree ? 'alkoholfrei' : '',
+    query.cafe ? 'café' : '', query.type,
+    price,
+    query.district ? districtName || `kreis ${query.district}` : '',
+    query.open ? (query.open === 'now' ? 'jetzt offen' : `offen ${query.open}`) : '',
+    query.outdoor ? 'draussen' : '',
+    query.near ? 'nähe' : '',
+    leftover ? `rest ${leftover}` : '',
+  ].filter(Boolean).join(' · ').slice(0, 255);
+}
+
 type Example = { de: string; en: string; needs: Category; place?: boolean };
 const examples: Example[] = [
   { de: 'Stange unter 5 Franken {place}', en: 'Stange under 5 francs {place}', needs: 'beer', place: true },

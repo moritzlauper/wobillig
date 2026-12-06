@@ -24,14 +24,19 @@ type Events = {
   cheap_filter_changed: { category: Drink; enabled: boolean };
   venue_shared: { category: Drink; result: 'shared' | 'copied' | 'manual' | 'cancelled' };
   data_downloaded: { format: 'csv' | 'json' };
-  // Never the sentence itself: only whether words were left over and whether any matched nothing.
-  smart_search_applied: { category: Drink; example: boolean; rest: boolean; unknown: boolean };
 };
 
 // Only aggregate attributes: never pass forms, filenames, URLs or error messages.
 export function trackEvent<K extends keyof Events>(city: City, name: K, data: Events[K]) {
   try { track(name, { ...data, city, language: locale() }); }
   catch { /* Analytics must never interrupt saving, uploading or sharing. */ }
+}
+
+// The smart search sends one summary and the city: the Pro plan allows two properties per event.
+// The summary comes from smartAnalyticsLabel and holds only recognised filters, never the sentence.
+export function trackSmartSearch(city: City, search: string) {
+  try { track('smart_search_applied', { search: search.slice(0, 255), city }); }
+  catch { /* Analytics must never interrupt the search. */ }
 }
 
 // Search terms and selected venues can appear in the URL attached by the SDK.
