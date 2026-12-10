@@ -2,6 +2,7 @@ import { SIZE, CENTER, MAX_PLAYERS, BINGO, BAG_OPTIONS, TILESETS, alphabet, prem
 import { pickTransport } from './net.js';
 import { TIME_OPTIONS, GAME_TIME_OPTIONS } from './engine.js';
 import { meaning } from './meaning.js';
+import { soloTransport, createBrain, efficiency, SOLO, LEVEL_NAMES } from './solo.js';
 
 // ---------- texts ----------
 const TEXT = {
@@ -71,6 +72,22 @@ const TEXT = {
     err_bagLow: 'Tauschen geht nur mit mindestens 7 Plättli im Beutel.', err_noUndo: 'Dieser Zug kann nicht abgelehnt werden.',
     err_isOnline: 'Diese Person ist online.', err_server: 'Serverfehler.', err_network: 'Keine Verbindung. Bitte nochmals versuchen.',
     err_dictLoading: 'Das Wörterbuch konnte nicht geladen werden. Bitte nochmals versuchen.',
+    soloTitle: 'Alleine üben', soloLead: 'Spiel gegen den Computer. Nach jedem Zug siehst du, was möglich gewesen wäre.',
+    soloStart: 'Gegen den Computer spielen', soloContinue: 'Training fortsetzen', soloYou: 'Du', training: 'Training',
+    level: 'Stufe', level_easy: 'Leicht', level_medium: 'Mittel', level_hard: 'Schwer',
+    levelHint_easy: 'Der Computer legt eher kleine Wörter.', levelHint_medium: 'Gute Züge, aber nicht immer die besten.',
+    levelHint_hard: 'Der Computer legt jedes Mal den Zug mit den meisten Punkten.',
+    thinking: 'Computer überlegt …', hint: 'Tipp', noMove: 'Kein Wort möglich. Tausche oder passe.',
+    coachTop: 'Bester Zug! Mehr ging nicht.', coach4: 'Sehr gut:', coach3: 'Gut:', coach2: 'Okay:', coach1: 'Da lag mehr drin:',
+    coachOf: '{yours} von {best} möglichen Punkten.', coachBestWas: 'Am meisten gab {word}.',
+    coachPassed: 'Gepasst.', coachSwapped: 'Getauscht.', coachMissed: '{what} Möglich gewesen wäre {word} für {best} Punkte.',
+    coachNoMove: 'Es war kein Wort möglich.', coachRank: 'Platz {rank} von {count} möglichen Zügen', withHint: 'mit Tipp',
+    showBest: 'Zeigen', hideBest: 'Ausblenden', youWin: 'Du gewinnst!',
+    soloRating: 'Deine Ausbeute: {p} % der möglichen Punkte',
+    grade6: 'Weltklasse', grade5: 'Sehr stark', grade4: 'Stark', grade3: 'Solide', grade2: 'Ausbaufähig', grade1: 'Einsteiger',
+    statMoves: 'Deine Züge', statTop: 'Bester Zug gefunden', statBest: 'Dein bester Zug', statHints: 'Tipps gebraucht',
+    chat: 'Chat', chatPh: 'Nachricht', send: 'Senden', chatEmpty: 'Noch keine Nachrichten. Sag hallo!',
+    err_chatEmpty: 'Schreib zuerst etwas.', err_chatFast: 'Nicht so schnell.',
   },
   en: {
     tagline: 'A word-tile game for 1–4 players. Share the link and play.',
@@ -138,6 +155,22 @@ const TEXT = {
     err_bagLow: 'You can only swap while 7 or more tiles are in the bag.', err_noUndo: "This move can't be rejected.",
     err_isOnline: 'That player is online.', err_server: 'Server error.', err_network: 'No connection. Please try again.',
     err_dictLoading: "The dictionary couldn't be loaded. Please try again.",
+    soloTitle: 'Practise alone', soloLead: 'Play against the computer. After each move you see what was possible.',
+    soloStart: 'Play the computer', soloContinue: 'Continue training', soloYou: 'You', training: 'Training',
+    level: 'Level', level_easy: 'Easy', level_medium: 'Medium', level_hard: 'Hard',
+    levelHint_easy: 'The computer mostly plays small words.', levelHint_medium: 'Good moves, but not always the best.',
+    levelHint_hard: 'The computer plays the highest-scoring move every time.',
+    thinking: 'Computer is thinking …', hint: 'Hint', noMove: 'No word possible. Swap or pass.',
+    coachTop: 'Best move! Nothing scored more.', coach4: 'Very good:', coach3: 'Good:', coach2: 'Okay:', coach1: 'There was more:',
+    coachOf: '{yours} of {best} possible points.', coachBestWas: 'Top was {word}.',
+    coachPassed: 'Passed.', coachSwapped: 'Swapped.', coachMissed: '{what} You could have played {word} for {best} points.',
+    coachNoMove: 'No word was possible.', coachRank: 'Ranked {rank} of {count} possible moves', withHint: 'with hint',
+    showBest: 'Show', hideBest: 'Hide', youWin: 'You win!',
+    soloRating: 'Your haul: {p} % of the possible points',
+    grade6: 'World class', grade5: 'Very strong', grade4: 'Strong', grade3: 'Solid', grade2: 'Room to grow', grade1: 'Beginner',
+    statMoves: 'Your moves', statTop: 'Best move found', statBest: 'Your best move', statHints: 'Hints used',
+    chat: 'Chat', chatPh: 'Message', send: 'Send', chatEmpty: 'No messages yet. Say hi!',
+    err_chatEmpty: 'Type something first.', err_chatFast: 'Not so fast.',
   },
 };
 const PREMIUM_LABEL = { de: { '2L': '2B', '3L': '3B', '2W': '2W', '3W': '3W' }, en: { '2L': '2L', '3L': '3L', '2W': '2W', '3W': '3W' } };
@@ -173,9 +206,21 @@ let prevTurn;
 let clockOffset = 0;       // server time minus this device's time (server mode)
 let openGames = null;      // public games from the open lobby
 let stopLobby = null;
+let showBest = false;       // training: the best move shown on the board
+let coachSeen = 0;
 
 // ---------- connection (server or serverless, see net.js) ----------
-const T = await pickTransport();
+const NET = await pickTransport();
+let T = NET; // the training game against the computer has its own, on this device (solo.js)
+let brain = null;
+const SOLO_T = soloTransport({
+  brain: { // the word knowledge loads only once someone trains
+    warm: (l) => (brain ||= createBrain()).warm(l),
+    has: (l, w) => (brain ||= createBrain()).has(l, w),
+    analyze: (l, b, r) => (brain ||= createBrain()).analyze(l, b, r),
+  },
+  store,
+});
 function errText(e) {
   const code = e.code || 'server';
   return t(`err_${code}`, { words: (e.extra?.words || e.data?.words || []).join(', ') });
@@ -186,12 +231,14 @@ async function guard(fn) {
   try { return await fn(); } catch (e) { toast(errText(e)); return null; } finally { busy = false; }
 }
 const run = (action, body) => guard(() => T.act(action, body));
-const homeUrl = () => (T.kind === 'server' ? '/' : location.pathname + location.search);
-const gameUrl = (code) => (T.kind === 'server' ? `/${code}` : `${location.pathname}${location.search}#${code}`);
+const homeUrl = () => (NET.kind === 'server' ? '/' : location.pathname + location.search);
+const gameUrl = (code) => (NET.kind === 'server' ? `/${code}` : `${location.pathname}${location.search}#${code}`);
 
 function enter(code, me) {
   stopLobby?.(); stopLobby = null;
   session = { code, me };
+  T = code === SOLO ? SOLO_T : NET;
+  showBest = false;
   store.set(`plaettli:${code}`, me);
   if (location.pathname + location.hash !== gameUrl(code)) history.replaceState(null, '', gameUrl(code));
   T.open(code, me, {
@@ -212,7 +259,9 @@ window.addEventListener('pagehide', () => { if (session) T.close(); });
 window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 function leaveGame() {
   closeDict();
+  closeChat();
   T.close();
+  T = NET;
   session = null; S = null; pending = []; order = [];
   document.title = 'Plättli';
 }
@@ -230,6 +279,7 @@ function onState() {
   pending = pending.filter((p) => ids.includes(p.id) && !S.board[p.r][p.c]);
   if (S.status !== 'playing') { pending = []; swapMode = false; swapSel.clear(); }
   for (const id of [...swapSel]) if (!ids.includes(id)) swapSel.delete(id);
+  if (S.solo && S.solo.coach.length !== coachSeen) { coachSeen = S.solo.coach.length; showBest = false; }
   if (!ids.includes(selected)) selected = null;
   const mine = S.status === 'playing' && S.turn === S.you;
   document.title = mine ? `● ${t('yourTurn')} · Plättli` : 'Plättli';
@@ -239,6 +289,7 @@ function onState() {
   if (prevTurn === S.you && S.turn !== S.you && last?.t === 'outoftime' && last.pid === S.you) toast(t('outOfTime'));
   prevTurn = S.turn;
   if (S.status === 'playing' && S.check) T.preload?.(S.lang);
+  chatUpdate();
   if (dictOpen) renderDict();
   if (drag) return; // re-rendered when the drag ends
   render();
@@ -274,6 +325,7 @@ function header(extra = '', right = '') {
     ${extra}
     <span class="spacer"></span>
     ${right}
+    ${S && !S.solo ? `<button class="chip icon chat-btn" data-act="chat" aria-label="${t('chat')}" title="${t('chat')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>${chatUnread() ? `<span class="badge">${chatUnread()}</span>` : ''}</button>` : ''}
     ${S ? `<button class="chip icon" data-act="dict" aria-label="${t('dict')}" title="${t('dict')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></button>` : ''}
     <button class="chip" data-act="ui">${ui === 'de' ? 'EN' : 'DE'}</button>
   </header>`;
@@ -339,7 +391,7 @@ function render() {
   if (S.status === 'lobby') renderLobby();
   else renderGame();
   setConnected(connected);
-  placeDict();
+  placeSheet();
 }
 
 function renderHome(code = homeCode) {
@@ -368,6 +420,7 @@ function renderHome(code = homeCode) {
       </div>
     `}
   </section>
+  ${code ? '' : soloCard()}
   <details class="help"><summary>${t('howTo')}</summary><ul>${TEXT[ui].rules.map((r) => `<li>${r}</li>`).join('')}</ul></details>`;
   if (!code) {
     renderOpenGames();
@@ -376,6 +429,22 @@ function renderHome(code = homeCode) {
   const input = document.getElementById('name');
   if (input && !name && !matchMedia('(pointer: coarse)').matches) input.focus();
 }
+
+function soloCard() {
+  const lang = store.get('plaettli:sololang') || store.get('plaettli:lang') || ui;
+  const level = LEVEL_NAMES.includes(store.get('plaettli:level')) ? store.get('plaettli:level') : 'medium';
+  const saved = SOLO_T.saved();
+  return `<section class="card solo-card">
+    <div class="lobby-head"><h3>${t('soloTitle')}</h3></div>
+    <p class="muted small" style="margin:-6px 0 0">${t('soloLead')}</p>
+    ${langSeg(lang, 'sololang')}
+    <div class="setting"><span>${t('level')}</span>${levelSeg(level, 'sololevel')}</div>
+    <p class="muted small" style="margin:-6px 0 0">${t(`levelHint_${level}`)}</p>
+    <button class="big" data-act="solo">${t('soloStart')}</button>
+    ${saved?.status === 'playing' ? `<button class="link" data-act="soloContinue">${t('soloContinue')}</button>` : ''}
+  </section>`;
+}
+const levelSeg = (current, act) => `<div class="seg">${LEVEL_NAMES.map((l) => `<button data-act="${act}" data-v="${l}" class="${current === l ? 'on' : ''}">${t(`level_${l}`)}</button>`).join('')}</div>`;
 
 function renderLobby() {
   const me = S.you;
@@ -401,6 +470,8 @@ function renderGame() {
   const prev = preview();
   const lastCells = new Set((S.last?.cells || []).map(([r, c]) => `${r},${c}`));
   const labels = PREMIUM_LABEL[ui];
+  const coach = S.solo?.coach?.at(-1);
+  const ghosts = new Map(showBest && !pending.length ? (coach?.bestTiles || []).map((x) => [`${x.r},${x.c}`, x]) : []);
   let cells = '';
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
@@ -412,6 +483,9 @@ function renderGame() {
       } else if (p) {
         const rt = rackTile(p.id);
         cells += `<div class="cell" data-r="${r}" data-c="${c}"><div class="tile new ${rt.b ? 'blank' : ''}" data-id="${p.id}">${esc(rt.b ? p.l || '?' : rt.l)}${rt.b ? '' : `<sub>${rt.v}</sub>`}</div></div>`;
+      } else if (ghosts.has(`${r},${c}`)) { // training: where the best move would have gone
+        const g = ghosts.get(`${r},${c}`);
+        cells += `<div class="cell" data-r="${r}" data-c="${c}"><div class="tile best-ghost ${g.b ? 'blank' : ''}">${esc(g.l)}</div></div>`;
       } else {
         const star = r === CENTER && c === CENTER;
         cells += `<div class="cell ${prem ? `p${prem}` : ''} ${star ? 'star' : ''}" data-r="${r}" data-c="${c}"><span class="lbl">${star ? '★' : prem ? labels[prem] : ''}</span></div>`;
@@ -437,7 +511,9 @@ function renderGame() {
   if (S.status === 'ended') {
     status += `<div class="line"><span class="turn">${t('gameOver')}</span><button data-act="results">${t('results')}</button></div>`;
   } else if (isMyTurn()) {
-    status += `<div class="line"><span class="turn mine">${t('yourTurn')}</span>${clock()}</div>`;
+    status += `<div class="line"><span class="turn mine">${t('yourTurn')}</span>${clock()}${S.solo ? `<button data-act="hint">${t('hint')}</button>` : ''}</div>`;
+  } else if (S.solo?.thinking) {
+    status += `<div class="line"><span class="turn thinking">${t('thinking')}</span></div>`;
   } else {
     const cur = S.players.find((p) => p.id === S.turn);
     status += `<div class="line"><span class="turn">${t('waiting', { name: esc(cur?.name ?? '') })}</span>${clock()}${cur && !cur.online ? `<span class="muted">(${t('offline')})</span><button data-act="skip">${t('skip')}</button>` : ''}</div>`;
@@ -445,6 +521,7 @@ function renderGame() {
   if (S.last) {
     status += `<div class="line muted"><span><b>${esc(playerName(S.last.pid))}</b>: ${esc(S.last.words.join(', '))} +${S.last.score}</span>${S.canUndo ? `<button data-act="undo">${t('reject')}</button>` : ''}</div>`;
   }
+  if (coach) status += coachLine(coach);
   if (S.status === 'playing' && S.players.find((p) => p.id === S.you)?.bank === 0) status += `<div class="muted small">${t('sitOut')}</div>`;
   if (S.status === 'playing' && S.endIn) {
     const one = S.endIn === 1 ? '1' : '';
@@ -483,7 +560,10 @@ function renderGame() {
   const oldWrap = app.querySelector('.board-wrap');
   const scroll = oldWrap ? [oldWrap.scrollLeft, oldWrap.scrollTop] : [0, 0];
   const zoomIcon = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6${zoom ? '' : 'M10.5 7.5v6'}"/></svg>`;
-  app.innerHTML = `${header(`<button class="chip" data-act="invite">${esc(S.code)}</button>`,
+  const tag = S.solo
+    ? `<span class="chip">${t('training')} · ${t(`level_${S.solo.level}`)}</span>`
+    : `<button class="chip" data-act="invite">${esc(S.code)}</button>`;
+  app.innerHTML = `${header(tag,
     `<span class="chip" title="${t('bag')}"><span class="bag-word">${t('bag')}&nbsp;</span>${S.bag}</span><button class="chip zoom-btn" data-act="zoom" aria-label="Zoom">${zoomIcon}</button>`)}
   <div class="game">
     <div class="players">${players}</div>
@@ -496,7 +576,7 @@ function renderGame() {
     <ol class="log">${log}</ol>
     <div class="legend">${legend}</div>
   </div>
-  ${S.status === 'ended' && showResults ? endOverlay() : ''}
+  ${S.status === 'ended' && showResults ? (S.solo ? soloEndOverlay() : endOverlay()) : ''}
   ${picker ? pickerOverlay() : ''}`;
   if (zoom) { const w = app.querySelector('.board-wrap'); w.scrollLeft = scroll[0]; w.scrollTop = scroll[1]; }
 }
@@ -523,6 +603,51 @@ function endOverlay() {
     <div class="card-head"><h2>${top.length > 1 ? t('tie') : t('wins', { name: esc(top[0].name) })}</h2><button class="x" data-act="closeResults" aria-label="close">×</button></div>
     <ol class="results">${ranked.map((p) => `<li><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>
     ${settingsBlock()}
+    <button class="primary big" data-act="start">${t('again')}</button>
+    <button class="link" data-act="home">${t('home')}</button>
+  </section></div>`;
+}
+
+// Training: how your last move compares with the best one from the same position.
+function coachLine(c) {
+  const word = `<b>${esc(c.bestWords?.[0] || '')}</b>`;
+  let text;
+  if (c.kind !== 'play') {
+    const what = t(c.kind === 'swap' ? 'coachSwapped' : 'coachPassed');
+    text = c.best ? t('coachMissed', { what, word, best: c.best }) : t('coachNoMove');
+  } else if (c.yours >= c.best) {
+    text = `<b class="good">${t('coachTop')}</b>`;
+  } else {
+    const r = c.yours / c.best;
+    text = `<b>${t(r >= 0.8 ? 'coach4' : r >= 0.55 ? 'coach3' : r >= 0.3 ? 'coach2' : 'coach1')}</b> ${t('coachOf', { yours: c.yours, best: c.best })} ${t('coachBestWas', { word })}`;
+  }
+  const missed = c.bestTiles?.length && c.yours < c.best;
+  const rank = c.kind === 'play' && c.count > 1 ? ` <span class="muted">${t('coachRank', { rank: c.rank, count: c.count.toLocaleString(ui === 'de' ? 'de-CH' : 'en') })}</span>` : '';
+  return `<div class="coach"><span>${text}${rank}${c.hinted ? ` <span class="muted">(${t('withHint')})</span>` : ''}</span>${missed ? `<button data-act="showBest">${t(showBest ? 'hideBest' : 'showBest')}</button>` : ''}</div>`;
+}
+
+function soloEndOverlay() {
+  const meP = S.players.find((p) => p.id === S.you);
+  const cpu = S.players.find((p) => p.id !== S.you);
+  const ranked = [...S.players].sort((a, b) => b.score - a.score);
+  const title = meP.score === cpu.score ? t('tie') : meP.score > cpu.score ? t('youWin') : t('wins', { name: esc(cpu.name) });
+  const coach = S.solo.coach;
+  const eff = efficiency(coach);
+  const plays = coach.filter((c) => c.kind === 'play');
+  const top = plays.reduce((a, c) => (!a || c.yours > a.yours ? c : a), null);
+  const grade = eff === null ? '' : t(`grade${eff >= 0.9 ? 6 : eff >= 0.75 ? 5 : eff >= 0.6 ? 4 : eff >= 0.45 ? 3 : eff >= 0.3 ? 2 : 1}`);
+  return `<div class="overlay"><section class="card">
+    <div class="card-head"><h2>${title}</h2><button class="x" data-act="closeResults" aria-label="close">×</button></div>
+    <ol class="results">${ranked.map((p) => `<li><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>
+    ${eff === null ? '' : `<div class="rating"><b>${grade}</b><span>${t('soloRating', { p: Math.round(eff * 100) })}</span></div>`}
+    <ul class="stats">
+      <li><span>${t('statMoves')}</span><b>${coach.length}</b></li>
+      <li><span>${t('statTop')}</span><b>${coach.filter((c) => c.best > 0 && c.yours >= c.best).length}</b></li>
+      ${top ? `<li><span>${t('statBest')}</span><b>${esc(top.words[0] || '')} +${top.yours}</b></li>` : ''}
+      <li><span>${t('statHints')}</span><b>${S.solo.hints}</b></li>
+    </ul>
+    <div class="setting"><span>${t('language')}</span>${langSeg(S.lang, 'lang')}</div>
+    <div class="setting"><span>${t('level')}</span>${levelSeg(S.solo.level, 'level')}</div>
     <button class="primary big" data-act="start">${t('again')}</button>
     <button class="link" data-act="home">${t('home')}</button>
   </section></div>`;
@@ -581,6 +706,8 @@ app.addEventListener('click', async (e) => {
       store.set('plaettli:ui', ui);
       document.documentElement.lang = ui;
       dictLang = null;
+      chatEl.innerHTML = '';
+      if (chatOpen) renderChat();
       if (S) onState(); else renderHome();
       break;
     case 'home': // keeps your seat: opening the game link again brings you back
@@ -594,6 +721,32 @@ app.addEventListener('click', async (e) => {
       store.set('plaettli:lang', v);
       renderHome();
       break;
+    case 'sololang':
+    case 'sololevel':
+      if (nameVal()) store.set('plaettli:name', nameVal());
+      store.set(act === 'sololang' ? 'plaettli:sololang' : 'plaettli:level', v);
+      renderHome();
+      break;
+    case 'solo': {
+      if (nameVal()) store.set('plaettli:name', nameVal());
+      const lang = store.get('plaettli:sololang') || store.get('plaettli:lang') || ui;
+      const res = await guard(() => SOLO_T.create(nameVal() || t('soloYou'), lang, store.get('plaettli:level') || 'medium'));
+      if (res) enter(res.code, res.me);
+      break;
+    }
+    case 'soloContinue': enter(SOLO, 'me'); break;
+    case 'level': store.set('plaettli:level', v); run('settings', { level: v }); break;
+    case 'hint': {
+      const res = await run('hint');
+      if (!res) break;
+      if (!res.tiles.length) { toast(t('noMove')); break; }
+      pending = res.tiles.map(({ id, r, c, l }) => ({ id, r, c, l }));
+      selected = null; swapMode = false; swapSel.clear(); showBest = false;
+      render();
+      break;
+    }
+    case 'showBest': showBest = !showBest; render(); break;
+    case 'chat': if (chatOpen) closeChat(); else openChat(); break;
     case 'create': {
       const name = nameVal();
       if (!name) return toast(t('err_name'));
@@ -699,42 +852,45 @@ document.body.appendChild(dictEl);
 let dictOpen = false, dictLang = null, dictLastKey = null, dictSeq = 0, dictTimer = null;
 
 function openDict() {
+  closeChat();
   dictOpen = true;
   renderDict();
   dictEl.hidden = false;
-  placeDict();
+  placeSheet();
   dictEl.querySelector('#dictq').focus();
 }
 function closeDict() {
   dictOpen = false;
   dictEl.hidden = true;
-  document.body.classList.remove('dict-docked');
+  placeSheet();
 }
-// With the side column (desktop, phone in landscape) the dictionary sits right under the buttons,
-// and the move log moves down to make room, so it never covers the rack. Otherwise it opens at the top.
+// With the side column (desktop, phone in landscape) the open sheet (dictionary or chat) sits right
+// under the buttons, and the move log moves down to make room, so it never covers the rack.
+// Otherwise it opens at the top.
 const sideLayout = matchMedia('(min-width: 900px), (orientation: landscape) and (max-height: 540px)');
-function placeDict() {
-  if (!dictOpen) return;
-  const anchor = sideLayout.matches && (app.querySelector('.dock .controls') || app.querySelector('.dock .rack'));
-  const card = dictEl.querySelector('.sheet-card');
+function placeSheet() {
+  const el = dictOpen ? dictEl : chatOpen ? chatEl : null;
+  for (const x of [dictEl, chatEl]) if (x !== el) { x.classList.remove('docked'); x.removeAttribute('style'); }
+  const anchor = el && sideLayout.matches && (app.querySelector('.dock .controls') || app.querySelector('.dock .rack'));
+  const card = el?.querySelector('.sheet-card');
   if (!anchor || !card) {
-    dictEl.classList.remove('docked');
-    dictEl.removeAttribute('style');
+    el?.classList.remove('docked');
+    el?.removeAttribute('style');
     document.body.classList.remove('dict-docked');
     return;
   }
   const a = anchor.getBoundingClientRect();
   const col = app.querySelector('.dock').getBoundingClientRect();
-  dictEl.classList.add('docked');
-  dictEl.style.top = `${Math.round(a.bottom + scrollY + 10)}px`;
-  dictEl.style.left = `${Math.round(col.left + scrollX)}px`;
-  dictEl.style.width = `${Math.round(col.width)}px`;
+  el.classList.add('docked');
+  el.style.top = `${Math.round(a.bottom + scrollY + 10)}px`;
+  el.style.left = `${Math.round(col.left + scrollX)}px`;
+  el.style.width = `${Math.round(col.width)}px`;
   document.body.classList.add('dict-docked');
   document.body.style.setProperty('--dict-space', `${Math.ceil(card.getBoundingClientRect().height) + 10}px`);
 }
-addEventListener('resize', placeDict);
-sideLayout.addEventListener?.('change', placeDict);
-new ResizeObserver(placeDict).observe(dictEl);
+addEventListener('resize', placeSheet);
+sideLayout.addEventListener?.('change', placeSheet);
+new ResizeObserver(placeSheet).observe(dictEl);
 function renderDict() {
   if (!S) return;
   if (dictLang !== S.lang || !dictEl.firstChild) {
@@ -809,7 +965,100 @@ dictEl.addEventListener('click', (e) => {
   const pick = e.target.closest('[data-dict-word]');
   if (pick) { dictEl.querySelector('#dictq').value = pick.dataset.dictWord; checkWord(); }
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dictOpen) closeDict(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (dictOpen) closeDict();
+  if (chatOpen) closeChat();
+});
+
+// ---------- chat (a sheet like the dictionary; new messages show as a toast and a count on the button) ----------
+const chatEl = document.createElement('div');
+chatEl.id = 'chat';
+chatEl.className = 'sheet';
+chatEl.hidden = true;
+document.body.appendChild(chatEl);
+new ResizeObserver(placeSheet).observe(chatEl);
+let chatOpen = false, chatCode = null, chatSeen = new Set(), chatShown = new Set();
+const chatKey = (m) => `${m.pid}:${m.t}`;
+const QUICK = ['👍', '😂', '😮', '🙈', '🎉', 'GG'];
+function chatUnread() {
+  if (!S?.chat || S.solo) return 0;
+  return S.chat.filter((m) => m.pid !== S.you && !chatSeen.has(chatKey(m))).length;
+}
+function chatRead() {
+  for (const m of S.chat) { chatSeen.add(chatKey(m)); chatShown.add(chatKey(m)); }
+  store.set(`plaettli:chatseen:${S.code}`, JSON.stringify([...chatSeen].slice(-80)));
+}
+function chatUpdate() { // after every new state, before drawing the header
+  if (!S?.chat || S.solo) return;
+  if (chatCode !== S.code) {
+    chatCode = S.code;
+    try { chatSeen = new Set(JSON.parse(store.get(`plaettli:chatseen:${S.code}`) || '[]')); } catch { chatSeen = new Set(); }
+    chatShown = new Set(S.chat.map(chatKey)); // older messages: counted, but no toast
+  }
+  if (chatOpen) { chatRead(); renderChatList(); return; }
+  for (const m of S.chat) {
+    const k = chatKey(m);
+    if (chatShown.has(k)) continue;
+    chatShown.add(k);
+    if (m.pid !== S.you && !chatSeen.has(k)) toast(`${playerName(m.pid)}: ${m.text}`);
+  }
+}
+function openChat() {
+  closeDict();
+  chatOpen = true;
+  renderChat();
+  chatEl.hidden = false;
+  chatRead();
+  render();
+  const list = chatEl.querySelector('.chat-list');
+  list.scrollTop = list.scrollHeight;
+  if (!matchMedia('(pointer: coarse)').matches) chatEl.querySelector('#chatq').focus();
+}
+function closeChat() {
+  if (!chatOpen) return;
+  chatOpen = false;
+  chatEl.hidden = true;
+  placeSheet();
+}
+function renderChat() {
+  if (!chatEl.firstChild) {
+    chatEl.innerHTML = `<section class="sheet-card chat-card" role="dialog" aria-labelledby="chat-title">
+      <div class="card-head"><h3 id="chat-title">${t('chat')}</h3><button class="x" data-chat="close" aria-label="${t('close')}">×</button></div>
+      <ol class="chat-list" aria-live="polite"></ol>
+      <div class="chat-quick">${QUICK.map((q) => `<button type="button" data-chat-quick="${q}">${q}</button>`).join('')}</div>
+      <form class="chat-form"><input type="text" id="chatq" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="${t('chatPh')}"><button class="primary">${t('send')}</button></form>
+    </section>`;
+  }
+  renderChatList();
+}
+function renderChatList() {
+  const ol = chatEl.querySelector('.chat-list');
+  if (!ol || !S) return;
+  const atEnd = ol.scrollHeight - ol.scrollTop - ol.clientHeight < 40;
+  ol.innerHTML = S.chat?.length
+    ? S.chat.map((m) => `<li class="${m.pid === S.you ? 'mine' : ''}">${m.pid === S.you ? '' : `<b>${esc(playerName(m.pid))}</b>`}<span>${esc(m.text)}</span></li>`).join('')
+    : `<li class="chat-empty">${t('chatEmpty')}</li>`;
+  if (atEnd) ol.scrollTop = ol.scrollHeight;
+}
+async function sendChat(text) {
+  if (!text.trim()) return;
+  try { await T.act('chat', { text }); return true; } catch (e) { toast(errText(e)); return false; }
+}
+chatEl.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = chatEl.querySelector('#chatq');
+  const text = input.value;
+  input.value = '';
+  if (!(await sendChat(text)) && !input.value) input.value = text;
+  const ol = chatEl.querySelector('.chat-list');
+  ol.scrollTop = ol.scrollHeight;
+});
+chatEl.addEventListener('click', (e) => {
+  if (e.target.closest('[data-chat=close]')) return closeChat();
+  const q = e.target.closest('[data-chat-quick]');
+  if (q) sendChat(q.dataset.chatQuick);
+});
 
 // ---------- drag & drop (mouse and touch) ----------
 // On touch screens the tile floats above the finger, and the drop spot is under the floating tile.

@@ -28,11 +28,14 @@ export function newCode(randInt, taken = () => false) {
   }
 }
 export const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+/** Chat: one line, at most 200 characters; the newest CHAT_KEEP messages are kept. */
+export const CHAT_KEEP = 50;
+export const cleanChat = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
 
 export function newRoom(code, lang) {
   return {
     code, lang: LANGS.includes(lang) ? lang : 'de', check: true, time: 120, gameTime: 0, bagSize: 100, public: true, status: 'lobby',
-    players: [], board: emptyBoard(), bag: [], turn: 0, turnStarted: null, turnEnds: null, scoreless: 0, last: null, undoable: null, log: [],
+    players: [], board: emptyBoard(), bag: [], turn: 0, turnStarted: null, turnEnds: null, scoreless: 0, last: null, undoable: null, log: [], chat: [],
   };
 }
 
@@ -282,5 +285,6 @@ export function viewFor(room, pid, isOnline) {
     last: room.last,
     canUndo: Boolean(room.undoable && !room.check && room.undoable.pid !== pid),
     log: room.log.slice(-30),
+    chat: (room.chat || []).slice(-CHAT_KEEP),
   };
 }

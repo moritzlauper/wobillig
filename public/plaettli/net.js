@@ -3,7 +3,7 @@
 // - mqttTransport: no server at all (any static host). The game state is a retained message on a
 //   public MQTT broker; the player making a move checks it with the shared engine and publishes it.
 import { LANGS, SIZE, MAX_PLAYERS, BAG_OPTIONS, emptyBoard } from './rules.js';
-import { fail, actions, viewFor, newRoom, newCode, newPlayer, pickSeat, seat, joinable, cleanName, TIME_OPTIONS, GAME_TIME_OPTIONS } from './engine.js';
+import { fail, actions, viewFor, newRoom, newCode, newPlayer, pickSeat, seat, joinable, cleanName, cleanChat, CHAT_KEEP, TIME_OPTIONS, GAME_TIME_OPTIONS } from './engine.js';
 import { Mqtt } from './mqtt.js';
 
 export const BROKER = 'wss://broker.hivemq.com:8884/mqtt';
@@ -172,11 +172,18 @@ export function cleanGame(g, code) {
   };
 }
 
+const CHAT_OWN = 20; // each player's topic keeps their last 20 messages
+export const cleanChatList = (a) => list(a, CHAT_OWN, (m) => {
+  const text = m && cleanChat(m.text);
+  return text ? { t: int(m.t, 0, 1e13), text } : null;
+});
+
 /** What we know about one room, built from its retained messages:
- *  s = settings, p/<id> = who joined, g = the game, o/<id> = who is online (cleared by a last will). */
-function roomState(code) {
+ *  s = settings, p/<id> = who joined, g = the game, o/<id> = who is online (cleared by a last will),
+ *  c/<id> = that player's chat messages. */
+export function roomState(code) {
   const prefix = `${ROOT}${code}/`;
-  const st = { settings: null, game: null, members: new Map(), online: new Set() };
+  const st = { settings: null, game: null, members: new Map(), online: new Set(), chats: new Map() };
   st.apply = (topic, text) => {
     const key = topic.slice(prefix.length);
     let data = null;
@@ -192,9 +199,17 @@ function roomState(code) {
       else st.members.delete(key.slice(2));
     } else if (key.startsWith('o/') && pid(key.slice(2))) {
       if (text === '1') st.online.add(key.slice(2)); else st.online.delete(key.slice(2));
+    } else if (key.startsWith('c/') && pid(key.slice(2))) {
+      st.chats.set(key.slice(2), cleanChatList(data));
     } else return false;
     return true;
   };
+  /** Everyone's messages in one list, oldest first; only from people in the game. */
+  st.chat = (ids) => [...st.chats.entries()]
+    .filter(([id]) => ids.includes(id))
+    .flatMap(([id, msgs]) => msgs.map((m) => ({ pid: id, text: m.text, t: m.t })))
+    .sort((a, b) => a.t - b.t)
+    .slice(-CHAT_KEEP);
   st.memberList = () => [...st.members.entries()].sort((a, b) => a[1].t - b[1].t).map(([id, m]) => newPlayer(id, m.name));
   st.lobby = () => ({
     ...newRoom(code, st.settings?.lang), check: st.settings?.check ?? true, time: st.settings?.time ?? 120, gameTime: st.settings?.gameTime ?? 0, bagSize: st.settings?.bagSize ?? 100,
@@ -240,7 +255,9 @@ export function mqttTransport(url) {
     store.set(copyKey(), JSON.stringify({ settings: st.settings, members: [...st.members], game: st.game }));
   }
   const emit = () => {
-    h?.onState(viewFor(st.room(), me, (id) => st.online.has(id)));
+    const room = st.room();
+    room.chat = st.chat(room.players.map((p) => p.id));
+    h?.onState(viewFor(room, me, (id) => st.online.has(id)));
     armClock();
     syncLobby(false);
   };
@@ -410,6 +427,14 @@ export function mqttTransport(url) {
   async function act(name, body = {}) {
     if (!synced) fail('network');
     if (name === 'hello') return {};
+    if (name === 'chat') {
+      const text = cleanChat(body.text) || fail('chatEmpty');
+      const mine = [...(st.chats.get(me) || []), { t: Date.now(), text }].slice(-CHAT_OWN);
+      st.chats.set(me, mine);
+      emit();
+      send(`c/${me}`, mine);
+      return {};
+    }
     if (name === 'leave' || name === 'settings') {
       if (st.game?.status === 'playing') fail('started');
       if (name === 'leave') { await cli.publish(topic(code, `p/${me}`), '', { retain: true, qos: 1 }).catch(() => fail('network')); return {}; }
