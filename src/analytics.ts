@@ -2,6 +2,7 @@ import type { BeforeSendEvent } from '@vercel/analytics';
 import type { City } from './cities';
 import type { Drink } from './community';
 import { locale } from './i18n';
+import { isAutomatedVisit } from './automation';
 import { USAGE_BATCH_LIMIT, type UsageEvent, type UsageEventName } from './usage-events';
 
 type PriceAction = { category: Drink; action: 'add' | 'edit' };
@@ -44,6 +45,7 @@ export function flushUsage() {
 }
 
 function enqueue(name: UsageEventName, data: UsageEvent['data']) {
+  if (isAutomatedVisit()) return;
   queue.push({ name, data });
   if (queue.length >= USAGE_BATCH_LIMIT) flushUsage();
   else timer ??= setTimeout(flushUsage, 10000);

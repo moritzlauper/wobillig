@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { emptyCategoryCounts } from '../src/categories';
+import { actAsVisitor } from './analytics-browser-helper';
 
 test.beforeEach(async ({ context }) => {
+  // Category clicks count only for ordinary browsers.
+  await actAsVisitor(context);
   await context.route('**/api/prices?*', route => route.fulfill({ json: { entries: [] } }));
   // Burger, ramen and gastro datasets are published by their scans; the category counts here must not depend on them.
   for (const dataset of ['burger', 'ramen', 'gastro-softdrink', 'gastro-cocktail', 'locations']) {

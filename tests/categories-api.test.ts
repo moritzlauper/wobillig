@@ -16,9 +16,10 @@ vi.mock('../server/category-popularity.js', async importOriginal => ({
 }));
 import handler from '../api/categories';
 
+const browser = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
 async function request(method: string, body?: unknown, headers: Record<string, string> = {}, chunks?: string[]) {
   const req = Object.assign(Readable.from(chunks || []), { method, url: '/api/categories', body,
-    headers: { host: 'example.org', origin: 'https://example.org', 'content-type': 'application/json', ...headers }, socket: { remoteAddress: '127.0.0.1' } }) as unknown as IncomingMessage;
+    headers: { host: 'example.org', origin: 'https://example.org', 'content-type': 'application/json', 'user-agent': browser, ...headers }, socket: { remoteAddress: '127.0.0.1' } }) as unknown as IncomingMessage;
   let data: any;
   const res = { statusCode: 0, setHeader: vi.fn(), end: (text: string) => { data = JSON.parse(text); } } as unknown as ServerResponse;
   await handler(req, res);
@@ -65,4 +66,15 @@ it('records a batch of usage events without touching the category counts', async
   expect((await request('POST', { events: [{ name: 'page_url', data: {} }] })).status).toBe(400);
   expect((await request('POST', { events }, { origin: 'https://evil.example' })).status).toBe(403);
   expect(mocks.usage).toHaveBeenCalledTimes(1);
+});
+it('answers crawlers and scripts without counting them', async () => {
+  const events = [{ name: 'category_changed', data: { category: 'beer', city: 'zurich' } }];
+  for (const agent of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36', 'python-requests/2.32.3', '']) {
+    expect((await request('POST', { events }, { 'user-agent': agent })).status).toBe(200);
+    const click = await request('POST', { category: 'beer' }, { 'user-agent': agent });
+    expect(click.status).toBe(200);
+    expect(click.data.counts).toBeDefined();
+  }
+  expect(mocks.usage).not.toHaveBeenCalled();
+  expect(mocks.record).not.toHaveBeenCalled();
 });

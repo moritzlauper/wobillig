@@ -4,6 +4,7 @@ import { cities, cityFromPath, cityLink, defaultCityLocale, type City } from './
 import L from 'leaflet';
 import { inject } from '@vercel/analytics';
 import { analyticsBeforeSend, trackEvent, trackSmartSearch } from './analytics';
+import { isAutomatedVisit } from './automation';
 import 'leaflet/dist/leaflet.css';
 import './style.css';
 import { cityAverage, coverageLabel, missingPriceLabel } from './coverage';
@@ -42,7 +43,8 @@ import { showGoogleRating, clearGoogleRating } from './google-rating';
 import { showValueRating } from './value-rating';
 import { setupTip } from './tip';
 
-inject({ mode: import.meta.env.DEV ? 'development' : 'production', beforeSend: analyticsBeforeSend });
+// Scripted browsers would show up as visitors (mostly from data centres in the US and Asia).
+if (!isAutomatedVisit()) inject({ mode: import.meta.env.DEV ? 'development' : 'production', beforeSend: analyticsBeforeSend });
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const money = (n: number) => n.toFixed(2);

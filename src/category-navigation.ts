@@ -1,6 +1,7 @@
 import { categories, categoryCounts, emptyCategoryCounts, rankedCategories, type Category, type PopularityCategory } from './categories';
 import type { Drink } from './community';
 import { t } from './i18n';
+import { isAutomatedVisit } from './automation';
 import type { PublicMap } from './custom-map-data';
 
 export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => void) {
@@ -24,6 +25,8 @@ export function categoryNavigation(root: HTMLElement, choose: (drink: Drink) => 
   const leave = () => { for (const listener of leaveListeners) listener(); };
   let createButton: HTMLButtonElement | undefined;
   function recordClick(category: PopularityCategory) {
+    // Scripted browsers click through every category and would distort the ranking.
+    if (isAutomatedVisit()) return;
     ++requestVersion;
     pendingClicks = pendingClicks.then(async () => {
       try {

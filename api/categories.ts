@@ -3,6 +3,7 @@ import { createHmac } from 'node:crypto';
 import { isPopularityCategory } from '../src/categories.js';
 import { categoryStore, rankingCounts, recordCategoryClick } from '../server/category-popularity.js';
 import { parseUsageEvents, recordUsage, usageStore } from '../server/usage-events.js';
+import { isAutomatedAgent } from '../src/automation.js';
 
 // Usage events share this function because the Hobby plan allows only 12 per deployment.
 const MAX_BODY = 8192;
@@ -47,15 +48,18 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     }
     if (typeof body === 'string') { try { body = JSON.parse(body); } catch { return reply(400, {}); } }
     const ip = String(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress || 'unknown');
+    // Crawlers and scripts are answered normally but not counted.
+    const automated = isAutomatedAgent(req.headers['user-agent']);
     if (body && typeof body === 'object' && 'events' in body) {
       const events = parseUsageEvents(body);
       if (!events) return reply(400, {});
       if (!allowed(ip)) { res.setHeader('Retry-After', '60'); return reply(429, {}); }
-      await recordUsage(usageStore(), events);
+      if (!automated) await recordUsage(usageStore(), events);
       return reply(200, {});
     }
     if (JSON.stringify(body)?.length > 512) return reply(413, {});
     if (!body || typeof body !== 'object' || !('category' in body) || !isPopularityCategory(body.category)) return reply(400, {});
+    if (automated) return reply(200, { counts: rankingCounts((await categoryStore().read()).state) });
     const secret = process.env.BLOB_READ_WRITE_TOKEN;
     if (!secret) throw new Error('Missing category storage secret');
     // As with price contributions: daily, purpose-specific hash; no raw IP is stored.

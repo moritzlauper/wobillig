@@ -8,12 +8,14 @@ import { htmlLang, localeFromPath, locales, translate, type Locale } from '../sr
 import { cityContent, cityIds, cityPath, guideContent, guidePath, guideTypes, guideDataset, localPath, seoHead, siteOrigin } from '../src/seo';
 import { legalPages } from './legal-pages';
 import { legalLinks } from '../src/legal-links';
+import { AUTOMATED_AGENT } from '../src/automation';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 // Skip the async counter on payment returns: it can run before main.ts scrubs the secret.
 const analyticsTag = '<script>if(new URLSearchParams(location.search).has("payment_intent_client_secret"))window.goatcounter={no_onload:true};</script><script data-goatcounter="https://wobillig.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
-// Static guides do not load src/main.ts, so initialise Analytics directly.
-const guideAnalyticsTag = '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script><script defer src="/_vercel/insights/script.js"></script>';
+// Static guides do not load src/main.ts, so initialise Analytics directly, with the same check for scripted browsers as isAutomatedVisit.
+const automatedVisit = `navigator.webdriver||/${AUTOMATED_AGENT.source}/i.test(navigator.userAgent||'')||(navigator.languages&&navigator.languages.length===0)||(outerWidth===0&&outerHeight===0)`;
+const guideAnalyticsTag = `<script>if(!(${automatedVisit})){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s)}</script>`;
 const themeControl = (locale: Locale = 'de') => {
   const tr = (text: string) => translate(locale, text);
   return `<label class="theme-control" hidden>${tr('Design')} <select id="theme-select" aria-label="${tr('Farbschema')}"><option value="system">System</option><option value="light">${tr('Hell')}</option><option value="dark">${tr('Dunkel')}</option></select></label>`;
