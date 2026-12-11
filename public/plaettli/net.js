@@ -127,7 +127,7 @@ const maybe = (x, lo, hi) => (x === null || x === undefined || !Number.isFinite(
 
 export function cleanLobbyEntry(e, code) {
   if (!e || typeof e !== 'object' || !/^[A-Z]{4}$/.test(code)) return null;
-  const players = list(e.players, 4, (n) => cleanName(n) || null);
+  const players = list(e.players, MAX_PLAYERS, (n) => cleanName(n) || null);
   if (!players.length) return null;
   return { code, lang: LANGS.includes(e.lang) ? e.lang : 'de', check: e.check !== false, time: time(e.time), gameTime: gameTime(e.gameTime), bagSize: bagSize(e.bagSize), players, t: int(e.t, 0, 1e13) };
 }

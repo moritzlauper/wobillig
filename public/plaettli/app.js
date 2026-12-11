@@ -7,7 +7,7 @@ import { soloTransport, createBrain, efficiency, SOLO, LEVEL_NAMES } from './sol
 // ---------- texts ----------
 const TEXT = {
   de: {
-    tagline: 'Wortspiel mit Buchstabenplättli für 1–4 Personen. Link teilen, losspielen.',
+    tagline: `Wortspiel mit Buchstabenplättli für 1–${MAX_PLAYERS} Personen. Link teilen, losspielen.`,
     yourName: 'Dein Name', create: 'Neues Spiel erstellen', join: 'Beitreten', joinGame: 'Spiel {code} beitreten',
     or: 'oder mit Code beitreten', orNew: 'Stattdessen neues Spiel erstellen', codePh: 'CODE',
     howTo: 'So wird gespielt',
@@ -23,7 +23,7 @@ const TEXT = {
     ],
     openLobby: 'Offene Lobby', lobbyLoading: 'Suche offene Spiele …',
     lobbyEmpty: 'Gerade wartet niemand. Erstelle ein Spiel, dann sehen es andere hier und können direkt beitreten.',
-    quickPlay: 'Schnell spielen', orCreate: 'oder selbst eröffnen', seats: '{n}/4',
+    quickPlay: 'Schnell spielen', orCreate: 'oder selbst eröffnen', seats: `{n}/${MAX_PLAYERS}`,
     timeLimit: 'Zeit pro Zug', timeNone: 'Ohne', min: '{n} Min', publicGame: 'In der offenen Lobby zeigen',
     bagSize: 'Plättli im Beutel', bagHint: 'Weniger Plättli, kürzeres Spiel. Standard: 100.', tilesN: '{n} Plättli',
     gameTime: 'Zeit pro Person', gameTimeHint: 'Wie eine Schachuhr: läuft nur, wenn du dran bist. Aufgebraucht = du setzt aus.',
@@ -45,7 +45,7 @@ const TEXT = {
     endBag1: 'Beutel leer: Das Spiel endet, wenn jemand alle Plättli gelegt hat oder nach dem nächsten Zug ohne Punkte.',
     err_notYet: 'Die Zeit läuft noch.', err_stale: 'Der Zug ist schon vorbei.',
     code: 'Spielcode', copyLink: 'Link kopieren', share: 'Teilen', copied: 'Link kopiert',
-    shareHint: 'Schick den Link deinen Freunden. Bis zu 4 Personen.', shareText: 'Spiel mit mir Plättli!',
+    shareHint: `Schick den Link deinen Freunden. Bis zu ${MAX_PLAYERS} Personen.`, shareText: 'Spiel mit mir Plättli!',
     players: 'Mitspielende', you: '(du)', language: 'Sprache', checkWords: 'Wörter prüfen',
     checkOn: 'Nur Wörter aus dem Wörterbuch sind erlaubt.',
     checkOff: 'Alle Wörter erlaubt. Mitspielende können ein Wort ablehnen.',
@@ -63,7 +63,7 @@ const TEXT = {
     log_skip: '{name} wurde übersprungen', log_end: 'Spiel vorbei',
     err_noRoom: 'Spiel nicht gefunden. Wurde der Server neu gestartet?', err_noPlayer: 'Du bist nicht in diesem Spiel.',
     err_name: 'Bitte gib einen Namen ein.', err_full: 'Server ist voll, versuch es später.',
-    err_nameTaken: 'Dieser Name ist schon im Spiel.', err_started: 'Das Spiel läuft schon, es wurde bereits gelegt.', err_roomFull: 'Das Spiel ist voll (max. 4).',
+    err_nameTaken: 'Dieser Name ist schon im Spiel.', err_started: 'Das Spiel läuft schon, es wurde bereits gelegt.', err_roomFull: `Das Spiel ist voll (max. ${MAX_PLAYERS}).`,
     err_notPlaying: 'Das Spiel läuft nicht.', err_notYourTurn: 'Du bist nicht dran.', err_noTiles: 'Lege zuerst Plättli aufs Brett.',
     err_badTile: 'Ungültiges Plättli.', err_bounds: 'Ausserhalb des Bretts.', err_blank: 'Wähle einen Buchstaben für den Joker.',
     err_occupied: 'Das Feld ist besetzt.', err_line: 'Alle Plättli in eine Reihe oder Spalte.', err_gap: 'Das Wort hat eine Lücke.',
@@ -90,7 +90,7 @@ const TEXT = {
     err_chatEmpty: 'Schreib zuerst etwas.', err_chatFast: 'Nicht so schnell.',
   },
   en: {
-    tagline: 'A word-tile game for 1–4 players. Share the link and play.',
+    tagline: `A word-tile game for 1–${MAX_PLAYERS} players. Share the link and play.`,
     yourName: 'Your name', create: 'Create new game', join: 'Join', joinGame: 'Join game {code}',
     or: 'or join with a code', orNew: 'Create a new game instead', codePh: 'CODE',
     howTo: 'How to play',
@@ -106,7 +106,7 @@ const TEXT = {
     ],
     openLobby: 'Open lobby', lobbyLoading: 'Looking for open games …',
     lobbyEmpty: 'Nobody is waiting right now. Create a game and others will see it here and can join right away.',
-    quickPlay: 'Quick play', orCreate: 'or start your own', seats: '{n}/4',
+    quickPlay: 'Quick play', orCreate: 'or start your own', seats: `{n}/${MAX_PLAYERS}`,
     timeLimit: 'Time per turn', timeNone: 'None', min: '{n} min', publicGame: 'Show in the open lobby',
     bagSize: 'Tiles in the bag', bagHint: 'Fewer tiles, shorter game. Standard: 100.', tilesN: '{n} tiles',
     gameTime: 'Time per player', gameTimeHint: 'Like a chess clock: only runs on your turn. Used up = you sit out.',
@@ -128,7 +128,7 @@ const TEXT = {
     endBag1: 'Bag empty: the game ends when someone has used all tiles, or after the next turn without points.',
     err_notYet: 'There is still time left.', err_stale: 'That turn is already over.',
     code: 'Game code', copyLink: 'Copy link', share: 'Share', copied: 'Link copied',
-    shareHint: 'Send the link to your friends. Up to 4 players.', shareText: 'Play Plättli with me!',
+    shareHint: `Send the link to your friends. Up to ${MAX_PLAYERS} players.`, shareText: 'Play Plättli with me!',
     players: 'Players', you: '(you)', language: 'Language', checkWords: 'Check words',
     checkOn: 'Only dictionary words are allowed.',
     checkOff: 'Any word goes. Other players can reject a word.',
@@ -146,7 +146,7 @@ const TEXT = {
     log_skip: '{name} was skipped', log_end: 'Game over',
     err_noRoom: 'Game not found. Maybe the server restarted?', err_noPlayer: "You're not in this game.",
     err_name: 'Please enter a name.', err_full: 'Server is full, try again later.',
-    err_nameTaken: 'That name is already in the game.', err_started: 'The game is already under way, tiles have been played.', err_roomFull: 'The game is full (max 4).',
+    err_nameTaken: 'That name is already in the game.', err_started: 'The game is already under way, tiles have been played.', err_roomFull: `The game is full (max ${MAX_PLAYERS}).`,
     err_notPlaying: 'The game is not running.', err_notYourTurn: "It's not your turn.", err_noTiles: 'Place some tiles first.',
     err_badTile: 'Invalid tile.', err_bounds: 'Outside the board.', err_blank: 'Pick a letter for the joker.',
     err_occupied: 'That square is taken.', err_line: 'Put all tiles in one row or column.', err_gap: 'The word has a gap.',
@@ -566,7 +566,7 @@ function renderGame() {
   app.innerHTML = `${header(tag,
     `<span class="chip" title="${t('bag')}"><span class="bag-word">${t('bag')}&nbsp;</span>${S.bag}</span><button class="chip zoom-btn" data-act="zoom" aria-label="Zoom">${zoomIcon}</button>`)}
   <div class="game">
-    <div class="players">${players}</div>
+    <div class="players ${S.players.length > 4 ? 'many' : ''}">${players}</div>
     <div class="board-wrap ${zoom ? 'zoomed' : ''}"><div class="board">${cells}</div></div>
     <div class="dock">
       <div class="status">${status}</div>

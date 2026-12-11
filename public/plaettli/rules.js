@@ -4,7 +4,7 @@ export const SIZE = 15;
 export const CENTER = 7;
 export const RACK_SIZE = 7;
 export const BINGO = 50; // bonus for using all 7 tiles in one move
-export const MAX_PLAYERS = 4;
+export const MAX_PLAYERS = 6;
 
 // Tile sets: letter -> [count, points]. Two blanks (jokers) each, worth 0.
 export const TILESETS = {

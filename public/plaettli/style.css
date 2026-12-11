@@ -174,6 +174,8 @@ button.word-chip { cursor: pointer; min-height: 32px; }
 .pchip b { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pchip .sc { font-variant-numeric: tabular-nums; font-weight: 700; }
 .pchip.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.players.many { flex-wrap: wrap; } /* 5 or 6 players: two rows of three on a phone */
+.players.many .pchip { flex: 1 1 calc((100% - 12px) / 3); }
 
 /* board: as big as the screen allows while rack and buttons stay visible */
 .board-wrap {
@@ -258,7 +260,7 @@ button.word-chip { cursor: pointer; min-height: 32px; }
   }
   .board-wrap { width: min(100%, 720px, calc(100vh - 80px)); width: min(100%, 720px, calc(100dvh - 80px)); }
   .players { flex-wrap: wrap; }
-  .pchip { flex: 0 1 auto; }
+  .pchip, .players.many .pchip { flex: 0 1 auto; }
   .dock { position: static; margin: 0; padding: 0; background: none; }
   .legend { justify-content: flex-start; }
 }
