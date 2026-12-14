@@ -34,7 +34,7 @@ it('protects snapshot replacement against concurrent writes and detects failed v
   await expect(backupCommunity(s, now + 2000)).rejects.toThrow(/verification/);
 });
 it('health check retries temporary failures, rejects disabled protection and leaked private fields', async () => {
-  const fetcher = vi.fn(async (url: URL) => new Response(url.pathname === '/' ? '<div id="app">' : url.pathname === '/impressum' ? 'Nussbaumstrasse 4' : url.pathname === '/datenschutz' ? 'Cloudflare' : JSON.stringify(url.pathname === '/api/community-auth' ? { protection: true, siteKey: 'site', paused: false } : { entries: [] })));
+  const fetcher = vi.fn(async (url: URL) => new Response(url.pathname === '/' ? '<div id="app">' : url.pathname === '/impressum' ? 'Moritz Lauper' : url.pathname === '/datenschutz' ? 'Cloudflare' : JSON.stringify(url.pathname === '/api/community-auth' ? { protection: true, siteKey: 'site', paused: false } : { entries: [] })));
   fetcher.mockRejectedValueOnce(new Error('network'));
   expect(await checkSite('https://example.org', fetcher)).toBe(12);
   expect(fetcher).toHaveBeenCalledTimes(13);

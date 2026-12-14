@@ -11,7 +11,8 @@ test('legal pages work without JavaScript, link both languages and make no third
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('address')).toContainText('Moritz Lauper');
-    await expect(page.locator('address a[href="tel:+41797867307"]')).toHaveText('079 786 73 07');
+    await expect(page.locator('address a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('address')).not.toContainText('Nussbaumstrasse');
     await expect(page.locator('main')).not.toContainText('Entwurf');
     await expect(page.locator('footer a')).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

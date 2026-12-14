@@ -24,7 +24,7 @@ const providers = {
 };
 function operator(locale: Locale) {
   const missing = locale === 'de' ? 'Betreiberangaben noch zu ergänzen – Entwurf' : 'Operator details pending – draft';
-  return `<address>${escape(legalOperator.name || missing)}<br>${legalOperator.address.map(escape).join('<br>')}${legalOperator.address.length ? '<br>' : ''}${mail()}<br><a href="tel:${escape(legalOperator.phone.href)}">${escape(legalOperator.phone.label)}</a></address>`;
+  return `<address>${escape(legalOperator.name || missing)}<br>${legalOperator.address.map(escape).join('<br>')}${legalOperator.address.length ? '<br>' : ''}${mail()}</address>`;
 }
 function imprint(locale: Locale, prefix: string) {
   return locale === 'de' ? `

@@ -4,7 +4,7 @@ const privateFields = ['heldPrices', 'mapOwners', 'emailChallenges', 'securityCo
 export async function checkSite(base = 'https://wobillig.ch', fetcher = fetch) {
   const checks = [
     ['/', text => text.includes('id="app"')],
-    ['/impressum', text => text.includes('Nussbaumstrasse 4')],
+    ['/impressum', text => text.includes('Moritz Lauper')],
     ['/datenschutz', text => text.includes('Cloudflare')],
     ['/api/community-auth', text => { const c = JSON.parse(text); return c.protection === true && Boolean(c.siteKey) && c.paused === false; }],
     ...['zurich', 'bern', 'basel', 'lausanne', 'geneva', 'winterthur', 'olten', 'luzern'].map(city => [`/api/prices?city=${city}&view=public`, text => {
