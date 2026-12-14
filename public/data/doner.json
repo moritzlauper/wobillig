@@ -1,17 +1,113 @@
 {
-  "generatedAt": "2026-11-16T14:34:23.589323+00:00",
-  "discoveredAt": "2026-11-16T14:34:23.589323+00:00",
+  "generatedAt": "2026-12-14T23:58:03.252165+00:00",
+  "discoveredAt": "2026-12-14T23:58:03.252165+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "removed": [],
   "bars": [
+    {
+      "id": "node/613673924",
+      "name": "Akara‘s",
+      "lat": 47.3906861,
+      "lon": 8.4887363,
+      "type": "restaurant",
+      "address": "Hohlstrasse 561",
+      "postcode": "",
+      "website": "https://akaras.ch/",
+      "cuisine": [
+        "kebab",
+        "pizza",
+        "turkish"
+      ],
+      "openingHours": "Mo-Th 06:00-00:30, Fr,Sa 06:00-01:00",
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Pide mit Kebab",
+          "foodType": "doner",
+          "portionType": "bread",
+          "meatType": "unspecified",
+          "volumeMl": null,
+          "priceChf": 19.9,
+          "sourceUrl": "https://akaras.ch/menu.html",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Pide mit Kebab 19.90 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Döner Bowl",
+          "foodType": "doner",
+          "portionType": "plate",
+          "meatType": "unspecified",
+          "volumeMl": null,
+          "priceChf": 23.5,
+          "sourceUrl": "https://akaras.ch/menu.html",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Döner Bowl 23.50 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "DÖNER",
+          "foodType": "doner",
+          "portionType": "bread",
+          "meatType": "unspecified",
+          "volumeMl": null,
+          "priceChf": 14.9,
+          "sourceUrl": "https://akaras.ch/assets/menu.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "DÖNER 14.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "DÖNER BOWL",
+          "foodType": "doner",
+          "portionType": "plate",
+          "meatType": "unspecified",
+          "volumeMl": null,
+          "priceChf": 19.9,
+          "sourceUrl": "https://akaras.ch/assets/menu.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "DÖNER BOWL 19.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "PIDE MIT KEBAB",
+          "foodType": "doner",
+          "portionType": "bread",
+          "meatType": "unspecified",
+          "volumeMl": null,
+          "priceChf": 19.9,
+          "sourceUrl": "https://akaras.ch/assets/menu.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "PIDE MIT KEBAB 19.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
+    },
     {
       "id": "node/4377444852",
       "name": "Da Amici 2",
       "lat": 47.420397,
       "lon": 8.5486267,
       "type": "restaurant",
-      "address": "Schaffhauserstrasse 477",
-      "postcode": "8052",
+      "address": "",
+      "postcode": "",
       "website": "https://daamici2.ch",
       "cuisine": [
         "kebab",
@@ -29,17 +125,16 @@
           "volumeMl": null,
           "priceChf": 17.0,
           "sourceUrl": "https://daamici2.ch/menu/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "CHF 17.00 Pide Kebab Mozzarella, Kebabfleisch",
+          "evidence": "CHF 17.00 Pide Kebab",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/440041822"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/725765073",
@@ -47,8 +142,8 @@
       "lat": 47.3842264,
       "lon": 8.5319218,
       "type": "fast_food",
-      "address": "Limmatstrasse 125",
-      "postcode": "8005",
+      "address": "",
+      "postcode": "",
       "website": "http://millennium-restaurant.ch/",
       "cuisine": [
         "pizza"
@@ -163,8 +258,7 @@
         }
       ],
       "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/123498498"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/4949132238",
@@ -192,9 +286,9 @@
           "volumeMl": null,
           "priceChf": 19.0,
           "sourceUrl": "https://monti-triemli.ch/bestellen/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Kebab Fladenbrot CHF 19.00",
+          "evidence": "Kebab Fladenbrot Wahl aus: Kebabfleisch, Zwiebel, Salat, Rotkabis, Weisskabis, Tomaten, Sauce (Cocktail, Joghurt, Scharf) CHF 19.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -207,9 +301,9 @@
           "volumeMl": null,
           "priceChf": 17.0,
           "sourceUrl": "https://monti-triemli.ch/bestellen/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Kebab Box CHF 17.00",
+          "evidence": "Kebab Box Wahl aus: Kebabfleisch, Pommes, Salat, Zwiebel, Tomaten, Rotkabis, Weisskabis, Sauce (Cocktail, Joghurt, Scharf) CHF 17.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -222,9 +316,9 @@
           "volumeMl": null,
           "priceChf": 19.0,
           "sourceUrl": "https://monti-triemli.ch/bestellen/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Kebab Taschenbrot CHF 19.00",
+          "evidence": "Kebab Taschenbrot Wahl aus: Kebabfleisch, Salat, Tomaten, Rotkabis, Weisskabis, Zwiebel, Sauce (Cocktail, Joghurt, Scharf) CHF 19.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -237,9 +331,9 @@
           "volumeMl": null,
           "priceChf": 29.5,
           "sourceUrl": "https://monti-triemli.ch/bestellen/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Kebab Teller CHF 29.50",
+          "evidence": "Kebab Teller Steak Kebab, Pommes und Salat (Sauce nach Wahl) CHF 29.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -252,16 +346,16 @@
           "volumeMl": null,
           "priceChf": 27.5,
           "sourceUrl": "https://monti-triemli.ch/bestellen/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Pide Kebab CHF 27.50",
+          "evidence": "Pide Kebab mit Kase, Steak Kebab und Joghurtsauce CHF 27.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/10063683019",
@@ -275,9 +369,10 @@
       "cuisine": [
         "falafel",
         "kebab",
-        "wings"
+        "wings",
+        "pizza"
       ],
-      "openingHours": "Mo-Sa 11:00-21:00",
+      "openingHours": "Mo-Su 11:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -288,7 +383,7 @@
           "volumeMl": null,
           "priceChf": 14.5,
           "sourceUrl": "https://www.nordtakeaway.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Döner im Taschenbrot 14,50 CHF",
           "alcoholFree": true,
@@ -303,16 +398,31 @@
           "volumeMl": null,
           "priceChf": 15.0,
           "sourceUrl": "https://www.nordtakeaway.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Döner im Fladenbrot 15,00 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Döner Box",
+          "foodType": "doner",
+          "portionType": "plate",
+          "meatType": "unspecified",
+          "volumeMl": null,
+          "priceChf": 15.0,
+          "sourceUrl": "https://www.nordtakeaway.ch/",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Döner Box Serviert mit Pommes Frites 15,00 CHF",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/11843562096",
@@ -320,8 +430,8 @@
       "lat": 47.3546706,
       "lon": 8.5576663,
       "type": "cafe",
-      "address": "Seefeldstrasse 187",
-      "postcode": "8008",
+      "address": "",
+      "postcode": "",
       "website": "https://spuntino.ch/",
       "cuisine": [
         "kebab",
@@ -339,9 +449,9 @@
           "volumeMl": null,
           "priceChf": 19.5,
           "sourceUrl": "https://spuntino.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Tellergerichte Kebab CHF 19.50",
+          "evidence": "Kebab CHF 19.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -354,9 +464,9 @@
           "volumeMl": null,
           "priceChf": 13.5,
           "sourceUrl": "https://spuntino.ch/menu-seefeld/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "DÜRÜM CHF 13.50",
+          "evidence": "DÜRÜM CHF 13.50 MIT KEBAB / KÖFTE / FALAFEL / FISCH",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -369,17 +479,31 @@
           "volumeMl": null,
           "priceChf": 14.5,
           "sourceUrl": "https://spuntino.ch/menu-seefeld/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "KEBAB BOX CHF 14.50",
+          "evidence": "KEBAB BOX CHF 14.50 MIT KEBAB / KÖFTE / FALAFEL / FISCH",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Kebab",
+          "foodType": "doner",
+          "portionType": "plate",
+          "meatType": "unspecified",
+          "volumeMl": null,
+          "priceChf": 24.5,
+          "sourceUrl": "https://spuntino.ch/menu-seefeld/",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Kebab CHF 24.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/97939346"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/10948817478",
@@ -387,8 +511,8 @@
       "lat": 47.3688423,
       "lon": 8.499924,
       "type": "fast_food",
-      "address": "Birmensdorferstrasse 444",
-      "postcode": "8055",
+      "address": "",
+      "postcode": "",
       "website": "https://www.triemlitreffpunkt.ch/",
       "cuisine": [
         "kebab",
@@ -406,7 +530,7 @@
           "volumeMl": null,
           "priceChf": 12.5,
           "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Dürüm Kebab Ab: 12.50 CHF",
           "alcoholFree": true,
@@ -421,7 +545,7 @@
           "volumeMl": null,
           "priceChf": 13.5,
           "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Döner Box mit Pommes Ab: 13.50 CHF",
           "alcoholFree": true,
@@ -436,24 +560,9 @@
           "volumeMl": null,
           "priceChf": 14.0,
           "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Kebab Lang im Pepito-Brot Ab: 14.00 CHF",
-          "alcoholFree": true,
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Gyros Dürüm mit Pommes",
-          "foodType": "doner",
-          "portionType": "wrap",
-          "meatType": "unspecified",
-          "volumeMl": null,
-          "priceChf": 14.0,
-          "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
-          "confidence": "ai",
-          "evidence": "Gyros Dürüm mit Pommes Ab: 14.00 CHF",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -466,7 +575,7 @@
           "volumeMl": null,
           "priceChf": 19.0,
           "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Pide Kebab mit Käse, Kebab Fleisch Ab: 19.00 CHF",
           "alcoholFree": true,
@@ -475,8 +584,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/342612701"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/8785727518",
@@ -501,7 +609,7 @@
           "volumeMl": null,
           "priceChf": 15,
           "sourceUrl": "https://zumgoldenentaschenbrot.ch/wp-content/uploads/2025/04/Classic-Kebab-Menu-60x60-1.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Classic Kebab 15",
           "alcoholFree": true,
@@ -516,16 +624,16 @@
           "volumeMl": null,
           "priceChf": 18.5,
           "sourceUrl": "https://zumgoldenentaschenbrot.ch/wp-content/uploads/2025/04/Classic-Kebab-Menu-60x60-1.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Fit ness Kebab Bowl 18.5",
+          "evidence": "Fitness Kebab Bowl 18.5",
           "alcoholFree": true,
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     }
   ]
 }

@@ -1,21 +1,98 @@
 {
-  "generatedAt": "2026-11-16T14:34:23.589323+00:00",
-  "discoveredAt": "2026-11-16T14:34:23.589323+00:00",
+  "generatedAt": "2026-12-14T23:58:03.252165+00:00",
+  "discoveredAt": "2026-12-14T23:58:03.252165+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
-  "removed": [
-    "node/3770491170",
-    "node/4935627373",
-    "node/803245834"
-  ],
+  "removed": [],
   "bars": [
+    {
+      "id": "node/613673924",
+      "name": "Akara‘s",
+      "lat": 47.3906861,
+      "lon": 8.4887363,
+      "type": "restaurant",
+      "address": "Hohlstrasse 561",
+      "postcode": "",
+      "website": "https://akaras.ch/",
+      "cuisine": [
+        "kebab",
+        "pizza",
+        "turkish"
+      ],
+      "openingHours": "Mo-Th 06:00-00:30, Fr,Sa 06:00-01:00",
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Falafel Bowl",
+          "foodType": "falafel",
+          "portionType": "plate",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 19.9,
+          "sourceUrl": "https://akaras.ch/",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Falafel Bowl 19.90 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Falafel Bowl (Veggie)",
+          "foodType": "falafel",
+          "portionType": "plate",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 19.9,
+          "sourceUrl": "https://akaras.ch/menu.html",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Falafel Bowl (Veggie) 19.90 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "FALAFEL",
+          "foodType": "falafel",
+          "portionType": "bread",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 14.9,
+          "sourceUrl": "https://akaras.ch/assets/menu.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "FALAFEL 14.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "FALAFEL BOWL",
+          "foodType": "falafel",
+          "portionType": "plate",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 19.9,
+          "sourceUrl": "https://akaras.ch/assets/menu.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "FALAFEL BOWL 19.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
+    },
     {
       "id": "node/4377444852",
       "name": "Da Amici 2",
       "lat": 47.420397,
       "lon": 8.5486267,
       "type": "restaurant",
-      "address": "Schaffhauserstrasse 477",
-      "postcode": "8052",
+      "address": "",
+      "postcode": "",
       "website": "https://daamici2.ch",
       "cuisine": [
         "kebab",
@@ -33,17 +110,16 @@
           "volumeMl": null,
           "priceChf": 22.0,
           "sourceUrl": "https://daamici2.ch/menu/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "CHF 22.00 Falafel-Teller Vegi Frittierte Kichererbsen mit Hummus, Moutabbal, Muhammara und arabischen Salat.",
+          "evidence": "CHF 22.00 Falafel-Teller Vegi",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/440041822"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/11407933119",
@@ -68,7 +144,7 @@
           "volumeMl": null,
           "priceChf": 11.9,
           "sourceUrl": "https://hallobeirut.ch/menu/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel Wrap (vegan) CHF 11.90",
           "alcoholFree": true,
@@ -83,7 +159,7 @@
           "volumeMl": null,
           "priceChf": 18.0,
           "sourceUrl": "https://hallobeirut.ch/menu/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel Teller (vegan) CHF 18.00",
           "alcoholFree": true,
@@ -92,7 +168,41 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
+    },
+    {
+      "id": "node/4935627373",
+      "name": "Khouris",
+      "lat": 47.3582918,
+      "lon": 8.5537364,
+      "type": "restaurant",
+      "address": "Seefeldstrasse 120",
+      "postcode": "8008",
+      "website": "https://www.khouristherestaurant.com",
+      "cuisine": [
+        "middle_eastern"
+      ],
+      "openingHours": null,
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Falafel",
+          "foodType": "falafel",
+          "portionType": "plate",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 28.5,
+          "sourceUrl": "https://static1.squarespace.com/static/64d22063e2399e70bf93849d/t/6aa129e31c5e777d7a90bb46/1788946915453/Khouris_Menue_DE.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "FALAFEL 28.50",
+          "alcoholFree": true,
+          "sourcePage": 3,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/5597060141",
@@ -116,18 +226,18 @@
           "portionType": "plate",
           "meatType": "vegetarian",
           "volumeMl": null,
-          "priceChf": 12.0,
-          "sourceUrl": "https://delicesdorient.ch/menu/",
-          "observedAt": "2026-10-30T10:17:38.371932+00:00",
+          "priceChf": 15.0,
+          "sourceUrl": "https://delicesdorient.ch/api/menu/pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Falafel Teller CHF12.00",
+          "evidence": "Falafel Teller 15.00 6 Stück Falafel, Hummus, Salat + gratis Fladenbrot",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/725765073",
@@ -135,8 +245,8 @@
       "lat": 47.3842264,
       "lon": 8.5319218,
       "type": "fast_food",
-      "address": "Limmatstrasse 125",
-      "postcode": "8005",
+      "address": "",
+      "postcode": "",
       "website": "http://millennium-restaurant.ch/",
       "cuisine": [
         "pizza"
@@ -176,8 +286,7 @@
         }
       ],
       "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/123498498"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/4949132238",
@@ -205,16 +314,16 @@
           "volumeMl": null,
           "priceChf": 23.5,
           "sourceUrl": "https://monti-triemli.ch/bestellen/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "Falafel Teller CHF 23.50",
+          "evidence": "Falafel Teller 8 Stück Falafel, Salat (Sauce nach Wahl), Pommes, Portion Joghurtsauce CHF 23.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/10063683019",
@@ -228,9 +337,10 @@
       "cuisine": [
         "falafel",
         "kebab",
-        "wings"
+        "wings",
+        "pizza"
       ],
-      "openingHours": "Mo-Sa 11:00-21:00",
+      "openingHours": "Mo-Su 11:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -241,7 +351,7 @@
           "volumeMl": null,
           "priceChf": 14.0,
           "sourceUrl": "https://www.nordtakeaway.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel (6 Stück) im Taschenbrot 14,00 CHF",
           "alcoholFree": true,
@@ -256,7 +366,7 @@
           "volumeMl": null,
           "priceChf": 14.0,
           "sourceUrl": "https://www.nordtakeaway.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel (6 Stück) im Fladenbrot 14,00 CHF",
           "alcoholFree": true,
@@ -271,9 +381,24 @@
           "volumeMl": null,
           "priceChf": 17.0,
           "sourceUrl": "https://www.nordtakeaway.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Spinat falafel Box (6 Stück) 17,00 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Falafel Box",
+          "foodType": "falafel",
+          "portionType": "plate",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 15.0,
+          "sourceUrl": "https://www.nordtakeaway.ch/",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Falafel Box Serviert mit Pommes Frites 15,00 CHF",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -286,7 +411,7 @@
           "volumeMl": null,
           "priceChf": 15.0,
           "sourceUrl": "https://www.nordtakeaway.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Randen Falafel im Fladenbrot 15,00 CHF",
           "alcoholFree": true,
@@ -301,7 +426,7 @@
           "volumeMl": null,
           "priceChf": 15.0,
           "sourceUrl": "https://www.nordtakeaway.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Randen Falafel im Taschenbrot 15,00 CHF",
           "alcoholFree": true,
@@ -310,7 +435,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/10860757271",
@@ -329,14 +454,44 @@
       "outdoor": false,
       "offers": [
         {
+          "name": "Falafel Sandwich",
+          "foodType": "falafel",
+          "portionType": "bread",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 8,
+          "sourceUrl": "https://orientworld.ch/",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Falafel Sandwich Beliebt Frittierte Kichererbsenbällchen mit Kräutern und Gewürzen 8.–",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Falafel Arabi",
+          "foodType": "falafel",
+          "portionType": "bread",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 12,
+          "sourceUrl": "https://orientworld.ch/",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Falafel Arabi Aufgeschnittenes Sandwich mit Falafel und Beilagen 12.–",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
           "name": "Falafel-Teller",
           "foodType": "falafel",
           "portionType": "plate",
           "meatType": "vegetarian",
           "volumeMl": null,
           "priceChf": 16,
-          "sourceUrl": "https://orientworld.ch/wp-content/uploads/2024/07/Menuekarten-2024_De_Ar_010724.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "sourceUrl": "https://orientworld.ch/assets/pdf/menuekarten-2024-de-ar-010724.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel-Teller 16",
           "alcoholFree": true,
@@ -350,8 +505,8 @@
           "meatType": "vegetarian",
           "volumeMl": null,
           "priceChf": 16,
-          "sourceUrl": "https://orientworld.ch/wp-content/uploads/2024/07/Menuekarten-2024_EN_010724.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "sourceUrl": "https://orientworld.ch/assets/pdf/menuekarten-2024-en-010724.pdf",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "14 Falafel-plate (with Hummus, Baba ghannuj, salad) 16",
           "alcoholFree": true,
@@ -360,7 +515,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/3381293318",
@@ -385,7 +540,7 @@
           "volumeMl": null,
           "priceChf": 27,
           "sourceUrl": "https://sim-sim.ch/wp-content/uploads/2025/12/EN_SimSim_City_Dinner-Menu.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Pita Falafel 27 Falafel in pita bread, served with fries or sweet potato fries.",
           "alcoholFree": true,
@@ -394,7 +549,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/3479329968",
@@ -402,7 +557,7 @@
       "lat": 47.4075523,
       "lon": 8.5478557,
       "type": "restaurant",
-      "address": "Schwamendingenstrasse 16",
+      "address": "",
       "postcode": "",
       "website": "https://sim-sim.ch/",
       "cuisine": [
@@ -419,7 +574,7 @@
           "volumeMl": null,
           "priceChf": 27,
           "sourceUrl": "https://sim-sim.ch/wp-content/uploads/2025/12/EN_SimSim_City_Dinner-Menu.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Pita Falafel 27 Falafel in pita bread, served with fries or sweet potato fries.",
           "alcoholFree": true,
@@ -428,8 +583,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/89497668"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/11843562096",
@@ -437,8 +591,8 @@
       "lat": 47.3546706,
       "lon": 8.5576663,
       "type": "cafe",
-      "address": "Seefeldstrasse 187",
-      "postcode": "8008",
+      "address": "",
+      "postcode": "",
       "website": "https://spuntino.ch/",
       "cuisine": [
         "kebab",
@@ -456,17 +610,31 @@
           "volumeMl": null,
           "priceChf": 19.5,
           "sourceUrl": "https://spuntino.ch/",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel CHF 19.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Falafel",
+          "foodType": "falafel",
+          "portionType": "plate",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 24.5,
+          "sourceUrl": "https://spuntino.ch/menu-seefeld/",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Falafel CHF 24.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/97939346"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/1743220322",
@@ -492,7 +660,7 @@
           "volumeMl": null,
           "priceChf": 11.9,
           "sourceUrl": "https://www.sternengrill.ch/take-away-menu",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel in Brottasche mit Salat und Joghurt-Sauce 11.90",
           "alcoholFree": true,
@@ -507,16 +675,16 @@
           "volumeMl": null,
           "priceChf": 9.5,
           "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5923e44c1e5b6c95513838d8/1656940363607-E9UUJEC4DDLFIXYTAKNH/sternengrill-bellevue-zuerich-uppergrade+%282%29.jpg",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
-          "evidence": "FALAFEL auf Pitabrot mit Salat & Joghurt-Sauce 9.50",
+          "evidence": "FALAFEL Pitabrot mit Salat & Joghurt-Sauce 9.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/10948817478",
@@ -524,8 +692,8 @@
       "lat": 47.3688423,
       "lon": 8.499924,
       "type": "fast_food",
-      "address": "Birmensdorferstrasse 444",
-      "postcode": "8055",
+      "address": "",
+      "postcode": "",
       "website": "https://www.triemlitreffpunkt.ch/",
       "cuisine": [
         "kebab",
@@ -536,6 +704,21 @@
       "outdoor": true,
       "offers": [
         {
+          "name": "Taschenbrot Cevapcici und Falafel",
+          "foodType": "falafel",
+          "portionType": "bread",
+          "meatType": "vegetarian",
+          "volumeMl": null,
+          "priceChf": 12.0,
+          "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
+          "confidence": "ai",
+          "evidence": "Taschenbrot Cevapcici und Falafel Ab: 12.00 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
           "name": "Falafel Dürüm und Vegi",
           "foodType": "falafel",
           "portionType": "wrap",
@@ -543,7 +726,7 @@
           "volumeMl": null,
           "priceChf": 11.0,
           "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel Dürüm und Vegi Ab: 11.00 CHF",
           "alcoholFree": true,
@@ -558,7 +741,7 @@
           "volumeMl": null,
           "priceChf": 13.5,
           "sourceUrl": "https://www.triemlitreffpunkt.ch/menue",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "Falafel Box Ab: 13.50 CHF",
           "alcoholFree": true,
@@ -567,8 +750,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/342612701"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     },
     {
       "id": "node/7932162722",
@@ -593,7 +775,7 @@
           "volumeMl": null,
           "priceChf": 14,
           "sourceUrl": "https://vegitat.ch/assets/pdf/menu.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "03 FALAFEL 14.-",
           "alcoholFree": true,
@@ -608,7 +790,7 @@
           "volumeMl": null,
           "priceChf": 17,
           "sourceUrl": "https://vegitat.ch/assets/pdf/menu.pdf",
-          "observedAt": "2026-11-16T14:34:23.589323+00:00",
+          "observedAt": "2026-12-14T23:58:03.252165+00:00",
           "confidence": "ai",
           "evidence": "10 FALAFEL BOWL 17.-",
           "alcoholFree": true,
@@ -617,7 +799,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-16T14:34:23.589323+00:00"
+      "checkedAt": "2026-12-14T23:58:03.252165+00:00"
     }
   ]
 }
