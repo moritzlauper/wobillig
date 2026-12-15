@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T23:09:55.014556+00:00",
+  "generatedAt": "2026-12-15T06:00:13.293018+00:00",
   "discoveredAt": "2026-12-14T22:04:35.301422+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "bars": [
@@ -87,7 +87,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:04:35.332277+00:00"
+      "checkedAt": "2026-12-14T22:04:35.332277+00:00",
+      "aiCheckedAt": "2026-12-15T04:46:19.632691+00:00"
     },
     {
       "id": "node/5652355504",
@@ -671,10 +672,39 @@
           "confidence": "automatic",
           "evidence": "Doppelter Espresso CHF 6.5",
           "alcoholFree": true
+        },
+        {
+          "name": "Espresso / Kaffee / Decaffein",
+          "priceChf": 4.9,
+          "volumeMl": null,
+          "sourceUrl": "https://www.akaraka.ch/menus?location=Location+1&menu=drinks",
+          "observedAt": "2026-12-15T02:10:47.189737+00:00",
+          "confidence": "ai",
+          "evidence": "Espresso / Kaffee / Decaffein CHF 4.9",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "0db0937d049b2cc59973a949cbd544719c6e92da06ec56c15fcb2735905f12d9"
+        },
+        {
+          "name": "Cappuccino / Milch Kaffee / Latte Macchiato",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.akaraka.ch/menus?location=Location+1&menu=drinks",
+          "observedAt": "2026-12-15T02:10:47.189737+00:00",
+          "confidence": "ai",
+          "evidence": "Cappuccino / Milch Kaffee / Latte Macchiato CHF 6.5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "0db0937d049b2cc59973a949cbd544719c6e92da06ec56c15fcb2735905f12d9"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:04:35.369036+00:00"
+      "checkedAt": "2026-12-14T22:04:35.369036+00:00",
+      "aiCheckedAt": "2026-12-15T02:11:12.717474+00:00"
     },
     {
       "id": "node/613673924",
@@ -783,7 +813,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:52:57.485097+00:00"
+      "checkedAt": "2026-12-14T22:52:57.485097+00:00",
+      "aiCheckedAt": "2026-12-15T02:11:29.998061+00:00"
     },
     {
       "id": "node/1115159354",
@@ -989,7 +1020,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:04:38.534691+00:00"
+      "checkedAt": "2026-12-14T22:04:38.534691+00:00",
+      "aiCheckedAt": "2026-12-15T04:50:42.098012+00:00"
     },
     {
       "id": "node/297710735",
@@ -1320,7 +1352,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:04:43.070957+00:00"
+      "checkedAt": "2026-12-14T22:04:43.070957+00:00",
+      "aiCheckedAt": "2026-12-15T02:16:12.822119+00:00"
     },
     {
       "id": "node/6765623991",
@@ -1416,7 +1449,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:04:44.563333+00:00"
+      "checkedAt": "2026-12-14T22:04:44.563333+00:00",
+      "aiCheckedAt": "2026-12-15T01:20:41.714499+00:00"
     },
     {
       "id": "node/683404164",
@@ -2511,7 +2545,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:05:09.720864+00:00"
+      "checkedAt": "2026-12-14T22:05:09.720864+00:00",
+      "aiCheckedAt": "2026-12-15T04:43:27.586952+00:00"
     },
     {
       "id": "node/595136362",
@@ -3426,9 +3461,109 @@
       "cuisine": [],
       "openingHours": "Mo-Fr 06:00-23:00; Sa,Su 07:00-23:00",
       "outdoor": true,
-      "offers": [],
+      "offers": [
+        {
+          "name": "Espresso",
+          "priceChf": 4.9,
+          "volumeMl": null,
+          "sourceUrl": "https://www.belcafe.ch/kaffee-tee-schoggi",
+          "observedAt": "2026-12-15T02:24:27.997960+00:00",
+          "confidence": "ai",
+          "evidence": "ESPRESSO 4.90",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "8c19e22d77db75de3109c08d3a58685c2b4afd12c0998f44b329db3136f88c1d"
+        },
+        {
+          "name": "Americano",
+          "priceChf": 4.9,
+          "volumeMl": null,
+          "sourceUrl": "https://www.belcafe.ch/kaffee-tee-schoggi",
+          "observedAt": "2026-12-15T02:24:27.997960+00:00",
+          "confidence": "ai",
+          "evidence": "americano 4.90",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "americano",
+          "sourceSha256": "8c19e22d77db75de3109c08d3a58685c2b4afd12c0998f44b329db3136f88c1d"
+        },
+        {
+          "name": "Flat White",
+          "priceChf": 6.4,
+          "volumeMl": null,
+          "sourceUrl": "https://www.belcafe.ch/kaffee-tee-schoggi",
+          "observedAt": "2026-12-15T02:24:27.997960+00:00",
+          "confidence": "ai",
+          "evidence": "flat white 6.40",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "flat_white",
+          "sourceSha256": "8c19e22d77db75de3109c08d3a58685c2b4afd12c0998f44b329db3136f88c1d"
+        },
+        {
+          "name": "Ristretto",
+          "priceChf": 2.9,
+          "volumeMl": null,
+          "sourceUrl": "https://www.belcafe.ch/kaffee-tee-schoggi",
+          "observedAt": "2026-12-15T02:24:27.997960+00:00",
+          "confidence": "ai",
+          "evidence": "RISTRETTO 2.90",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "ristretto",
+          "sourceSha256": "8c19e22d77db75de3109c08d3a58685c2b4afd12c0998f44b329db3136f88c1d"
+        },
+        {
+          "name": "Doppio Espresso",
+          "priceChf": 6.0,
+          "volumeMl": null,
+          "sourceUrl": "https://www.belcafe.ch/kaffee-tee-schoggi",
+          "observedAt": "2026-12-15T02:24:27.997960+00:00",
+          "confidence": "ai",
+          "evidence": "DOPPIO ESPRESSO 6.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "8c19e22d77db75de3109c08d3a58685c2b4afd12c0998f44b329db3136f88c1d"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 5.6,
+          "volumeMl": null,
+          "sourceUrl": "https://www.belcafe.ch/kaffee-tee-schoggi",
+          "observedAt": "2026-12-15T02:24:27.997960+00:00",
+          "confidence": "ai",
+          "evidence": "CAPPUCCINO 5.60",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "8c19e22d77db75de3109c08d3a58685c2b4afd12c0998f44b329db3136f88c1d"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 6.8,
+          "volumeMl": null,
+          "sourceUrl": "https://www.belcafe.ch/kaffee-tee-schoggi",
+          "observedAt": "2026-12-15T02:24:27.997960+00:00",
+          "confidence": "ai",
+          "evidence": "LATTE MACCHIATO 6.80",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "8c19e22d77db75de3109c08d3a58685c2b4afd12c0998f44b329db3136f88c1d"
+        }
+      ],
       "scrapeStatus": "review_required",
-      "checkedAt": "2026-12-14T22:05:30.241812+00:00"
+      "checkedAt": "2026-12-14T22:05:30.241812+00:00",
+      "aiCheckedAt": "2026-12-15T02:24:57.432132+00:00"
     },
     {
       "id": "way/442704572",
@@ -3492,7 +3627,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:05:33.783893+00:00"
+      "checkedAt": "2026-12-14T22:05:33.783893+00:00",
+      "aiCheckedAt": "2026-12-15T05:12:19.944040+00:00"
     },
     {
       "id": "node/1528759075",
@@ -3918,7 +4054,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:05:44.486463+00:00"
+      "checkedAt": "2026-12-14T22:05:44.486463+00:00",
+      "aiCheckedAt": "2026-12-15T04:52:44.320721+00:00"
     },
     {
       "id": "node/5414612344",
@@ -7095,9 +7232,109 @@
       "cuisine": [],
       "openingHours": "Mo-Th 07:00-24:00, Fr-Sa 07:00-02:00, Su 09:00-24:00",
       "outdoor": true,
-      "offers": [],
+      "offers": [
+        {
+          "name": "Kleiner Schwarzer / Brauner",
+          "priceChf": 6.0,
+          "volumeMl": null,
+          "sourceUrl": "https://odeon.ch/de/karten/fruhstuck-und-brunch/",
+          "observedAt": "2026-12-15T05:21:55.809149+00:00",
+          "confidence": "ai",
+          "evidence": "Kleiner Schwarzer / Brauner Espresso ohne / mit Kaffeerahm CHF 6.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "640a72eae701ab01e4631bc2f2fe5fdf9216bec3246ffb65b34f3df3293731ec"
+        },
+        {
+          "name": "Grosser Schwarzer / Brauner",
+          "priceChf": 8.5,
+          "volumeMl": null,
+          "sourceUrl": "https://odeon.ch/de/karten/fruhstuck-und-brunch/",
+          "observedAt": "2026-12-15T05:21:55.809149+00:00",
+          "confidence": "ai",
+          "evidence": "Grosser Schwarzer / Brauner Doppelter Espresso ohne / mit Kaffeerahm CHF 8.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "640a72eae701ab01e4631bc2f2fe5fdf9216bec3246ffb65b34f3df3293731ec"
+        },
+        {
+          "name": "Verlängerter (Café Crème)",
+          "priceChf": 6.0,
+          "volumeMl": null,
+          "sourceUrl": "https://odeon.ch/de/karten/fruhstuck-und-brunch/",
+          "observedAt": "2026-12-15T05:21:55.809149+00:00",
+          "confidence": "ai",
+          "evidence": "Verlängerter (Café Crème) Espresso mit heissem Wasser aufgegossen CHF 6.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "640a72eae701ab01e4631bc2f2fe5fdf9216bec3246ffb65b34f3df3293731ec"
+        },
+        {
+          "name": "Kaffee verkehrt (Schale)",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://odeon.ch/de/karten/fruhstuck-und-brunch/",
+          "observedAt": "2026-12-15T05:21:55.809149+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee verkehrt (Schale) Verlängerter mit heisser, aufgeschäumter Milch CHF 6.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "milk",
+          "sourceSha256": "640a72eae701ab01e4631bc2f2fe5fdf9216bec3246ffb65b34f3df3293731ec"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 7.0,
+          "volumeMl": null,
+          "sourceUrl": "https://odeon.ch/de/karten/fruhstuck-und-brunch/",
+          "observedAt": "2026-12-15T05:21:55.809149+00:00",
+          "confidence": "ai",
+          "evidence": "Cappuccino Espresso mit viel geschäumter Milch CHF 7.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "640a72eae701ab01e4631bc2f2fe5fdf9216bec3246ffb65b34f3df3293731ec"
+        },
+        {
+          "name": "Flat White",
+          "priceChf": 9.5,
+          "volumeMl": null,
+          "sourceUrl": "https://odeon.ch/de/karten/fruhstuck-und-brunch/",
+          "observedAt": "2026-12-15T05:21:55.809149+00:00",
+          "confidence": "ai",
+          "evidence": "Flat White Doppelter Espresso mit Milch CHF 9.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "flat_white",
+          "sourceSha256": "640a72eae701ab01e4631bc2f2fe5fdf9216bec3246ffb65b34f3df3293731ec"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 8.0,
+          "volumeMl": null,
+          "sourceUrl": "https://odeon.ch/de/karten/fruhstuck-und-brunch/",
+          "observedAt": "2026-12-15T05:21:55.809149+00:00",
+          "confidence": "ai",
+          "evidence": "Latte Macchiato Espresso mit viel heisser Milch und feinem Milchschaum geschichtet CHF 8.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "640a72eae701ab01e4631bc2f2fe5fdf9216bec3246ffb65b34f3df3293731ec"
+        }
+      ],
       "scrapeStatus": "review_required",
-      "checkedAt": "2026-12-14T22:07:39.271903+00:00"
+      "checkedAt": "2026-12-14T22:07:39.271903+00:00",
+      "aiCheckedAt": "2026-12-15T05:22:45.365426+00:00"
     },
     {
       "id": "node/270799257",
@@ -7572,10 +7809,25 @@
           "confidence": "automatic",
           "evidence": "PDF S. 1: Cappuccino 6.3",
           "alcoholFree": true
+        },
+        {
+          "name": "Kaffee",
+          "priceChf": 4.5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.cafetartines.ch/wp-content/uploads/2026/07/14083_CAFE_TARTINES_Menu_ZH_web.pdf",
+          "observedAt": "2026-12-15T05:11:28.265022+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee 4.5",
+          "alcoholFree": true,
+          "sourcePage": 5,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "filter",
+          "sourceSha256": "8698e993a04ab4086b3cd0aa741215f0ac247cfd3b2283c725c5451e8b9d0c3c"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:07:51.397483+00:00"
+      "checkedAt": "2026-12-14T22:07:51.397483+00:00",
+      "aiCheckedAt": "2026-12-15T05:11:51.815364+00:00"
     },
     {
       "id": "node/866541138",
@@ -7726,7 +7978,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:07:53.227993+00:00"
+      "checkedAt": "2026-12-14T22:07:53.227993+00:00",
+      "aiCheckedAt": "2026-12-15T04:46:06.177179+00:00"
     },
     {
       "id": "node/12612390224",
@@ -7820,7 +8073,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:07:58.763509+00:00"
+      "checkedAt": "2026-12-14T22:07:58.763509+00:00",
+      "aiCheckedAt": "2026-12-15T04:57:01.656054+00:00"
     },
     {
       "id": "node/3840736347",
@@ -8069,7 +8323,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:08:04.244220+00:00"
+      "checkedAt": "2026-12-14T22:08:04.244220+00:00",
+      "aiCheckedAt": "2026-12-15T05:16:40.794526+00:00"
     },
     {
       "id": "node/11358468756",
@@ -8120,7 +8375,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:08:09.343573+00:00"
+      "checkedAt": "2026-12-14T22:08:09.343573+00:00",
+      "aiCheckedAt": "2026-12-15T05:16:42.789449+00:00"
     },
     {
       "id": "node/311859458",
@@ -8223,7 +8479,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:08:11.331486+00:00"
+      "checkedAt": "2026-12-14T22:08:11.331486+00:00",
+      "aiCheckedAt": "2026-12-15T05:25:24.233197+00:00"
     },
     {
       "id": "node/11435628073",
@@ -8432,7 +8689,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:08:15.666983+00:00"
+      "checkedAt": "2026-12-14T22:08:15.666983+00:00",
+      "aiCheckedAt": "2026-12-15T05:27:03.795460+00:00"
     },
     {
       "id": "node/7273882085",
@@ -8685,7 +8943,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:08:37.669959+00:00"
+      "checkedAt": "2026-12-14T22:08:37.669959+00:00",
+      "aiCheckedAt": "2026-12-15T05:12:27.336724+00:00"
     },
     {
       "id": "node/638966087",
@@ -8861,7 +9120,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:08:42.017470+00:00"
+      "checkedAt": "2026-12-14T22:08:42.017470+00:00",
+      "aiCheckedAt": "2026-12-15T05:12:26.644966+00:00"
     },
     {
       "id": "node/270803095",
@@ -9027,7 +9287,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:08:48.346513+00:00"
+      "checkedAt": "2026-12-14T22:08:48.346513+00:00",
+      "aiCheckedAt": "2026-12-15T05:24:31.118275+00:00"
     },
     {
       "id": "node/12293474713",
@@ -9656,7 +9917,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:09:15.725686+00:00"
+      "checkedAt": "2026-12-14T22:09:15.725686+00:00",
+      "aiCheckedAt": "2026-12-15T04:48:24.279285+00:00"
     },
     {
       "id": "node/693318631",
@@ -9934,7 +10196,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:09:38.352474+00:00"
+      "checkedAt": "2026-12-14T22:09:38.352474+00:00",
+      "aiCheckedAt": "2026-12-15T05:30:20.388768+00:00"
     },
     {
       "id": "node/370834639",
@@ -10021,7 +10284,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:09:39.895636+00:00"
+      "checkedAt": "2026-12-14T22:09:39.895636+00:00",
+      "aiCheckedAt": "2026-12-15T05:16:17.014638+00:00"
     },
     {
       "id": "node/4313510389",
@@ -10217,10 +10481,25 @@
           "confidence": "automatic",
           "evidence": "PDF S. 1: Latte Macchiato 6.80",
           "alcoholFree": true
+        },
+        {
+          "name": "Small Schale",
+          "priceChf": 5.3,
+          "volumeMl": null,
+          "sourceUrl": "https://f2348452-387e-44f5-8519-968bfd1025bb.filesusr.com/ugd/71ac39_6c17cbab29e64d48ba984f62b3b0b1bc.pdf",
+          "observedAt": "2026-12-15T04:56:53.317610+00:00",
+          "confidence": "ai",
+          "evidence": "Small Schale 5.30",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "milk",
+          "sourceSha256": "a8a78addd32cbb9fc44171fe1cc299bea6e4f4d7d302993b1c12636ecf5b4e62"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:09:43.965614+00:00"
+      "checkedAt": "2026-12-14T22:09:43.965614+00:00",
+      "aiCheckedAt": "2026-12-15T04:58:39.313552+00:00"
     },
     {
       "id": "node/10831702421",
@@ -10321,7 +10600,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:09:51.099234+00:00"
+      "checkedAt": "2026-12-14T22:09:51.099234+00:00",
+      "aiCheckedAt": "2026-12-15T05:32:49.735664+00:00"
     },
     {
       "id": "node/261914358",
@@ -10355,7 +10635,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:09:52.244440+00:00"
+      "checkedAt": "2026-12-14T22:09:52.244440+00:00",
+      "aiCheckedAt": "2026-12-15T02:42:43.288717+00:00"
     },
     {
       "id": "way/124014593",
@@ -10577,7 +10858,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:10:08.471778+00:00"
+      "checkedAt": "2026-12-14T22:10:08.471778+00:00",
+      "aiCheckedAt": "2026-12-15T02:45:01.210280+00:00"
     },
     {
       "id": "node/10691351556",
@@ -10607,9 +10889,95 @@
       "cuisine": [],
       "openingHours": "08:00-23:30",
       "outdoor": false,
-      "offers": [],
+      "offers": [
+        {
+          "name": "Café crème / Café koffeinfrei",
+          "priceChf": 5.7,
+          "volumeMl": null,
+          "sourceUrl": "https://diewaid.ch/wp-content/uploads/weinkarte.pdf",
+          "observedAt": "2026-12-15T02:45:29.240923+00:00",
+          "confidence": "ai",
+          "evidence": "Café crème / Café koffeinfrei Tasse 5.70",
+          "alcoholFree": true,
+          "sourcePage": 20,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "e1aa449c8dcca2bcad8de7a21eb3197279fd13b8847ee446b16afb0ffda2706e"
+        },
+        {
+          "name": "Espresso",
+          "priceChf": 5.7,
+          "volumeMl": null,
+          "sourceUrl": "https://diewaid.ch/wp-content/uploads/weinkarte.pdf",
+          "observedAt": "2026-12-15T02:45:29.240923+00:00",
+          "confidence": "ai",
+          "evidence": "Espresso Tasse 5.70",
+          "alcoholFree": true,
+          "sourcePage": 20,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "e1aa449c8dcca2bcad8de7a21eb3197279fd13b8847ee446b16afb0ffda2706e"
+        },
+        {
+          "name": "Ristretto",
+          "priceChf": 5.7,
+          "volumeMl": null,
+          "sourceUrl": "https://diewaid.ch/wp-content/uploads/weinkarte.pdf",
+          "observedAt": "2026-12-15T02:45:29.240923+00:00",
+          "confidence": "ai",
+          "evidence": "Ristretto Tasse 5.70",
+          "alcoholFree": true,
+          "sourcePage": 20,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "ristretto",
+          "sourceSha256": "e1aa449c8dcca2bcad8de7a21eb3197279fd13b8847ee446b16afb0ffda2706e"
+        },
+        {
+          "name": "Doppelter Espresso",
+          "priceChf": 7.5,
+          "volumeMl": null,
+          "sourceUrl": "https://diewaid.ch/wp-content/uploads/weinkarte.pdf",
+          "observedAt": "2026-12-15T02:45:29.240923+00:00",
+          "confidence": "ai",
+          "evidence": "Doppelter Espresso Tasse 7.50",
+          "alcoholFree": true,
+          "sourcePage": 20,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "e1aa449c8dcca2bcad8de7a21eb3197279fd13b8847ee446b16afb0ffda2706e"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 6.8,
+          "volumeMl": null,
+          "sourceUrl": "https://diewaid.ch/wp-content/uploads/weinkarte.pdf",
+          "observedAt": "2026-12-15T02:45:29.240923+00:00",
+          "confidence": "ai",
+          "evidence": "Cappuccino Tasse 6.80",
+          "alcoholFree": true,
+          "sourcePage": 20,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "e1aa449c8dcca2bcad8de7a21eb3197279fd13b8847ee446b16afb0ffda2706e"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 7.8,
+          "volumeMl": null,
+          "sourceUrl": "https://diewaid.ch/wp-content/uploads/weinkarte.pdf",
+          "observedAt": "2026-12-15T02:45:29.240923+00:00",
+          "confidence": "ai",
+          "evidence": "Latte Macchiato Glas 7.80",
+          "alcoholFree": true,
+          "sourcePage": 20,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "e1aa449c8dcca2bcad8de7a21eb3197279fd13b8847ee446b16afb0ffda2706e"
+        }
+      ],
       "scrapeStatus": "review_required",
-      "checkedAt": "2026-12-14T22:10:10.108651+00:00"
+      "checkedAt": "2026-12-14T22:10:10.108651+00:00",
+      "aiCheckedAt": "2026-12-15T02:46:44.511194+00:00"
     },
     {
       "id": "node/4408499942",
@@ -10924,7 +11292,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:10:57.100010+00:00"
+      "checkedAt": "2026-12-14T22:10:57.100010+00:00",
+      "aiCheckedAt": "2026-12-15T05:03:15.568881+00:00"
     },
     {
       "id": "node/10967856738",
@@ -11003,7 +11372,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:03.874133+00:00"
+      "checkedAt": "2026-12-14T22:11:03.874133+00:00",
+      "aiCheckedAt": "2026-12-15T05:36:02.276643+00:00"
     },
     {
       "id": "node/12833107388",
@@ -11060,7 +11430,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:13.150701+00:00"
+      "checkedAt": "2026-12-14T22:11:13.150701+00:00",
+      "aiCheckedAt": "2026-12-15T05:36:52.813366+00:00"
     },
     {
       "id": "node/1069585320",
@@ -11272,7 +11643,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:20.012240+00:00"
+      "checkedAt": "2026-12-14T22:11:20.012240+00:00",
+      "aiCheckedAt": "2026-12-15T05:34:11.733294+00:00"
     },
     {
       "id": "node/7700425496",
@@ -11402,7 +11774,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:27.448083+00:00"
+      "checkedAt": "2026-12-14T22:11:27.448083+00:00",
+      "aiCheckedAt": "2026-12-15T05:31:37.284597+00:00"
     },
     {
       "id": "node/767201732",
@@ -11465,10 +11838,25 @@
           "confidence": "automatic",
           "evidence": "Espresso doppio 6.00",
           "alcoholFree": true
+        },
+        {
+          "name": "Kaffee",
+          "priceChf": 4.8,
+          "volumeMl": null,
+          "sourceUrl": "https://www.ellokal.ch/getraenke",
+          "observedAt": "2026-12-15T04:47:27.955358+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee 4.80",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "filter",
+          "sourceSha256": "e3351c915fee462759053bf6e75bb24544f4327d4607c8d09fccfc2c6616731b"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:34.840154+00:00"
+      "checkedAt": "2026-12-14T22:11:34.840154+00:00",
+      "aiCheckedAt": "2026-12-15T04:49:55.690182+00:00"
     },
     {
       "id": "node/13859576201",
@@ -11785,6 +12173,109 @@
       "checkedAt": "2026-12-14T22:11:40.460078+00:00"
     },
     {
+      "id": "node/14411655205",
+      "name": "Florhof Bar & Brasserie",
+      "lat": 47.3723071,
+      "lon": 8.5488458,
+      "type": "bar",
+      "address": "Florhofgasse 4",
+      "postcode": "8001",
+      "website": "https://www.villaflorhof.com/geniessen/bar-brasserie",
+      "cuisine": [],
+      "openingHours": "Mo-Su 12:00-24:00",
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Ristretto",
+          "priceChf": 4.5,
+          "volumeMl": null,
+          "sourceUrl": "https://cdn.prod.website-files.com/696621830389257618459408/6b1ffa8af39c7fffba26ff7a_Barkarte.pdf",
+          "observedAt": "2026-12-15T04:31:04.481572+00:00",
+          "confidence": "ai",
+          "evidence": "RISTRETTO 4.50",
+          "alcoholFree": true,
+          "sourcePage": 50,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "ristretto",
+          "sourceSha256": "e9bcb85b2e687171a5a23135f743ed85014feb43a95322511e497c7f6d180dd8"
+        },
+        {
+          "name": "Espresso",
+          "priceChf": 5.5,
+          "volumeMl": null,
+          "sourceUrl": "https://cdn.prod.website-files.com/696621830389257618459408/6b1ffa8af39c7fffba26ff7a_Barkarte.pdf",
+          "observedAt": "2026-12-15T04:31:04.481572+00:00",
+          "confidence": "ai",
+          "evidence": "ESPRESSO 5.50",
+          "alcoholFree": true,
+          "sourcePage": 50,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "e9bcb85b2e687171a5a23135f743ed85014feb43a95322511e497c7f6d180dd8"
+        },
+        {
+          "name": "Doppio",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://cdn.prod.website-files.com/696621830389257618459408/6b1ffa8af39c7fffba26ff7a_Barkarte.pdf",
+          "observedAt": "2026-12-15T04:31:04.481572+00:00",
+          "confidence": "ai",
+          "evidence": "DOPPIO 6.50",
+          "alcoholFree": true,
+          "sourcePage": 50,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "e9bcb85b2e687171a5a23135f743ed85014feb43a95322511e497c7f6d180dd8"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 7.0,
+          "volumeMl": null,
+          "sourceUrl": "https://cdn.prod.website-files.com/696621830389257618459408/6b1ffa8af39c7fffba26ff7a_Barkarte.pdf",
+          "observedAt": "2026-12-15T04:31:04.481572+00:00",
+          "confidence": "ai",
+          "evidence": "CAPPUCCINO 7.00",
+          "alcoholFree": true,
+          "sourcePage": 50,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "e9bcb85b2e687171a5a23135f743ed85014feb43a95322511e497c7f6d180dd8"
+        },
+        {
+          "name": "Flat White",
+          "priceChf": 7.0,
+          "volumeMl": null,
+          "sourceUrl": "https://cdn.prod.website-files.com/696621830389257618459408/6b1ffa8af39c7fffba26ff7a_Barkarte.pdf",
+          "observedAt": "2026-12-15T04:31:04.481572+00:00",
+          "confidence": "ai",
+          "evidence": "FLAT WHITE 7.00",
+          "alcoholFree": true,
+          "sourcePage": 50,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "flat_white",
+          "sourceSha256": "e9bcb85b2e687171a5a23135f743ed85014feb43a95322511e497c7f6d180dd8"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 7.0,
+          "volumeMl": null,
+          "sourceUrl": "https://cdn.prod.website-files.com/696621830389257618459408/6b1ffa8af39c7fffba26ff7a_Barkarte.pdf",
+          "observedAt": "2026-12-15T04:31:04.481572+00:00",
+          "confidence": "ai",
+          "evidence": "LATTE MACCHIATO 7.00",
+          "alcoholFree": true,
+          "sourcePage": 50,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "e9bcb85b2e687171a5a23135f743ed85014feb43a95322511e497c7f6d180dd8"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-14T23:37:57.535925+00:00",
+      "addressSource": "https://www.openstreetmap.org/way/112796853",
+      "aiCheckedAt": "2026-12-15T04:32:37.668497+00:00"
+    },
+    {
       "id": "node/13846474215",
       "name": "Fork & Bottle",
       "lat": 47.3522686,
@@ -11881,7 +12372,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:42.270642+00:00"
+      "checkedAt": "2026-12-14T22:11:42.270642+00:00",
+      "aiCheckedAt": "2026-12-15T04:36:39.672174+00:00"
     },
     {
       "id": "node/3393448593",
@@ -12058,7 +12550,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:45.976186+00:00"
+      "checkedAt": "2026-12-14T22:11:45.976186+00:00",
+      "aiCheckedAt": "2026-12-15T02:55:45.490159+00:00"
     },
     {
       "id": "node/105443906",
@@ -12134,7 +12627,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:51.846684+00:00"
+      "checkedAt": "2026-12-14T22:11:51.846684+00:00",
+      "aiCheckedAt": "2026-12-15T05:37:34.941436+00:00"
     },
     {
       "id": "node/7204657040",
@@ -12150,9 +12644,53 @@
       ],
       "openingHours": "Mo-Fr 11:30-14:00, Mo-Su 18:00-24:00",
       "outdoor": true,
-      "offers": [],
+      "offers": [
+        {
+          "name": "Flat White",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://gaijin-izakaya.ch/menu/bar-menu/",
+          "observedAt": "2026-12-15T02:52:17.768241+00:00",
+          "confidence": "ai",
+          "evidence": "Flat White 6.5 CHF 7.5 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "flat_white",
+          "sourceSha256": "074b8745de6109be95ca4ee864b35392f7b8a8dd30124f1f0c7ad4029b728ba4"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://gaijin-izakaya.ch/menu/bar-menu/",
+          "observedAt": "2026-12-15T02:52:17.768241+00:00",
+          "confidence": "ai",
+          "evidence": "Cappuccino 6.5 CHF 7.5 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "074b8745de6109be95ca4ee864b35392f7b8a8dd30124f1f0c7ad4029b728ba4"
+        },
+        {
+          "name": "Espresso",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://gaijin-izakaya.ch/menu/bar-menu/",
+          "observedAt": "2026-12-15T02:52:17.768241+00:00",
+          "confidence": "ai",
+          "evidence": "Espresso 5 CHF 6 CHF",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "074b8745de6109be95ca4ee864b35392f7b8a8dd30124f1f0c7ad4029b728ba4"
+        }
+      ],
       "scrapeStatus": "review_required",
-      "checkedAt": "2026-12-14T22:11:51.857698+00:00"
+      "checkedAt": "2026-12-14T22:11:51.857698+00:00",
+      "aiCheckedAt": "2026-12-15T02:53:46.279466+00:00"
     },
     {
       "id": "node/10946043352",
@@ -12421,10 +12959,25 @@
           "confidence": "automatic",
           "evidence": "PDF S. 16: Flat white 7",
           "alcoholFree": true
+        },
+        {
+          "name": "Kaffee Luz, Kaffee Fertig, Kaffee GT",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://static1.squarespace.com/static/5dd7e65eec36895fa371dae1/t/69d7cfd7103d01778461cefe/1775751141475/a+Getra%CC%88nkekarte+Falken+2026.pdf",
+          "observedAt": "2026-12-15T05:36:53.176534+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee Luz, Kaffee Fertig, Kaffee GT 6",
+          "alcoholFree": true,
+          "sourcePage": 16,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "filter",
+          "sourceSha256": "3fe166e27fee90c4cedb86c2a9bb8045895d9bf1ba9ae864f6a31d6cedab90c7"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:58.435598+00:00"
+      "checkedAt": "2026-12-14T22:11:58.435598+00:00",
+      "aiCheckedAt": "2026-12-15T05:39:20.360372+00:00"
     },
     {
       "id": "node/4778167221",
@@ -12485,7 +13038,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:11:59.428718+00:00"
+      "checkedAt": "2026-12-14T22:11:59.428718+00:00",
+      "aiCheckedAt": "2026-12-15T04:55:35.360935+00:00"
     },
     {
       "id": "node/3799099678",
@@ -12549,7 +13103,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:12:18.081153+00:00"
+      "checkedAt": "2026-12-14T22:12:18.081153+00:00",
+      "aiCheckedAt": "2026-12-15T05:38:44.399350+00:00"
     },
     {
       "id": "node/268420651",
@@ -12735,7 +13290,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:12:22.166862+00:00"
+      "checkedAt": "2026-12-14T22:12:22.166862+00:00",
+      "aiCheckedAt": "2026-12-15T05:44:39.174438+00:00"
     },
     {
       "id": "node/1740683819",
@@ -12840,7 +13396,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:12:28.809843+00:00"
+      "checkedAt": "2026-12-14T22:12:28.809843+00:00",
+      "aiCheckedAt": "2026-12-15T05:42:09.406139+00:00"
     },
     {
       "id": "node/329094569",
@@ -12975,7 +13532,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:12:31.638452+00:00"
+      "checkedAt": "2026-12-14T22:12:31.638452+00:00",
+      "aiCheckedAt": "2026-12-15T05:35:27.067826+00:00"
     },
     {
       "id": "node/560524516",
@@ -13403,7 +13961,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:12:44.750603+00:00"
+      "checkedAt": "2026-12-14T22:12:44.750603+00:00",
+      "aiCheckedAt": "2026-12-15T05:48:38.223152+00:00"
     },
     {
       "id": "node/5888416187",
@@ -13478,7 +14037,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:12:46.759195+00:00"
+      "checkedAt": "2026-12-14T22:12:46.759195+00:00",
+      "aiCheckedAt": "2026-12-15T05:37:20.991552+00:00"
     },
     {
       "id": "node/304597368",
@@ -13963,7 +14523,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:01.877394+00:00"
+      "checkedAt": "2026-12-14T22:13:01.877394+00:00",
+      "aiCheckedAt": "2026-12-15T03:00:10.686699+00:00"
     },
     {
       "id": "node/943875479",
@@ -14113,10 +14674,25 @@
           "confidence": "automatic",
           "evidence": "PDF S. 2: Latte Macchiato ............................................. 6.6",
           "alcoholFree": true
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 6.6,
+          "volumeMl": null,
+          "sourceUrl": "https://cafe-henrici.ch/wp-content/uploads/2026/09/26.09.17-Karte_D.pdf",
+          "observedAt": "2026-12-15T05:46:23.866957+00:00",
+          "confidence": "ai",
+          "evidence": "Latte Macchiato ... 6.6",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "milk",
+          "sourceSha256": "1014dade9cd572cb91db07ea776a790e163f11ef689a9d4bcb9c86b30872393d"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:02.263876+00:00"
+      "checkedAt": "2026-12-14T22:13:02.263876+00:00",
+      "aiCheckedAt": "2026-12-15T05:49:47.590611+00:00"
     },
     {
       "id": "node/11211942437",
@@ -14199,7 +14775,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:02.857391+00:00"
+      "checkedAt": "2026-12-14T22:13:02.857391+00:00",
+      "aiCheckedAt": "2026-12-15T05:35:29.542038+00:00"
     },
     {
       "id": "node/4941865455",
@@ -14492,7 +15069,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:06.638136+00:00"
+      "checkedAt": "2026-12-14T22:13:06.638136+00:00",
+      "aiCheckedAt": "2026-12-15T04:54:08.963743+00:00"
     },
     {
       "id": "node/4941865456",
@@ -14905,7 +15483,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:32.563984+00:00"
+      "checkedAt": "2026-12-14T22:13:32.563984+00:00",
+      "aiCheckedAt": "2026-12-15T05:42:52.787763+00:00"
     },
     {
       "id": "node/13516513702",
@@ -15017,7 +15596,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:32.859825+00:00"
+      "checkedAt": "2026-12-14T22:13:32.859825+00:00",
+      "aiCheckedAt": "2026-12-15T05:47:52.369585+00:00"
     },
     {
       "id": "node/13208196401",
@@ -15148,7 +15728,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:36.670462+00:00"
+      "checkedAt": "2026-12-14T22:13:36.670462+00:00",
+      "aiCheckedAt": "2026-12-15T03:06:22.888756+00:00"
     },
     {
       "id": "node/1828093224",
@@ -15393,7 +15974,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:47.109189+00:00"
+      "checkedAt": "2026-12-14T22:13:47.109189+00:00",
+      "aiCheckedAt": "2026-12-15T05:43:36.152532+00:00"
     },
     {
       "id": "node/12652457762",
@@ -15483,7 +16065,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:47.563958+00:00"
+      "checkedAt": "2026-12-14T22:13:47.563958+00:00",
+      "aiCheckedAt": "2026-12-15T04:42:10.929171+00:00"
     },
     {
       "id": "node/7070435520",
@@ -15650,7 +16233,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:49.557348+00:00"
+      "checkedAt": "2026-12-14T22:13:49.557348+00:00",
+      "aiCheckedAt": "2026-12-15T05:47:51.312778+00:00"
     },
     {
       "id": "node/5277869467",
@@ -15660,7 +16244,6 @@
       "type": "cafe",
       "address": "Badenerstrasse 79",
       "postcode": "8004",
-      "addressSource": "https://www.openstreetmap.org/way/34424733",
       "website": "https://ilsalottozh.ch/",
       "cuisine": [
         "italian"
@@ -15739,7 +16322,9 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:55.933979+00:00"
+      "checkedAt": "2026-12-14T22:13:55.933979+00:00",
+      "addressSource": "https://www.openstreetmap.org/way/34424733",
+      "aiCheckedAt": "2026-12-15T05:51:40.221281+00:00"
     },
     {
       "id": "node/267049751",
@@ -15870,7 +16455,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:57.964448+00:00"
+      "checkedAt": "2026-12-14T22:13:57.964448+00:00",
+      "aiCheckedAt": "2026-12-15T05:50:49.337939+00:00"
     },
     {
       "id": "node/13524639486",
@@ -15982,7 +16568,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:13:59.676190+00:00"
+      "checkedAt": "2026-12-14T22:13:59.676190+00:00",
+      "aiCheckedAt": "2026-12-15T04:40:23.212912+00:00"
     },
     {
       "id": "node/683404096",
@@ -16387,10 +16974,25 @@
           "confidence": "automatic",
           "evidence": "Caffé Latte ... CHF 6.00",
           "alcoholFree": true
+        },
+        {
+          "name": "Latte Machiato",
+          "priceChf": 6.0,
+          "volumeMl": null,
+          "sourceUrl": "https://www.kafiguet.ch/menukarte.html",
+          "observedAt": "2026-12-15T05:46:21.873667+00:00",
+          "confidence": "ai",
+          "evidence": "Latte Machiato ... CHF 6.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "53e152b68e37facd90f384d48338372bea19b6c7e7ac534894a0558f4cf12991"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:14:07.838153+00:00"
+      "checkedAt": "2026-12-14T22:14:07.838153+00:00",
+      "aiCheckedAt": "2026-12-15T05:47:20.291717+00:00"
     },
     {
       "id": "node/6584138273",
@@ -16564,10 +17166,25 @@
           "confidence": "automatic",
           "evidence": "Caffé Crème CHF 4.50",
           "alcoholFree": true
+        },
+        {
+          "name": "Caffé Latte",
+          "priceChf": 6.0,
+          "volumeMl": null,
+          "sourceUrl": "https://kafi-oefeli.ch/de",
+          "observedAt": "2026-12-15T05:51:44.120966+00:00",
+          "confidence": "ai",
+          "evidence": "Caffé Latte CHF 6.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "827f7b4f42aab78967756a06ce4aea7f6e898f2689cd333f5cea2f515579efda"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:14:08.555729+00:00"
+      "checkedAt": "2026-12-14T22:14:08.555729+00:00",
+      "aiCheckedAt": "2026-12-15T05:53:07.803804+00:00"
     },
     {
       "id": "node/13797928901",
@@ -16707,7 +17324,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:14:09.094743+00:00"
+      "checkedAt": "2026-12-14T22:14:09.094743+00:00",
+      "aiCheckedAt": "2026-12-15T05:02:01.912564+00:00"
     },
     {
       "id": "node/5174433233",
@@ -17069,10 +17687,25 @@
           "confidence": "automatic",
           "evidence": "PDF S. 2: Latte Macchiato 6.9",
           "alcoholFree": true
+        },
+        {
+          "name": "Kaffee",
+          "priceChf": 5.1,
+          "volumeMl": null,
+          "sourceUrl": "https://www.restaurantkantorei.ch/_files/ugd/d333b2_64369b5863984c59a17ff1ed84eb5a75.pdf",
+          "observedAt": "2026-12-15T04:34:21.389934+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee 5.1",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "filter",
+          "sourceSha256": "c243af4e40aa125808ecb17f4e02a80859f60d7a2e4bc0cb2c61b025fc398d9f"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:14:55.416698+00:00"
+      "checkedAt": "2026-12-14T22:14:55.416698+00:00",
+      "aiCheckedAt": "2026-12-15T04:35:41.330726+00:00"
     },
     {
       "id": "node/598560604",
@@ -17172,7 +17805,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:15:24.535769+00:00"
+      "checkedAt": "2026-12-14T22:15:24.535769+00:00",
+      "aiCheckedAt": "2026-12-15T05:57:41.468901+00:00"
     },
     {
       "id": "node/10049528765",
@@ -17324,7 +17958,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:15:31.616111+00:00"
+      "checkedAt": "2026-12-14T22:15:31.616111+00:00",
+      "aiCheckedAt": "2026-12-15T03:13:25.178336+00:00"
     },
     {
       "id": "node/4935627373",
@@ -17409,7 +18044,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:16:35.552978+00:00"
+      "checkedAt": "2026-12-14T22:16:35.552978+00:00",
+      "aiCheckedAt": "2026-12-15T05:58:53.929490+00:00"
     },
     {
       "id": "node/1270853473",
@@ -17545,6 +18181,68 @@
       "checkedAt": null
     },
     {
+      "id": "node/2901977801",
+      "name": "Kjū",
+      "lat": 47.3837629,
+      "lon": 8.5298256,
+      "type": "restaurant",
+      "address": "Josefstrasse 112",
+      "postcode": "8005",
+      "website": "https://kju.ch/",
+      "cuisine": [
+        "japanese"
+      ],
+      "openingHours": "Tu-Th 11:30-14:00,18:00-22:30; Fr 11:30-14:00,18:00-23:30; Sa 18:00-23:30; Su 12:00-21:00",
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Espresso",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://kju.ch/_next/image?url=%2Fkarte%2Fkju-mittag-en.jpg&w=3840&q=75&dpl=dpl_7bzY3b9pB7KPtjg3y6DfLvkeM4H2",
+          "observedAt": "2026-12-15T01:14:26.103499+00:00",
+          "confidence": "ai",
+          "evidence": "Espresso 5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "311c3c2fa13b258994e92f40894b38551c2c69e9ef201501012f5f1f0fd07d55"
+        },
+        {
+          "name": "Cafe Creme",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://kju.ch/_next/image?url=%2Fkarte%2Fkju-mittag-en.jpg&w=3840&q=75&dpl=dpl_7bzY3b9pB7KPtjg3y6DfLvkeM4H2",
+          "observedAt": "2026-12-15T01:14:26.103499+00:00",
+          "confidence": "ai",
+          "evidence": "Cafe Creme 5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "311c3c2fa13b258994e92f40894b38551c2c69e9ef201501012f5f1f0fd07d55"
+        },
+        {
+          "name": "Capuccino",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://kju.ch/_next/image?url=%2Fkarte%2Fkju-mittag-en.jpg&w=3840&q=75&dpl=dpl_7bzY3b9pB7KPtjg3y6DfLvkeM4H2",
+          "observedAt": "2026-12-15T01:14:26.103499+00:00",
+          "confidence": "ai",
+          "evidence": "Capuccino 6",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "311c3c2fa13b258994e92f40894b38551c2c69e9ef201501012f5f1f0fd07d55"
+        }
+      ],
+      "scrapeStatus": "pending",
+      "checkedAt": null,
+      "aiCheckedAt": "2026-12-15T01:15:04.088489+00:00"
+    },
+    {
       "id": "node/4963589219",
       "name": "Klara‘s Kitchen",
       "lat": 47.3827596,
@@ -17636,7 +18334,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:16:42.222930+00:00"
+      "checkedAt": "2026-12-14T22:16:42.222930+00:00",
+      "aiCheckedAt": "2026-12-15T05:50:03.256423+00:00"
     },
     {
       "id": "node/2392657620",
@@ -17654,9 +18353,109 @@
       ],
       "openingHours": "Mo-Fr 09:00-22:30; Su 10:00-20:00; Sa 10:00-22:30",
       "outdoor": true,
-      "offers": [],
+      "offers": [
+        {
+          "name": "Espresso",
+          "priceChf": 4,
+          "volumeMl": null,
+          "sourceUrl": "https://kleinefreiheit.ch/angebot",
+          "observedAt": "2026-12-15T03:13:29.513899+00:00",
+          "confidence": "ai",
+          "evidence": "KAFFEE & TEE Espresso 4",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "aa959497b65ddeb160d0db42a8d395d50e9efd6390d1876639343e4912049b6e"
+        },
+        {
+          "name": "Doppio",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://kleinefreiheit.ch/angebot",
+          "observedAt": "2026-12-15T03:13:29.513899+00:00",
+          "confidence": "ai",
+          "evidence": "KAFFEE & TEE Doppio 5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "aa959497b65ddeb160d0db42a8d395d50e9efd6390d1876639343e4912049b6e"
+        },
+        {
+          "name": "Americano",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://kleinefreiheit.ch/angebot",
+          "observedAt": "2026-12-15T03:13:29.513899+00:00",
+          "confidence": "ai",
+          "evidence": "KAFFEE & TEE Americano 5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "americano",
+          "sourceSha256": "aa959497b65ddeb160d0db42a8d395d50e9efd6390d1876639343e4912049b6e"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://kleinefreiheit.ch/angebot",
+          "observedAt": "2026-12-15T03:13:29.513899+00:00",
+          "confidence": "ai",
+          "evidence": "KAFFEE & TEE Cappuccino 6",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "aa959497b65ddeb160d0db42a8d395d50e9efd6390d1876639343e4912049b6e"
+        },
+        {
+          "name": "Flat White",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://kleinefreiheit.ch/angebot",
+          "observedAt": "2026-12-15T03:13:29.513899+00:00",
+          "confidence": "ai",
+          "evidence": "KAFFEE & TEE Flat White 6",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "flat_white",
+          "sourceSha256": "aa959497b65ddeb160d0db42a8d395d50e9efd6390d1876639343e4912049b6e"
+        },
+        {
+          "name": "Milchkaffee",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://kleinefreiheit.ch/angebot",
+          "observedAt": "2026-12-15T03:13:29.513899+00:00",
+          "confidence": "ai",
+          "evidence": "KAFFEE & TEE Milchkaffee 6",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "milk",
+          "sourceSha256": "aa959497b65ddeb160d0db42a8d395d50e9efd6390d1876639343e4912049b6e"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://kleinefreiheit.ch/angebot",
+          "observedAt": "2026-12-15T03:13:29.513899+00:00",
+          "confidence": "ai",
+          "evidence": "KAFFEE & TEE Latte Macchiato 6",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "aa959497b65ddeb160d0db42a8d395d50e9efd6390d1876639343e4912049b6e"
+        }
+      ],
       "scrapeStatus": "review_required",
-      "checkedAt": "2026-12-14T22:16:54.114015+00:00"
+      "checkedAt": "2026-12-14T22:16:54.114015+00:00",
+      "aiCheckedAt": "2026-12-15T03:15:19.767068+00:00"
     },
     {
       "id": "node/12250520342",
@@ -17819,7 +18618,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:17:07.398015+00:00"
+      "checkedAt": "2026-12-14T22:17:07.398015+00:00",
+      "aiCheckedAt": "2026-12-15T05:53:09.871337+00:00"
     },
     {
       "id": "node/3381358177",
@@ -17874,7 +18674,6 @@
       "type": "cafe",
       "address": "Seefeldstrasse 231",
       "postcode": "8008",
-      "addressSource": "https://www.openstreetmap.org/way/89669360",
       "website": "https://kornsilo.ch/",
       "cuisine": [],
       "openingHours": "Mo-Fr 08:00-16:30; Sa 09:00-16:00; Su 09:00-17:00",
@@ -17945,10 +18744,40 @@
           "confidence": "automatic",
           "evidence": "Flat White | 7",
           "alcoholFree": true
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://www.kornsilo.ch/menu",
+          "observedAt": "2026-12-15T05:51:45.092653+00:00",
+          "confidence": "ai",
+          "evidence": "Cappuccino / Grandeccino | 6 / 7.5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "4570e7f808c95e0f4bb1cdc0cdd24fe5d6bab520354666af89f8291d6fb34bdf"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.kornsilo.ch/menu",
+          "observedAt": "2026-12-15T05:51:45.092653+00:00",
+          "confidence": "ai",
+          "evidence": "Latte Macchiato | 6.5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "4570e7f808c95e0f4bb1cdc0cdd24fe5d6bab520354666af89f8291d6fb34bdf"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:17:22.373335+00:00"
+      "checkedAt": "2026-12-14T22:17:22.373335+00:00",
+      "addressSource": "https://www.openstreetmap.org/way/89669360",
+      "aiCheckedAt": "2026-12-15T05:53:45.361355+00:00"
     },
     {
       "id": "node/5516953836",
@@ -18090,7 +18919,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:17:25.668018+00:00"
+      "checkedAt": "2026-12-14T22:17:25.668018+00:00",
+      "aiCheckedAt": "2026-12-15T05:52:15.648364+00:00"
     },
     {
       "id": "node/9201875603",
@@ -18194,7 +19024,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:17:40.946049+00:00"
+      "checkedAt": "2026-12-14T22:17:40.946049+00:00",
+      "aiCheckedAt": "2026-12-15T04:35:33.650712+00:00"
     },
     {
       "id": "node/5758549607",
@@ -18265,7 +19096,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:17:41.001438+00:00"
+      "checkedAt": "2026-12-14T22:17:41.001438+00:00",
+      "aiCheckedAt": "2026-12-15T05:00:50.355693+00:00"
     },
     {
       "id": "node/906855932",
@@ -18332,7 +19164,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:18:05.804210+00:00"
+      "checkedAt": "2026-12-14T22:18:05.804210+00:00",
+      "aiCheckedAt": "2026-12-15T05:54:53.279456+00:00"
     },
     {
       "id": "node/1496400845",
@@ -18681,7 +19514,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:19:16.202727+00:00"
+      "checkedAt": "2026-12-14T22:19:16.202727+00:00",
+      "aiCheckedAt": "2026-12-15T04:59:41.627348+00:00"
     },
     {
       "id": "node/4889986289",
@@ -18907,10 +19741,25 @@
           "confidence": "automatic",
           "evidence": "Cafe Creme 5.3",
           "alcoholFree": true
+        },
+        {
+          "name": "V60 Pourover",
+          "priceChf": 7.5,
+          "volumeMl": null,
+          "sourceUrl": "https://lattestories.ch/menus",
+          "observedAt": "2026-12-15T05:51:42.330839+00:00",
+          "confidence": "ai",
+          "evidence": "V60 Pourover 7.5 ask our team for more info",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "filter",
+          "sourceSha256": "a4ecbc4cd571cbc93f16af1e9e428d0650f72dda724421fe388060988aee75da"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:20:27.220072+00:00"
+      "checkedAt": "2026-12-14T22:20:27.220072+00:00",
+      "aiCheckedAt": "2026-12-15T05:51:57.077963+00:00"
     },
     {
       "id": "node/4935627392",
@@ -18995,7 +19844,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:20:28.551440+00:00"
+      "checkedAt": "2026-12-14T22:20:28.551440+00:00",
+      "aiCheckedAt": "2026-12-15T05:54:51.781358+00:00"
     },
     {
       "id": "node/4833061594",
@@ -19128,7 +19978,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:20:35.842979+00:00"
+      "checkedAt": "2026-12-14T22:20:35.842979+00:00",
+      "aiCheckedAt": "2026-12-15T04:59:28.373413+00:00"
     },
     {
       "id": "node/1491966834",
@@ -19467,7 +20318,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:21:10.914024+00:00"
+      "checkedAt": "2026-12-14T22:21:10.914024+00:00",
+      "aiCheckedAt": "2026-12-15T03:23:05.502869+00:00"
     },
     {
       "id": "node/6569753582",
@@ -19564,10 +20416,25 @@
           "confidence": "automatic",
           "evidence": "PDF S. 2: Matcha Latte 7.50",
           "alcoholFree": true
+        },
+        {
+          "name": "Schale",
+          "priceChf": 5.5,
+          "volumeMl": null,
+          "sourceUrl": "https://loi-bistro.ch/wp-content/uploads/2026/10/202610_LOI_Getraenkekarte.pdf",
+          "observedAt": "2026-12-15T04:38:57.829542+00:00",
+          "confidence": "ai",
+          "evidence": "Schale 5.50",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "milk",
+          "sourceSha256": "32909fe53704ecb9f5fc7cc2a82752c2021e673b8d13ad5f1fcd7614c6cc5951"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:21:11.580158+00:00"
+      "checkedAt": "2026-12-14T22:21:11.580158+00:00",
+      "aiCheckedAt": "2026-12-15T04:40:43.762216+00:00"
     },
     {
       "id": "node/11748556157",
@@ -19994,7 +20861,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:58:56.267819+00:00"
+      "checkedAt": "2026-12-14T22:58:56.267819+00:00",
+      "aiCheckedAt": "2026-12-15T03:26:54.540651+00:00"
     },
     {
       "id": "node/268602010",
@@ -20111,6 +20979,40 @@
       "offers": [],
       "scrapeStatus": "pending",
       "checkedAt": null
+    },
+    {
+      "id": "node/4599535995",
+      "name": "Machida Shoten",
+      "lat": 47.3803612,
+      "lon": 8.5424142,
+      "type": "restaurant",
+      "address": "Stampfenbachplatz 4",
+      "postcode": "8006",
+      "website": "https://ch.machidashoten.com/",
+      "cuisine": [
+        "japanese"
+      ],
+      "openingHours": "Mo-Fr 09:00-23:00; Sa-Su 11:30-23:00",
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Espresso",
+          "priceChf": 4.0,
+          "volumeMl": null,
+          "sourceUrl": "https://cdn.prod.website-files.com/67ca50bd4ec1f73e0d7a295b/692b755e442715f1b42b60aa_%E7%94%BA%E7%94%B0%E5%95%86%E5%BA%97_MENU%20BOOK_20251124-compressed.pdf",
+          "observedAt": "2026-12-15T01:29:31.675588+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee, Espresso HOT / ICED 4.00 CHF",
+          "alcoholFree": true,
+          "sourcePage": 8,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "e422527d33b1f3cf768d2f00854acf0314787d25537f5aed9c15b6f129e77b53"
+        }
+      ],
+      "scrapeStatus": "pending",
+      "checkedAt": null,
+      "aiCheckedAt": "2026-12-15T01:30:21.915876+00:00"
     },
     {
       "id": "node/6828843870",
@@ -20319,7 +21221,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:21:40.031098+00:00"
+      "checkedAt": "2026-12-14T22:21:40.031098+00:00",
+      "aiCheckedAt": "2026-12-15T05:59:18.696870+00:00"
     },
     {
       "id": "node/13041959578",
@@ -20424,7 +21327,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:21:44.543918+00:00"
+      "checkedAt": "2026-12-14T22:21:44.543918+00:00",
+      "aiCheckedAt": "2026-12-15T03:35:35.843261+00:00"
     },
     {
       "id": "node/14376243501",
@@ -20665,10 +21569,67 @@
           "confidence": "automatic",
           "evidence": "DOPPIO - 5.00",
           "alcoholFree": true
+        },
+        {
+          "name": "COFFEE",
+          "priceChf": 5.0,
+          "volumeMl": null,
+          "sourceUrl": "https://www.maru.ch/speisekarte-maru-rolandstrasse",
+          "observedAt": "2026-12-15T04:09:33.464799+00:00",
+          "confidence": "ai",
+          "evidence": "COFFEE WARM 5.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "filter",
+          "sourceSha256": "f2c9474698aab983a02434838754511ce0152f580235fcc9f70e620b10c867ac"
+        },
+        {
+          "name": "FLAT WHITE",
+          "priceChf": 5.5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.maru.ch/speisekarte-maru-rolandstrasse",
+          "observedAt": "2026-12-15T04:09:33.464799+00:00",
+          "confidence": "ai",
+          "evidence": "FLAT WHITE WARM 5.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "flat_white",
+          "sourceSha256": "f2c9474698aab983a02434838754511ce0152f580235fcc9f70e620b10c867ac"
+        },
+        {
+          "name": "LATTE MACCHIATO",
+          "priceChf": 5.5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.maru.ch/speisekarte-maru-rolandstrasse",
+          "observedAt": "2026-12-15T04:09:33.464799+00:00",
+          "confidence": "ai",
+          "evidence": "LATTE MACCHIATO WARM 5.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "f2c9474698aab983a02434838754511ce0152f580235fcc9f70e620b10c867ac"
+        },
+        {
+          "name": "CAPPUCCINO",
+          "priceChf": 5.0,
+          "volumeMl": null,
+          "sourceUrl": "https://www.maru.ch/speisekarte-maru-rolandstrasse",
+          "observedAt": "2026-12-15T04:09:33.464799+00:00",
+          "confidence": "ai",
+          "evidence": "CAPPUCCINO WARM 5.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "f2c9474698aab983a02434838754511ce0152f580235fcc9f70e620b10c867ac"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:22:14.945902+00:00"
+      "checkedAt": "2026-12-14T22:22:14.945902+00:00",
+      "aiCheckedAt": "2026-12-15T04:11:22.700013+00:00"
     },
     {
       "id": "node/4833061536",
@@ -20684,9 +21645,53 @@
       ],
       "openingHours": "Mo-Fr 09:00-21:00; Sa,Su 09:00-20:30",
       "outdoor": false,
-      "offers": [],
+      "offers": [
+        {
+          "name": "ESPRESSO Single",
+          "priceChf": 4.0,
+          "volumeMl": null,
+          "sourceUrl": "https://www.maru.ch/speisekarte-maru-hb",
+          "observedAt": "2026-12-15T04:09:32.173656+00:00",
+          "confidence": "ai",
+          "evidence": "ESPRESSO Single / Doppio ‎ 4.00 / ‎ 5.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "cf46ac89654dffbb1e2504aa9fcb5260d866857aaa71f6e9521a7bb051f2b79b"
+        },
+        {
+          "name": "AMERICANO Warm",
+          "priceChf": 4.0,
+          "volumeMl": null,
+          "sourceUrl": "https://www.maru.ch/speisekarte-maru-hb",
+          "observedAt": "2026-12-15T04:09:32.173656+00:00",
+          "confidence": "ai",
+          "evidence": "AMERICANO Warm ‎ 4.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "americano",
+          "sourceSha256": "cf46ac89654dffbb1e2504aa9fcb5260d866857aaa71f6e9521a7bb051f2b79b"
+        },
+        {
+          "name": "CAFFE LATTE Warm",
+          "priceChf": 4.0,
+          "volumeMl": null,
+          "sourceUrl": "https://www.maru.ch/speisekarte-maru-hb",
+          "observedAt": "2026-12-15T04:09:32.173656+00:00",
+          "confidence": "ai",
+          "evidence": "CAFFE LATTE Warm ‎ 4.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "cf46ac89654dffbb1e2504aa9fcb5260d866857aaa71f6e9521a7bb051f2b79b"
+        }
+      ],
       "scrapeStatus": "review_required",
-      "checkedAt": "2026-12-14T22:22:24.095860+00:00"
+      "checkedAt": "2026-12-14T22:22:24.095860+00:00",
+      "aiCheckedAt": "2026-12-15T04:10:54.263155+00:00"
     },
     {
       "id": "node/10965918728",
@@ -20799,10 +21804,25 @@
           "confidence": "automatic",
           "evidence": "LATTE MACCHIATO 6.80",
           "alcoholFree": true
+        },
+        {
+          "name": "CAFÉ CREME",
+          "priceChf": 5.2,
+          "volumeMl": null,
+          "sourceUrl": "http://meatme4.ch/weinkarte/",
+          "observedAt": "2026-12-15T03:36:30.017753+00:00",
+          "confidence": "ai",
+          "evidence": "CAFÉ CREME 5.20",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "00b75fd2bdcf447cc3c783e1e4b81bb98da276ca745d13517f4e266c9f66e0d4"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:22:30.860659+00:00"
+      "checkedAt": "2026-12-14T22:22:30.860659+00:00",
+      "aiCheckedAt": "2026-12-15T03:37:33.713180+00:00"
     },
     {
       "id": "node/2328554926",
@@ -20869,7 +21889,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:22:35.342926+00:00"
+      "checkedAt": "2026-12-14T22:22:35.342926+00:00",
+      "aiCheckedAt": "2026-12-15T03:36:42.756374+00:00"
     },
     {
       "id": "node/3875945857",
@@ -21093,7 +22114,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:22:41.782118+00:00"
+      "checkedAt": "2026-12-14T22:22:41.782118+00:00",
+      "aiCheckedAt": "2026-12-15T05:05:35.201032+00:00"
     },
     {
       "id": "node/310139071",
@@ -21278,7 +22300,6 @@
       "type": "cafe",
       "address": "Bleicherweg 62",
       "postcode": "8002",
-      "addressSource": "https://www.openstreetmap.org/way/124900872",
       "website": "https://www.minicafe.ch/",
       "cuisine": [],
       "openingHours": "Mo-Fr 08:30-22:30, Sa 17:30-00:30",
@@ -21374,7 +22395,9 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:23:13.283234+00:00"
+      "checkedAt": "2026-12-14T22:23:13.283234+00:00",
+      "addressSource": "https://www.openstreetmap.org/way/124900872",
+      "aiCheckedAt": "2026-12-15T05:59:48.886956+00:00"
     },
     {
       "id": "node/13806731075",
@@ -21963,7 +22986,6 @@
       "type": "cafe",
       "address": "Weggengasse 4",
       "postcode": "8001",
-      "addressSource": "https://www.openstreetmap.org/way/289029068",
       "website": "https://lemontmartre.ch/",
       "cuisine": [],
       "openingHours": "Tu-Sa 09:00-23:00; Su 09:00-17:00",
@@ -22026,7 +23048,9 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:23:25.142573+00:00"
+      "checkedAt": "2026-12-14T22:23:25.142573+00:00",
+      "addressSource": "https://www.openstreetmap.org/way/289029068",
+      "aiCheckedAt": "2026-12-15T05:05:22.103431+00:00"
     },
     {
       "id": "node/358919273",
@@ -22075,9 +23099,81 @@
       ],
       "openingHours": "Mo-We 11:30-23:00; Th-Fr 11:30-24:00; Sa 12:30-24:00",
       "outdoor": true,
-      "offers": [],
+      "offers": [
+        {
+          "name": "Coffee",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5579ac08e4b0c48a5c312187/7951084d-b286-4c47-940c-72f896d6f282/moudibar_menu_2025_English_Drinks.jpg",
+          "observedAt": "2026-12-15T04:30:00.349060+00:00",
+          "confidence": "ai",
+          "evidence": "COFFEE 5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "filter",
+          "sourceSha256": "2e2301dc423d3a989fb2b548a5128a3c85cf3ccef137dca08f1df75bd10d3073"
+        },
+        {
+          "name": "Espresso",
+          "priceChf": 4.5,
+          "volumeMl": null,
+          "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5579ac08e4b0c48a5c312187/7951084d-b286-4c47-940c-72f896d6f282/moudibar_menu_2025_English_Drinks.jpg",
+          "observedAt": "2026-12-15T04:30:00.349060+00:00",
+          "confidence": "ai",
+          "evidence": "ESPRESSO 4.5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "2e2301dc423d3a989fb2b548a5128a3c85cf3ccef137dca08f1df75bd10d3073"
+        },
+        {
+          "name": "Espresso Doppio",
+          "priceChf": 7,
+          "volumeMl": null,
+          "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5579ac08e4b0c48a5c312187/7951084d-b286-4c47-940c-72f896d6f282/moudibar_menu_2025_English_Drinks.jpg",
+          "observedAt": "2026-12-15T04:30:00.349060+00:00",
+          "confidence": "ai",
+          "evidence": "ESPRESSO DOPPIO 7",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "2e2301dc423d3a989fb2b548a5128a3c85cf3ccef137dca08f1df75bd10d3073"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 6,
+          "volumeMl": null,
+          "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5579ac08e4b0c48a5c312187/7951084d-b286-4c47-940c-72f896d6f282/moudibar_menu_2025_English_Drinks.jpg",
+          "observedAt": "2026-12-15T04:30:00.349060+00:00",
+          "confidence": "ai",
+          "evidence": "CAPPUCCINO 6",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "2e2301dc423d3a989fb2b548a5128a3c85cf3ccef137dca08f1df75bd10d3073"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5579ac08e4b0c48a5c312187/7951084d-b286-4c47-940c-72f896d6f282/moudibar_menu_2025_English_Drinks.jpg",
+          "observedAt": "2026-12-15T04:30:00.349060+00:00",
+          "confidence": "ai",
+          "evidence": "LATTE MACCHIATO 6.5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "2e2301dc423d3a989fb2b548a5128a3c85cf3ccef137dca08f1df75bd10d3073"
+        }
+      ],
       "scrapeStatus": "review_required",
-      "checkedAt": "2026-12-14T22:23:29.749343+00:00"
+      "checkedAt": "2026-12-14T22:23:29.749343+00:00",
+      "aiCheckedAt": "2026-12-15T04:30:59.300988+00:00"
     },
     {
       "id": "node/1986773362",
@@ -22151,7 +23247,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:23:30.676996+00:00"
+      "checkedAt": "2026-12-14T22:23:30.676996+00:00",
+      "aiCheckedAt": "2026-12-15T04:43:15.260444+00:00"
     },
     {
       "id": "node/2214821132",
@@ -22608,10 +23705,53 @@
           "confidence": "automatic",
           "evidence": "Kaffee Crème CHF 4.50",
           "alcoholFree": true
+        },
+        {
+          "name": "Milchkaffee «Schale»",
+          "priceChf": 6.0,
+          "volumeMl": null,
+          "sourceUrl": "https://naanu.ch/getraenke/",
+          "observedAt": "2026-12-15T03:43:42.599991+00:00",
+          "confidence": "ai",
+          "evidence": "Milchkaffee «Schale» mit Hafer-Drink oder Kuhmilch CHF 6.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "milk",
+          "sourceSha256": "8d93d65b0940852039f5700902cc4b0974e3262b01f0a8dacc1bb17cb891745d"
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://naanu.ch/getraenke/",
+          "observedAt": "2026-12-15T03:43:42.599991+00:00",
+          "confidence": "ai",
+          "evidence": "Cappuccino mit Hafer-Drink oder Kuhmilch CHF 6.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "8d93d65b0940852039f5700902cc4b0974e3262b01f0a8dacc1bb17cb891745d"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 6.5,
+          "volumeMl": null,
+          "sourceUrl": "https://naanu.ch/getraenke/",
+          "observedAt": "2026-12-15T03:43:42.599991+00:00",
+          "confidence": "ai",
+          "evidence": "Latte Macchiato mit Hafer-Drink oder Kuhmilch CHF 6.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "8d93d65b0940852039f5700902cc4b0974e3262b01f0a8dacc1bb17cb891745d"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:23:49.888995+00:00"
+      "checkedAt": "2026-12-14T22:23:49.888995+00:00",
+      "aiCheckedAt": "2026-12-15T03:45:31.500535+00:00"
     },
     {
       "id": "node/11951664398",
@@ -22974,7 +24114,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:23:57.841265+00:00"
+      "checkedAt": "2026-12-14T22:23:57.841265+00:00",
+      "aiCheckedAt": "2026-12-15T04:40:09.986742+00:00"
     },
     {
       "id": "node/1964156339",
@@ -23012,10 +24153,39 @@
           "confidence": "automatic",
           "evidence": "Cappuccino (3dl) CHF 6.00",
           "alcoholFree": true
+        },
+        {
+          "name": "Express",
+          "priceChf": 5.0,
+          "volumeMl": null,
+          "sourceUrl": "https://newbombay-zurich.ch/drinks/",
+          "observedAt": "2026-12-15T05:06:38.481138+00:00",
+          "confidence": "ai",
+          "evidence": "Coffee Express (3dl) CHF 5.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "espresso",
+          "sourceSha256": "334186939ee9364a1e3142e93d04fb90ba2719594f6693a159e9a2916d61cfaa"
+        },
+        {
+          "name": "Kaffee Cream",
+          "priceChf": 5.0,
+          "volumeMl": null,
+          "sourceUrl": "https://newbombay-zurich.ch/drinks/",
+          "observedAt": "2026-12-15T05:06:38.481138+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee Cream (3dl) CHF 5.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "334186939ee9364a1e3142e93d04fb90ba2719594f6693a159e9a2916d61cfaa"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:23:58.293343+00:00"
+      "checkedAt": "2026-12-14T22:23:58.293343+00:00",
+      "aiCheckedAt": "2026-12-15T05:09:17.363522+00:00"
     },
     {
       "id": "node/1360237971",
@@ -23078,7 +24248,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:24:07.020919+00:00"
+      "checkedAt": "2026-12-14T22:24:07.020919+00:00",
+      "aiCheckedAt": "2026-12-15T03:44:51.377479+00:00"
     },
     {
       "id": "node/9502311902",
@@ -23448,7 +24619,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:24:15.466553+00:00"
+      "checkedAt": "2026-12-14T22:24:15.466553+00:00",
+      "aiCheckedAt": "2026-12-15T03:49:49.099404+00:00"
     },
     {
       "id": "node/3250050361",
@@ -23582,7 +24754,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:24:17.526673+00:00"
+      "checkedAt": "2026-12-14T22:24:17.526673+00:00",
+      "aiCheckedAt": "2026-12-15T03:44:03.086422+00:00"
     },
     {
       "id": "node/5358256221",
@@ -23627,7 +24800,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:24:24.702930+00:00"
+      "checkedAt": "2026-12-14T22:24:24.702930+00:00",
+      "aiCheckedAt": "2026-12-15T05:04:29.235810+00:00"
     },
     {
       "id": "node/270938826",
@@ -23761,7 +24935,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:24:39.722967+00:00"
+      "checkedAt": "2026-12-14T22:24:39.722967+00:00",
+      "aiCheckedAt": "2026-12-15T05:08:27.255255+00:00"
     },
     {
       "id": "node/297711157",
@@ -24208,7 +25383,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:26:10.094830+00:00"
+      "checkedAt": "2026-12-14T22:26:10.094830+00:00",
+      "aiCheckedAt": "2026-12-15T03:52:12.937164+00:00"
     },
     {
       "id": "node/4512105556",
@@ -24573,7 +25749,8 @@
       ],
       "scrapeStatus": "prices_found",
       "checkedAt": "2026-12-14T22:39:38.220100+00:00",
-      "addressSource": "https://www.openstreetmap.org/way/1311202674"
+      "addressSource": "https://www.openstreetmap.org/way/1311202674",
+      "aiCheckedAt": "2026-12-15T04:38:53.558440+00:00"
     },
     {
       "id": "node/12072072341",
@@ -24636,7 +25813,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:26:25.812697+00:00"
+      "checkedAt": "2026-12-14T22:26:25.812697+00:00",
+      "aiCheckedAt": "2026-12-15T04:01:08.222014+00:00"
     },
     {
       "id": "node/3725379463",
@@ -25392,10 +26570,25 @@
           "extractionModel": "claude-haiku-5-5",
           "coffeeType": "double",
           "sourceSha256": "7ebff89e7fa435b7e916e18505b4bd50244421902bd3aa7cf920b96b4b5b7d24"
+        },
+        {
+          "name": "Kaffee Crème",
+          "priceChf": 4.9,
+          "volumeMl": null,
+          "sourceUrl": "https://static.wixstatic.com/media/27d54a_b507eefb219d4846b4ae766f19d6241d~mv2.jpg/v1/fill/w_941,h_665,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Getr%C3%A4nkeKarte1.jpg",
+          "observedAt": "2026-12-15T04:44:45.183850+00:00",
+          "confidence": "ai",
+          "evidence": "ESPRESSO, KAFFEE CREME, TEE 4.9",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "7ebff89e7fa435b7e916e18505b4bd50244421902bd3aa7cf920b96b4b5b7d24"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:27:07.257131+00:00"
+      "checkedAt": "2026-12-14T22:27:07.257131+00:00",
+      "aiCheckedAt": "2026-12-15T04:46:10.272520+00:00"
     },
     {
       "id": "node/848939013",
@@ -26350,10 +27543,67 @@
           "confidence": "automatic",
           "evidence": "PDF S. 7: Kaffee & Espresso / Coffee & Espresso 4.50",
           "alcoholFree": true
+        },
+        {
+          "name": "Cappuccino",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.rheinfelderbierhalle.com/downloads/speisekarte.pdf",
+          "observedAt": "2026-12-15T05:03:17.340106+00:00",
+          "confidence": "ai",
+          "evidence": "Heisse Schoggi, Cappuccino, Latte Macchiato, Doppio, Milchkaffee 5.00",
+          "alcoholFree": true,
+          "sourcePage": 7,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "8ffd27bdcff816d87a84f7e9bc777beee720b0d931ea2ff1234dbec5b0d78287"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.rheinfelderbierhalle.com/downloads/speisekarte.pdf",
+          "observedAt": "2026-12-15T05:03:17.340106+00:00",
+          "confidence": "ai",
+          "evidence": "Heisse Schoggi, Cappuccino, Latte Macchiato, Doppio, Milchkaffee 5.00",
+          "alcoholFree": true,
+          "sourcePage": 7,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "8ffd27bdcff816d87a84f7e9bc777beee720b0d931ea2ff1234dbec5b0d78287"
+        },
+        {
+          "name": "Doppio",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.rheinfelderbierhalle.com/downloads/speisekarte.pdf",
+          "observedAt": "2026-12-15T05:03:17.340106+00:00",
+          "confidence": "ai",
+          "evidence": "Heisse Schoggi, Cappuccino, Latte Macchiato, Doppio, Milchkaffee 5.00",
+          "alcoholFree": true,
+          "sourcePage": 7,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "8ffd27bdcff816d87a84f7e9bc777beee720b0d931ea2ff1234dbec5b0d78287"
+        },
+        {
+          "name": "Milchkaffee",
+          "priceChf": 5,
+          "volumeMl": null,
+          "sourceUrl": "https://www.rheinfelderbierhalle.com/downloads/speisekarte.pdf",
+          "observedAt": "2026-12-15T05:03:17.340106+00:00",
+          "confidence": "ai",
+          "evidence": "Heisse Schoggi, Cappuccino, Latte Macchiato, Doppio, Milchkaffee 5.00",
+          "alcoholFree": true,
+          "sourcePage": 7,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "milk",
+          "sourceSha256": "8ffd27bdcff816d87a84f7e9bc777beee720b0d931ea2ff1234dbec5b0d78287"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:29:01.437590+00:00"
+      "checkedAt": "2026-12-14T22:29:01.437590+00:00",
+      "aiCheckedAt": "2026-12-15T05:04:50.426420+00:00"
     },
     {
       "id": "node/5711550619",
@@ -26758,7 +28008,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T23:01:52.783022+00:00"
+      "checkedAt": "2026-12-14T23:01:52.783022+00:00",
+      "aiCheckedAt": "2026-12-15T04:17:04.836729+00:00"
     },
     {
       "id": "node/327453260",
@@ -27057,7 +28308,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:29:47.766515+00:00"
+      "checkedAt": "2026-12-14T22:29:47.766515+00:00",
+      "aiCheckedAt": "2026-12-15T04:20:06.414294+00:00"
     },
     {
       "id": "node/4833061570",
@@ -27542,7 +28794,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:31:42.244194+00:00"
+      "checkedAt": "2026-12-14T22:31:42.244194+00:00",
+      "aiCheckedAt": "2026-12-15T05:11:08.165126+00:00"
     },
     {
       "id": "node/469984901",
@@ -28007,7 +29260,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:31:52.842461+00:00"
+      "checkedAt": "2026-12-14T22:31:52.842461+00:00",
+      "aiCheckedAt": "2026-12-15T04:08:35.703409+00:00"
     },
     {
       "id": "node/6973974585",
@@ -28828,7 +30082,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:32:23.053996+00:00"
+      "checkedAt": "2026-12-14T22:32:23.053996+00:00",
+      "aiCheckedAt": "2026-12-15T05:14:51.155478+00:00"
     },
     {
       "id": "node/11843562096",
@@ -29333,10 +30588,25 @@
           "confidence": "automatic",
           "evidence": "Schale 5.5",
           "alcoholFree": true
+        },
+        {
+          "name": "Capuccino",
+          "priceChf": 5.5,
+          "volumeMl": null,
+          "sourceUrl": "https://stazioneparadiso.ch/menu/",
+          "observedAt": "2026-12-15T04:29:51.120683+00:00",
+          "confidence": "ai",
+          "evidence": "Capuccino 5.5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "cappuccino",
+          "sourceSha256": "2c63899cc58db52d8a6e935d1ac378aaedb49aa4aad295554b0af8fb81649a7d"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:32:27.757653+00:00"
+      "checkedAt": "2026-12-14T22:32:27.757653+00:00",
+      "aiCheckedAt": "2026-12-15T04:31:04.000860+00:00"
     },
     {
       "id": "node/3193583426",
@@ -30572,7 +31842,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:33:57.992796+00:00"
+      "checkedAt": "2026-12-14T22:33:57.992796+00:00",
+      "aiCheckedAt": "2026-12-15T01:41:02.394816+00:00"
     },
     {
       "id": "node/5390216941",
@@ -30888,7 +32159,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:35:02.919094+00:00"
+      "checkedAt": "2026-12-14T22:35:02.919094+00:00",
+      "aiCheckedAt": "2026-12-15T01:47:29.651481+00:00"
     },
     {
       "id": "node/5201535170",
@@ -31137,7 +32409,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:35:46.165742+00:00"
+      "checkedAt": "2026-12-14T22:35:46.165742+00:00",
+      "aiCheckedAt": "2026-12-15T05:11:15.658991+00:00"
     },
     {
       "id": "node/1035744153",
@@ -31242,7 +32515,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:36:09.401621+00:00"
+      "checkedAt": "2026-12-14T22:36:09.401621+00:00",
+      "aiCheckedAt": "2026-12-15T01:49:21.251990+00:00"
     },
     {
       "id": "node/10152314163",
@@ -32350,10 +33624,67 @@
           "confidence": "automatic",
           "evidence": "Cappuccino 5.80",
           "alcoholFree": true
+        },
+        {
+          "name": "Kaffee crème",
+          "priceChf": 4.8,
+          "volumeMl": null,
+          "sourceUrl": "https://www.restaurant-turbinenhaus.ch/getraenke",
+          "observedAt": "2026-12-15T01:50:09.631299+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee crème Espresso oder Ristretto 4.80",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "d7be5a87deed18cd1493620d08f357abb474a2b423855a6e451ce8773c9ff2b5"
+        },
+        {
+          "name": "Doppelter Espresso",
+          "priceChf": 6.8,
+          "volumeMl": null,
+          "sourceUrl": "https://www.restaurant-turbinenhaus.ch/getraenke",
+          "observedAt": "2026-12-15T01:50:09.631299+00:00",
+          "confidence": "ai",
+          "evidence": "Doppelter Espresso 6.80",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "double",
+          "sourceSha256": "d7be5a87deed18cd1493620d08f357abb474a2b423855a6e451ce8773c9ff2b5"
+        },
+        {
+          "name": "Latte Macchiato",
+          "priceChf": 6.8,
+          "volumeMl": null,
+          "sourceUrl": "https://www.restaurant-turbinenhaus.ch/getraenke",
+          "observedAt": "2026-12-15T01:50:09.631299+00:00",
+          "confidence": "ai",
+          "evidence": "Latte Macchiato 6.80",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "latte",
+          "sourceSha256": "d7be5a87deed18cd1493620d08f357abb474a2b423855a6e451ce8773c9ff2b5"
+        },
+        {
+          "name": "Americano",
+          "priceChf": 6.8,
+          "volumeMl": null,
+          "sourceUrl": "https://www.restaurant-turbinenhaus.ch/getraenke",
+          "observedAt": "2026-12-15T01:50:09.631299+00:00",
+          "confidence": "ai",
+          "evidence": "Americano Doppio & Heisses Wasser 6.80",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "americano",
+          "sourceSha256": "d7be5a87deed18cd1493620d08f357abb474a2b423855a6e451ce8773c9ff2b5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:38:15.953885+00:00"
+      "checkedAt": "2026-12-14T22:38:15.953885+00:00",
+      "aiCheckedAt": "2026-12-15T01:52:49.403625+00:00"
     },
     {
       "id": "node/5557782724",
@@ -32510,10 +33841,25 @@
           "confidence": "automatic",
           "evidence": "PDF S. 8: Espresso / Double Espresso 4.20 / 5.80 CHF",
           "alcoholFree": true
+        },
+        {
+          "name": "Kaffee Crème",
+          "priceChf": 4.2,
+          "volumeMl": null,
+          "sourceUrl": "https://www.velvetkaffee.ch/documents/menu-deutsche.pdf",
+          "observedAt": "2026-12-15T04:34:24.650041+00:00",
+          "confidence": "ai",
+          "evidence": "Kaffee Crème / Schwarz 4.20 CHF",
+          "alcoholFree": true,
+          "sourcePage": 8,
+          "extractionModel": "claude-haiku-5-5",
+          "coffeeType": "creme",
+          "sourceSha256": "0303c8b7eadbb5d1eddcb8fdb4620f6cd45268d48c467340cafa97e2dc4f98b3"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:39:40.298753+00:00"
+      "checkedAt": "2026-12-14T22:39:40.298753+00:00",
+      "aiCheckedAt": "2026-12-15T04:35:31.708458+00:00"
     },
     {
       "id": "node/9518963186",
@@ -32961,7 +34307,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:38:24.476936+00:00"
+      "checkedAt": "2026-12-14T22:38:24.476936+00:00",
+      "aiCheckedAt": "2026-12-15T01:53:45.470779+00:00"
     },
     {
       "id": "node/270795412",
@@ -33751,7 +35098,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:38:41.553546+00:00"
+      "checkedAt": "2026-12-14T22:38:41.553546+00:00",
+      "aiCheckedAt": "2026-12-15T02:02:32.411124+00:00"
     },
     {
       "id": "node/1975523704",
@@ -34564,7 +35912,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:39:14.313164+00:00"
+      "checkedAt": "2026-12-14T22:39:14.313164+00:00",
+      "aiCheckedAt": "2026-12-15T05:17:47.723139+00:00"
     },
     {
       "id": "node/638984360",
@@ -35027,7 +36376,8 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-14T22:39:23.978924+00:00"
+      "checkedAt": "2026-12-14T22:39:23.978924+00:00",
+      "aiCheckedAt": "2026-12-15T02:10:45.554105+00:00"
     },
     {
       "id": "node/270938652",

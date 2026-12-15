@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T16:41:20.136870+00:00",
+  "generatedAt": "2026-12-15T06:00:13.400665+00:00",
   "discoveredAt": "2026-11-17T16:41:20.136870+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "removed": [],
@@ -57,7 +57,7 @@
           "ramenType": "ramen",
           "priceChf": 32,
           "sourceUrl": "https://www.bund39.cn/menus",
-          "observedAt": "2026-11-16T17:58:43.857225+00:00",
+          "observedAt": "2026-12-15T02:31:21.737004+00:00",
           "confidence": "ai",
           "evidence": "生牛肉面 · Rindscarpaccio Ramen Rindsfilet mit Basilikum und Knoblauch. 32 CHF",
           "alcoholFree": true,
@@ -70,16 +70,29 @@
           "ramenType": "ramen",
           "priceChf": 28,
           "sourceUrl": "https://www.bund39.cn/menus",
-          "observedAt": "2026-11-16T17:58:43.857225+00:00",
+          "observedAt": "2026-12-15T02:31:21.737004+00:00",
           "confidence": "ai",
           "evidence": "担担鲜虾面 Dan-Dan Nudelsuppe mit Schweinefleisch und Riesengarnelen 28,00 CHF",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Gemüsenudelsuppe mit Tofu",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 25.8,
+          "sourceUrl": "https://www.bund39.cn/menus",
+          "observedAt": "2026-12-15T02:31:21.737004+00:00",
+          "confidence": "ai",
+          "evidence": "什绵素面 Gemüsenudelsuppe mit Tofu 25,80 CHF Vegetarisch",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T02:31:21.737004+00:00"
     },
     {
       "id": "node/1372569844",
@@ -252,7 +265,7 @@
           "ramenType": "ramen",
           "priceChf": 27,
           "sourceUrl": "https://gaijin-izakaya.ch/menu/lunch-menu/",
-          "observedAt": "2026-11-16T18:20:51.801088+00:00",
+          "observedAt": "2026-12-15T02:53:46.279272+00:00",
           "confidence": "ai",
           "evidence": "Gaijin Tonkotsu Ramen Tonkotsu Style Ramen Soup, Noodles, Tare Pork Belly, Egg 27 CHF",
           "alcoholFree": true,
@@ -260,8 +273,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T02:53:46.279272+00:00"
     },
     {
       "id": "node/268420651",
@@ -373,7 +386,7 @@
           "ramenType": "ramen",
           "priceChf": 26,
           "sourceUrl": "https://hikari.ch/files/26-10-15-WEB-Menu.pdf",
-          "observedAt": "2026-11-05T16:06:04.710395+00:00",
+          "observedAt": "2026-12-15T05:35:29.540656+00:00",
           "confidence": "ai",
           "evidence": "Chiizu Mazemen 26",
           "alcoholFree": true,
@@ -386,7 +399,7 @@
           "ramenType": "ramen",
           "priceChf": 27,
           "sourceUrl": "https://hikari.ch/files/26-10-15-WEB-Menu.pdf",
-          "observedAt": "2026-11-05T16:06:04.710395+00:00",
+          "observedAt": "2026-12-15T05:35:29.540656+00:00",
           "confidence": "ai",
           "evidence": "Shio Ramen 27",
           "alcoholFree": true,
@@ -399,7 +412,7 @@
           "ramenType": "ramen",
           "priceChf": 27,
           "sourceUrl": "https://hikari.ch/files/26-10-15-WEB-Menu.pdf",
-          "observedAt": "2026-11-05T16:06:04.710395+00:00",
+          "observedAt": "2026-12-15T05:35:29.540656+00:00",
           "confidence": "ai",
           "evidence": "Yuzu Shoyu Ramen 27",
           "alcoholFree": true,
@@ -412,7 +425,7 @@
           "ramenType": "ramen",
           "priceChf": 27.5,
           "sourceUrl": "https://hikari.ch/files/26-10-15-WEB-Menu.pdf",
-          "observedAt": "2026-11-05T16:06:04.710395+00:00",
+          "observedAt": "2026-12-15T05:35:29.540656+00:00",
           "confidence": "ai",
           "evidence": "HIKARI Tantan 27.5",
           "alcoholFree": true,
@@ -420,8 +433,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T05:35:29.540656+00:00"
     },
     {
       "id": "node/12390093682",
@@ -521,9 +534,9 @@
           "ramenType": "ramen",
           "priceChf": 22.0,
           "sourceUrl": "https://ikoo.ch/media/site/9c3acf9d15-1789136490/26-08-ikoo-menu-web.pdf",
-          "observedAt": "2026-11-16T18:27:04.054517+00:00",
+          "observedAt": "2026-12-15T03:03:35.794374+00:00",
           "confidence": "ai",
-          "evidence": "Shio Ramen 塩 Klare, leichte Suppe 22.00",
+          "evidence": "Shio Ramen Klare, leichte Suppe 22.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -534,9 +547,9 @@
           "ramenType": "ramen",
           "priceChf": 22.0,
           "sourceUrl": "https://ikoo.ch/media/site/9c3acf9d15-1789136490/26-08-ikoo-menu-web.pdf",
-          "observedAt": "2026-11-16T18:27:04.054517+00:00",
+          "observedAt": "2026-12-15T03:03:35.794374+00:00",
           "confidence": "ai",
-          "evidence": "Shoyu Ramen 醤油 Klare Suppe mit Soja Sauce 22.00",
+          "evidence": "Shoyu Ramen Klare Suppe mit Soja Sauce 22.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -547,9 +560,9 @@
           "ramenType": "ramen",
           "priceChf": 24.0,
           "sourceUrl": "https://ikoo.ch/media/site/9c3acf9d15-1789136490/26-08-ikoo-menu-web.pdf",
-          "observedAt": "2026-11-16T18:27:04.054517+00:00",
+          "observedAt": "2026-12-15T03:03:35.794374+00:00",
           "confidence": "ai",
-          "evidence": "Miso Ramen 味噌 Suppe mit hell fermentiertem Miso 24.00",
+          "evidence": "Miso Ramen Suppe mit hell fermentiertem Miso 24.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -560,9 +573,9 @@
           "ramenType": "ramen",
           "priceChf": 26.5,
           "sourceUrl": "https://ikoo.ch/media/site/9c3acf9d15-1789136490/26-08-ikoo-menu-web.pdf",
-          "observedAt": "2026-11-16T18:27:04.054517+00:00",
+          "observedAt": "2026-12-15T03:03:35.794374+00:00",
           "confidence": "ai",
-          "evidence": "Tonkotsu Ramen 豚骨 Unsere cremige Brühe aus Schweineknochen 26.50",
+          "evidence": "Tonkotsu Ramen Unsere cremige Brühe aus Schweineknochen (CH) 26.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -573,16 +586,16 @@
           "ramenType": "ramen",
           "priceChf": 26.0,
           "sourceUrl": "https://ikoo.ch/media/site/9c3acf9d15-1789136490/26-08-ikoo-menu-web.pdf",
-          "observedAt": "2026-11-16T18:27:04.054517+00:00",
+          "observedAt": "2026-12-15T03:03:35.794374+00:00",
           "confidence": "ai",
-          "evidence": "Tantanmen 担担麺 Scharfe Suppe auf Sesam- und Chilibasis 26.00",
+          "evidence": "Tantanmen Scharfe Suppe auf Sesam- und Chilibasis 26.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T03:03:35.794374+00:00"
     },
     {
       "id": "node/267049751",
@@ -604,9 +617,9 @@
           "name": "만두라면 Mandu Ramen",
           "volumeMl": null,
           "ramenType": "ramen",
-          "priceChf": 18,
+          "priceChf": 18.0,
           "sourceUrl": "https://imonezurich.com/menu/",
-          "observedAt": "2026-11-05T16:06:04.710395+00:00",
+          "observedAt": "2026-12-15T05:37:09.416462+00:00",
           "confidence": "ai",
           "evidence": "만두라면 MANDU RAMEN - 18 Nudelsuppe mit Teigtaschen und Ei",
           "alcoholFree": true,
@@ -614,8 +627,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T05:37:09.416462+00:00"
     },
     {
       "id": "node/5859687885",
@@ -767,17 +780,17 @@
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 28,
-          "sourceUrl": "https://www.kokoro-restaurant.ch/_files/ugd/82d2d6_eee8151995af471792f75992ed2cfabd.pdf",
-          "observedAt": "2026-11-05T16:06:04.710395+00:00",
+          "sourceUrl": "https://www.kokoro-restaurant.ch/_files/ugd/82d2d6_e402d95bd35c40c1bbfd86862fc9869a.pdf",
+          "observedAt": "2026-12-15T04:53:05.206624+00:00",
           "confidence": "ai",
-          "evidence": "Kokoro Ramen 28.-",
+          "evidence": "Kokoro Ramen ........ 28.-",
           "alcoholFree": true,
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T04:53:05.206624+00:00"
     },
     {
       "id": "node/4599535995",
@@ -963,12 +976,38 @@
       "outdoor": false,
       "offers": [
         {
+          "name": "Tonkotsu-Ramen (Mittagskarte)",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 24.0,
+          "sourceUrl": "https://makihaus.ch/",
+          "observedAt": "2026-12-15T03:24:24.085079+00:00",
+          "confidence": "ai",
+          "evidence": "Tonkotsu-Ramen Schweineknochensuppe, Schweinefleisch-Scheiben, Ramen-Nudeln, Bio-Ei, Sojasprossen, Waage, Lauch 24.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Tantanmen (Mittagskarte)",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 24.0,
+          "sourceUrl": "https://makihaus.ch/",
+          "observedAt": "2026-12-15T03:24:24.085079+00:00",
+          "confidence": "ai",
+          "evidence": "Tantanmen Scharfe Bouillon, Sojasprossen, Pak Choi, Lauch, Ramen-Nudeln mit Chili angebratenem Rinderhackfleisch (oder vegetarisch Tofu statt Fleisch) 24.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
           "name": "Tonkotsu-Ramen",
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 24.0,
           "sourceUrl": "https://makihaus.ch/menu/",
-          "observedAt": "2026-11-16T18:47:50.627488+00:00",
+          "observedAt": "2026-12-15T03:24:24.085079+00:00",
           "confidence": "ai",
           "evidence": "Tonkotsu-Ramen Schweineknochensuppe, Schweinefleisch-Scheiben, Ramen-Nudeln, Ei, Sojasprossen, Algen, Lauch 24.00",
           "alcoholFree": true,
@@ -981,16 +1020,16 @@
           "ramenType": "ramen",
           "priceChf": 24.0,
           "sourceUrl": "https://makihaus.ch/menu/",
-          "observedAt": "2026-11-16T18:47:50.627488+00:00",
+          "observedAt": "2026-12-15T03:24:24.085079+00:00",
           "confidence": "ai",
-          "evidence": "Tantanmen* ( 🌶 ) Scharfe Sesamsuppe, Sojasprossen, Pak Choi, Lauch, Ramen-Nudeln mit Rindhackfleisch, (vegetarisch ist auch möglich, geberatenter Tofu statt Rindfleisch) 24.00",
+          "evidence": "Tantanmen* Scharfe Sesamsuppe, Sojasprossen, Pak Choi, Lauch, Ramen-Nudeln mit Rindhackfleisch 24.00",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T03:24:24.085079+00:00"
     },
     {
       "id": "node/9343491802",
@@ -1124,7 +1163,7 @@
           "ramenType": "ramen",
           "priceChf": 22.0,
           "sourceUrl": "https://miki.ch/media/site/cb32188d8f-1786359907/26-07-miki-menu-web.pdf",
-          "observedAt": "2026-11-16T19:00:17.185627+00:00",
+          "observedAt": "2026-12-15T03:38:17.720886+00:00",
           "confidence": "ai",
           "evidence": "Shio Ramen Klare, leichte Suppe 22.00",
           "alcoholFree": true,
@@ -1137,7 +1176,7 @@
           "ramenType": "ramen",
           "priceChf": 22.0,
           "sourceUrl": "https://miki.ch/media/site/cb32188d8f-1786359907/26-07-miki-menu-web.pdf",
-          "observedAt": "2026-11-16T19:00:17.185627+00:00",
+          "observedAt": "2026-12-15T03:38:17.720886+00:00",
           "confidence": "ai",
           "evidence": "Shoyu Ramen Klare Suppe mit Soja Sauce 22.00",
           "alcoholFree": true,
@@ -1150,7 +1189,7 @@
           "ramenType": "ramen",
           "priceChf": 24.0,
           "sourceUrl": "https://miki.ch/media/site/cb32188d8f-1786359907/26-07-miki-menu-web.pdf",
-          "observedAt": "2026-11-16T19:00:17.185627+00:00",
+          "observedAt": "2026-12-15T03:38:17.720886+00:00",
           "confidence": "ai",
           "evidence": "Miso Ramen Suppe mit hell fermentiertem Miso 24.00",
           "alcoholFree": true,
@@ -1163,7 +1202,7 @@
           "ramenType": "ramen",
           "priceChf": 26.5,
           "sourceUrl": "https://miki.ch/media/site/cb32188d8f-1786359907/26-07-miki-menu-web.pdf",
-          "observedAt": "2026-11-16T19:00:17.185627+00:00",
+          "observedAt": "2026-12-15T03:38:17.720886+00:00",
           "confidence": "ai",
           "evidence": "Tonkotsu Ramen Unsere cremige Brühe aus Schweineknochen (CH) 26.50",
           "alcoholFree": true,
@@ -1176,7 +1215,7 @@
           "ramenType": "ramen",
           "priceChf": 26.0,
           "sourceUrl": "https://miki.ch/media/site/cb32188d8f-1786359907/26-07-miki-menu-web.pdf",
-          "observedAt": "2026-11-16T19:00:17.185627+00:00",
+          "observedAt": "2026-12-15T03:38:17.720886+00:00",
           "confidence": "ai",
           "evidence": "Tantanmen Scharfe Suppe auf Sesam- und Chilibasis 26.00",
           "alcoholFree": true,
@@ -1184,8 +1223,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T03:38:17.720886+00:00"
     },
     {
       "id": "node/7900044076",
@@ -1321,9 +1360,9 @@
           "ramenType": "ramen",
           "priceChf": 22.5,
           "sourceUrl": "https://www.noodlee.ch/menus?location=NOODLEE",
-          "observedAt": "2026-11-16T19:04:38.154362+00:00",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
           "confidence": "ai",
-          "evidence": "Veggie Miso Ramen Miso Soup, Noodles, Greens, Seaweed, Bamboo, Corn, Cooked Egg CHF 22.5 Vegetarian",
+          "evidence": "Veggie Miso Ramen ... CHF 22.5 Vegetarian",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -1334,9 +1373,9 @@
           "ramenType": "ramen",
           "priceChf": 24.5,
           "sourceUrl": "https://www.noodlee.ch/menus?location=NOODLEE",
-          "observedAt": "2026-11-16T19:04:38.154362+00:00",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
           "confidence": "ai",
-          "evidence": "Tofu Ramen Vegetable Soup, Noodles, Tofu, Greens, Bamboo, Corn, Cooked Egg CHF 24.5 Vegetarian",
+          "evidence": "Tofu Ramen ... CHF 24.5 Vegetarian",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -1347,9 +1386,9 @@
           "ramenType": "ramen",
           "priceChf": 26.5,
           "sourceUrl": "https://www.noodlee.ch/menus?location=NOODLEE",
-          "observedAt": "2026-11-16T19:04:38.154362+00:00",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
           "confidence": "ai",
-          "evidence": "Chicken Ramen Chicken Broth, Noodles, Chicken Slices, Greens, Bamboo, Corn, Cooked Egg CHF 26.5",
+          "evidence": "Chicken Ramen ... CHF 26.5",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -1360,9 +1399,22 @@
           "ramenType": "ramen",
           "priceChf": 26.5,
           "sourceUrl": "https://www.noodlee.ch/menus?location=NOODLEE",
-          "observedAt": "2026-11-16T19:04:38.154362+00:00",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
           "confidence": "ai",
-          "evidence": "Tonkotsu Ramen Pork Broth, Noodles, Pork Slices, Greens, Bamboo, Corn, Cooked Egg CHF 26.5",
+          "evidence": "Tonkotsu Ramen ... CHF 26.5",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Spicy Beef Noodles",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 27.5,
+          "sourceUrl": "https://www.noodlee.ch/menus",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
+          "confidence": "ai",
+          "evidence": "Spicy Beef Noodles Beef Broth, Noodles, Braised Beef, Greens CHF 27.5 Mild",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -1373,29 +1425,42 @@
           "ramenType": "ramen",
           "priceChf": 26.5,
           "sourceUrl": "https://www.noodlee.ch/menus?location=NOODLEE",
-          "observedAt": "2026-11-16T19:04:38.154362+00:00",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
           "confidence": "ai",
-          "evidence": "Kimchi Chicken Ramen Chicken Broth, Noodles, Chicken Slices, Homemade Kimchi, Cooked Egg CHF 26.5 Hot",
+          "evidence": "Kimchi Chicken Ramen ... CHF 26.5 Hot",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Spicy Beef Noodles",
+          "name": "Sichuan Dandan Noodles",
           "volumeMl": null,
           "ramenType": "ramen",
-          "priceChf": 27.5,
-          "sourceUrl": "https://www.noodlee.ch/menus?location=NOODLEE",
-          "observedAt": "2026-11-16T19:04:38.154362+00:00",
+          "priceChf": 26.5,
+          "sourceUrl": "https://www.noodlee.ch/menus",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
           "confidence": "ai",
-          "evidence": "Spicy Beef Noodles Beef Broth, Noodles, Braised Beef, Greens CHF 27.5 Mild",
+          "evidence": "Sichuan Dandan Noodles Spicy Sichuan-Style Noodles with Minced Pork, Greens, Crushed Peanuts CHF 26.5 Mild",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Spicy Chongqing Noodles",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.5,
+          "sourceUrl": "https://www.noodlee.ch/menus",
+          "observedAt": "2026-12-15T03:43:01.683143+00:00",
+          "confidence": "ai",
+          "evidence": "Spicy Chongqing Noodles Spicy Noodles with Minced Pork, Greens, Sichuan Peppers CHF 26.5 Mild",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T03:43:01.683143+00:00"
     },
     {
       "id": "node/4447297097",
@@ -1833,16 +1898,16 @@
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://www.samuraisieben.com/menus?location=Grimselstrasse&menu=nudeln",
-          "observedAt": "2026-11-16T19:44:18.505937+00:00",
+          "observedAt": "2026-12-15T04:21:33.161087+00:00",
           "confidence": "ai",
-          "evidence": "Tantan Men / 担々麺 Ramen (Eiernudeln) in Suppe mit Tonkotsu CHF 25",
+          "evidence": "Tantan Men / 担々麺 Ramen (Eiernudeln) in Suppe mit Tonkotsu ... CHF 25",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T04:21:33.161087+00:00"
     },
     {
       "id": "node/10896827512",
@@ -1860,21 +1925,21 @@
       "outdoor": true,
       "offers": [
         {
-          "name": "MÌ Ramen Xào Tôm",
+          "name": "Mỳ Vằn Thắn",
           "volumeMl": null,
           "ramenType": "ramen",
-          "priceChf": 29.5,
-          "sourceUrl": "https://de.cdn-website.com/71dd5ce1d175414080c601e41e85746c/files/uploaded/Menu_Deutsch_05.11.2023_%281%29.pdf",
-          "observedAt": "2026-10-30T13:26:49.479508+00:00",
+          "priceChf": 29.0,
+          "sourceUrl": "https://www.sapacanteen.ch/menu",
+          "observedAt": "2026-12-15T04:21:12.386213+00:00",
           "confidence": "ai",
-          "evidence": "MÌ RAMEN XÀO TÔM - Gebratene Ramennudeln mit saftigen Crevetten und frischem Gemüse. 29.50",
+          "evidence": "Mỳ Vằn Thắn CHF 29.00 Wonton soup, ramen, shrimp, egg. pak choi",
           "alcoholFree": true,
-          "sourcePage": 7,
+          "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T04:21:12.386213+00:00"
     },
     {
       "id": "node/5422953724",
@@ -1897,7 +1962,7 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Classic Sapporo Miso Zartes Chashu vom Thurgauer Apfelschwein 23",
           "alcoholFree": true,
@@ -1910,7 +1975,7 @@
           "ramenType": "ramen",
           "priceChf": 28,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Chashu Miso Extra viel zartes Chashu vom Thurgauer Apfelschwein 28",
           "alcoholFree": true,
@@ -1923,9 +1988,9 @@
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
-          "evidence": "Negi Miso Zartes Chashu vom Thurgauer Apfelschwein 25",
+          "evidence": "Negi Miso Zartes Chashu vom Thurgauer Apfelschwein, Bambus und eine grosse Portion frischer Frühlingszwiebeln. 25",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -1936,7 +2001,7 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Vegan Miso Vegan Vegane Miso-Brühe mit knuspriger Lotuswurzel 23",
           "alcoholFree": true,
@@ -1944,25 +2009,25 @@
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Kara Miso Chashu",
+          "name": "Kara Miso Chashu Spicy",
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
-          "evidence": "Kara Miso Chashu Spicy Leicht scharfe Miso-Brühe mit Chashu 25",
+          "evidence": "Kara Miso Chashu Spicy Leicht scharfe Miso-Brühe mit Chashu vom Thurgauer Apfelschwein 25",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Vegan Kara Miso",
+          "name": "Vegan Kara Miso Spicy",
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Vegan Kara Miso Spicy Vegan Leicht scharfe, vegane Miso-Brühe 25",
           "alcoholFree": true,
@@ -1975,7 +2040,7 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Shoyu Chashu Zartes Chashu vom Thurgauer Apfelschwein, Bambus, Ei und Frühlingszwiebeln. 23",
           "alcoholFree": true,
@@ -1988,7 +2053,7 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Vegan Shoyu Vegan Vegane Soja-Brühe mit knuspriger Lotuswurzel 23",
           "alcoholFree": true,
@@ -2001,7 +2066,7 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Shio Chashu Zartes Chashu vom Thurgauer Apfelschwein, Bambus, Ei und Frühlingszwiebeln. 23",
           "alcoholFree": true,
@@ -2014,7 +2079,7 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Vegan Shio Vegan Klare, aromatische und vegane Brühe 23",
           "alcoholFree": true,
@@ -2022,14 +2087,14 @@
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Tantan Men Chashu",
+          "name": "Tantan Men Chashu Spicy",
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
-          "evidence": "Tantan Men Chashu Spicy Zweierlei Hackfleisch vom Thurgauer Apfelschwein 25",
+          "evidence": "Tantan Men Chashu Spicy Zweierlei Hackfleisch vom Thurgauer Apfelschwein, Pak-Choi, Ei und Frühlingszwiebel-Kimchi. 25",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -2040,7 +2105,7 @@
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
           "evidence": "Tantan Men Vegan Vegan Spicy Vegane Brühe auf Miso-Basis 25",
           "alcoholFree": true,
@@ -2053,9 +2118,9 @@
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
-          "evidence": "Tsukemen Chashu Dickflüssige Miso-Brühe zum Dippen, Chashu vom Thurgauer Apfelschwein 25",
+          "evidence": "Tsukemen Chashu Dickflüssige Miso-Brühe zum Dippen, Chashu vom Thurgauer Apfelschwein, Bambus, Ei und Frühlingszwiebeln. 25",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -2066,9 +2131,9 @@
           "ramenType": "ramen",
           "priceChf": 25,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
-          "evidence": "Tsukemen Vegan Vegan Vegane, dickflüssige Miso-Brühe zum Dippen 25",
+          "evidence": "Tsukemen Vegan Vegan 25",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -2079,9 +2144,9 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
-          "evidence": "Mazesoba Chashu Zartes Chashu vom Thurgauer Apfelschwein, Bambus, Mais, Ei und Frühlingszwiebeln. 23",
+          "evidence": "Mazesoba Chashu Zartes Chashu vom Thurgauer Apfelschwein 23",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -2092,16 +2157,16 @@
           "ramenType": "ramen",
           "priceChf": 23,
           "sourceUrl": "https://sappo.ch/de/menu/",
-          "observedAt": "2026-11-16T19:45:29.147602+00:00",
+          "observedAt": "2026-12-15T04:23:37.983661+00:00",
           "confidence": "ai",
-          "evidence": "Mazesoba Vegan Vegan Knusprige Lotuswurzeln, angebratenes Tofu-Shiitake-Hack 23",
+          "evidence": "Mazesoba Vegan Vegan Knusprige Lotuswurzeln 23",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T04:23:37.983661+00:00"
     },
     {
       "id": "node/3085757833",
@@ -2138,6 +2203,36 @@
       "offers": [],
       "scrapeStatus": "fetch_failed",
       "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+    },
+    {
+      "id": "node/4364350621",
+      "name": "Talacker 41",
+      "lat": 47.3718076,
+      "lon": 8.534846,
+      "type": "bar",
+      "address": "",
+      "postcode": "",
+      "website": "https://talacker41.ch/",
+      "openingHours": null,
+      "cuisine": [],
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Noodle Soup",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 25.0,
+          "sourceUrl": "https://talacker41.ch/collections/all",
+          "observedAt": "2026-12-15T01:39:49.625205+00:00",
+          "confidence": "ai",
+          "evidence": "Noodle Soup Misobrühe oder Hühnerbrühe mit Ramennudeln oder Udonnudeln SFr. 25.00",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T01:39:49.625205+00:00"
     },
     {
       "id": "node/1243596474",
@@ -2180,9 +2275,9 @@
           "ramenType": "ramen",
           "priceChf": 22,
           "sourceUrl": "https://www.alehouse.ch/",
-          "observedAt": "2026-11-16T17:12:56.125472+00:00",
+          "observedAt": "2026-12-15T01:47:51.979705+00:00",
           "confidence": "ai",
-          "evidence": "Veggie Ramen Fresh vegetables, miso, homemade veggie broth, egg, tofu, ramen noodles ... CHF 22.-",
+          "evidence": "Veggie Ramen Fresh vegetables, miso, homemade veggie broth, egg, tofu, ramen noodles CHF 22.-",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -2193,16 +2288,16 @@
           "ramenType": "ramen",
           "priceChf": 22,
           "sourceUrl": "https://www.alehouse.ch/",
-          "observedAt": "2026-11-16T17:12:56.125472+00:00",
+          "observedAt": "2026-12-15T01:47:51.979705+00:00",
           "confidence": "ai",
-          "evidence": "Fried Chicken Ramen Fresh vegetables, miso, homemade chicken broth, slices of crispy fried chicken ... CHF 22.-",
+          "evidence": "Fried Chicken Ramen Fresh vegetables, miso, homemade chicken broth, slices of crispy fried chicken, egg, ramen noodles CHF 22.-",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T01:47:51.979705+00:00"
     },
     {
       "id": "node/268421310",
@@ -2484,21 +2579,21 @@
       "outdoor": false,
       "offers": [
         {
-          "name": "Nudelsuppen Tantanmen · Satay · Szechuan · Shoyu-Miso",
+          "name": "Nudelsuppen",
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://www.tinyfish.ch/menu",
-          "observedAt": "2026-11-16T17:14:45.396825+00:00",
+          "observedAt": "2026-12-15T01:49:46.692352+00:00",
           "confidence": "ai",
-          "evidence": "Nudelsuppen Tantanmen · Satay · Szechuan · Shoyu-Miso CHF 15.50",
+          "evidence": "NUDELSUPPEN ⬥ Nudelsuppen Tantanmen · Satay · Szechuan · Shoyu-Miso CHF 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T01:49:46.692352+00:00"
     },
     {
       "id": "node/9973071742",
@@ -2670,6 +2765,39 @@
       "offers": [],
       "scrapeStatus": "fetch_failed",
       "checkedAt": "2026-11-17T16:41:20.136870+00:00"
+    },
+    {
+      "id": "node/1535560736",
+      "name": "Weisses Rössli",
+      "lat": 47.361886,
+      "lon": 8.5261633,
+      "type": "restaurant",
+      "address": "Bederstrasse 96",
+      "postcode": "8002",
+      "website": "https://www.weisses-roessli.ch/",
+      "openingHours": "Mo-Fr 11:30-14:00, Mo-Sa 18:00-24:00; May-Sep Mo off",
+      "cuisine": [
+        "french",
+        "fine_dining"
+      ],
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Pulpo in Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 25.0,
+          "sourceUrl": "https://www.weisses-roessli.ch/files/weissesroessli/PDF/WR-Mittagsmenue/Mittagsmenu%20KW51.pdf",
+          "observedAt": "2026-12-15T02:00:38.353179+00:00",
+          "confidence": "ai",
+          "evidence": "Pulpo in Ramen 25.00",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T02:00:38.353179+00:00"
     },
     {
       "id": "node/3926932171",
