@@ -180,16 +180,73 @@ def city_lamps():
     return download(f'https://www.stadt-zuerich.ch/geodaten/download/{LAMPS}', {'format': '10009'})['features']
 
 
+# What the table is made of and how it is kept, from its OSM tags. Values are
+# normalised to a few keys; the map translates them.
+MATERIALS = {'concrete': 'concrete', 'reinforced_concrete': 'concrete', 'beton': 'concrete', 'metal': 'metal',
+             'steel': 'metal', 'stainless_steel': 'metal', 'aluminium': 'metal', 'stone': 'stone', 'granite': 'stone',
+             'wood': 'wood', 'plastic': 'plastic', 'composite': 'plastic', 'resin': 'plastic', 'polyester': 'plastic'}
+NETS = {'metal': 'metal', 'steel': 'metal', 'chain': 'chain', 'concrete': 'concrete', 'stone': 'concrete',
+        'plastic': 'plastic', 'fabric': 'fabric', 'textile': 'fabric', 'wire': 'metal', 'mesh': 'metal'}
+CONDITIONS = {'good': 'good', 'fair': 'fair', 'bad': 'bad', 'deficient': 'bad', 'broken': 'bad', 'poor': 'bad'}
+DETAIL_FIELDS = ('material', 'net', 'covered', 'condition', 'checked', 'ground', 'osmNote')
+GROUNDS = {'asphalt': 'asphalt', 'concrete': 'concrete', 'paving_stones': 'paving', 'sett': 'paving',
+           'gravel': 'gravel', 'fine_gravel': 'gravel', 'compacted': 'gravel', 'grass': 'grass', 'ground': 'ground',
+           'dirt': 'ground', 'tartan': 'tartan', 'rubber': 'tartan', 'woodchips': 'ground', 'sand': 'sand'}
+
+
+def table_details(tags):
+    """Material, net, roof, condition and ground of one table, as far as OSM knows."""
+    out = {}
+    material = MATERIALS.get((tags.get('material') or '').lower().split(';')[0])
+    if material:
+        out['material'] = material
+    net = (tags.get('net') or tags.get('table_tennis:net') or '').lower()
+    net_material = (tags.get('net:material') or '').lower()
+    if net == 'no':
+        out['net'] = 'none'
+    elif NETS.get(net_material) or NETS.get(net):
+        out['net'] = NETS.get(net_material) or NETS.get(net)
+    elif net == 'yes':
+        out['net'] = 'yes'
+    if tags.get('covered') == 'yes':
+        out['covered'] = True
+    condition = CONDITIONS.get((tags.get('condition') or '').lower())
+    if condition:
+        out['condition'] = condition
+    checked = tags.get('check_date') or tags.get('survey:date')
+    if checked and re.match(r'^\d{4}(-\d{2}){0,2}$', checked):
+        out['checked'] = checked
+    ground = GROUNDS.get((tags.get('surface') or '').lower())
+    if ground:
+        out['ground'] = ground
+    note = (tags.get('description:de') or tags.get('description') or '').strip()
+    if note:
+        out['osmNote'] = note[:200]
+    return out
+
+
 def add_light(rows, lighting, lamps):
-    """Light for existing map entries; table tags come from the OSM objects in `lighting`."""
+    """Light and table details for existing map entries; table tags come from the OSM objects in `lighting`."""
     light = Light(lighting, lamps)
     tags = {osm_id(o): o.get('tags', {}) for o in lighting}
     for row in rows:
-        for field in ('light', 'lightBy', 'lamp', 'lamps', 'lightArea'):
+        for field in ('light', 'lightBy', 'lamp', 'lamps', 'lightArea') + DETAIL_FIELDS:
             row.pop(field, None)
+        own = tags.get(row['id'], {})
+        row.update(table_details(own))
         if not row.get('approximate'):
-            row.update(light.at(Point(row['lon'], row['lat']), tags.get(row['id'], {})))
+            row.update(light.at(Point(row['lon'], row['lat']), own))
     return rows
+
+
+def tag_census(lighting):
+    """Which detail tags the tables carry at all: shows what OSM knows and what is missing."""
+    tables = [o for o in lighting if o.get('tags', {}).get('sport', '').find('table_tennis') >= 0
+              or o.get('tags', {}).get('leisure') == 'table_tennis_table']
+    keys = Counter(k for o in tables for k in o['tags']
+                   if k.split(':')[0] in ('material', 'net', 'covered', 'condition', 'check_date', 'surface',
+                                          'description', 'colour', 'lit', 'table_tennis', 'survey'))
+    return len(tables), dict(keys.most_common())
 
 
 def lv95_to_wgs84(e, n):
@@ -429,6 +486,7 @@ def collect(tables, contexts, restrictions, streets, schools, playgrounds, distr
                        evidence=SCHOOL_REVIEW['schools']['vo041']['communitySource'])
         if tags.get('capacity', '').isdigit() and int(tags['capacity']) > 1:
             row['tables'] = int(tags['capacity'])
+        row.update(table_details(tags))
         row.update(light.at(p, tags))
         for a in grounds:
             if a['tags'].get('leisure') in ('playground', 'park', 'garden'):
@@ -526,8 +584,8 @@ def save(path, data, indent=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--reuse-downloads', action='store_true', help='Reprocess the same complete local snapshot')
-    parser.add_argument('--light-only', action='store_true',
-                        help='Only refresh the evening light of the entries already on the map')
+    parser.add_argument('--light-only', '--details-only', dest='light_only', action='store_true',
+                        help='Only refresh evening light and table details (material, net, …) of the entries on the map')
     args = parser.parse_args()
     if args.light_only:
         path = ROOT / 'public/data/pingpong.json'
@@ -540,7 +598,9 @@ def main():
             lamps = []
         if lamps and len(lamps) < 1000:
             raise ValueError(f'Only {len(lamps)} lamps from the city; preserving the existing map')
-        add_light(data['records'], overpass(LIGHTING)['elements'], lamps)
+        lighting = overpass(LIGHTING)['elements']
+        add_light(data['records'], lighting, lamps)
+        print('OSM detail tags on', *tag_census(lighting))
         data['lightSources'] = ['osm', 'city'] if lamps else ['osm']
         city, credit = 'Stadt Zürich, CC0', 'Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0'
         data['license'] = data['license'].replace(*((city, credit) if lamps else (credit, city)))

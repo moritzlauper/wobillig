@@ -82,3 +82,12 @@ def test_the_lamps_that_matter_are_stored_nearest_first():
     assert r['lamp'] == 6 and len(r['lamps']) == pp.LAMPS_SHOWN
     east = [round((lon - TABLE.x) * 75400) for _, lon in r['lamps']]
     assert east == [6, 14, 18, 25]  # 40 m is too far, the fifth within 30 m is left out
+
+
+def test_table_details_are_normalised():
+    d = pp.table_details({'material': 'concrete', 'net:material': 'metal', 'covered': 'yes', 'condition': 'deficient',
+                          'check_date': '2025-06-01', 'surface': 'paving_stones', 'description': 'Netz etwas locker'})
+    assert d == {'material': 'concrete', 'net': 'metal', 'covered': True, 'condition': 'bad', 'checked': '2025-06-01',
+                 'ground': 'paving', 'osmNote': 'Netz etwas locker'}
+    assert pp.table_details({'net': 'no', 'material': 'weird'}) == {'net': 'none'}
+    assert pp.table_details({'check_date': 'last summer'}) == {}

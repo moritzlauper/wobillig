@@ -19,7 +19,9 @@ type Entry = { id: string; name: string; street?: string; lat: number; lon: numb
   note?: string; until?: string; accessArea?: string; municipalSite?: string; noNet?: boolean; approximate?: boolean; aerial?: string; tables?: number;
   schoolNote?: string; sharedSchools?: Record<string, string>; surveyId?: string; aerialYear?: string;
   // Evening light: «lit» enough to play, «some» a lamp or lit path close by (see scripts/pingpong-zuerich.py).
-  light?: 'lit' | 'some'; lightBy?: 'table' | 'area' | 'lamp' | 'path'; lamp?: number; lamps?: [number, number][]; lightArea?: string };
+  light?: 'lit' | 'some'; lightBy?: 'table' | 'area' | 'lamp' | 'path'; lamp?: number; lamps?: [number, number][]; lightArea?: string;
+  // From the table's OSM tags (scripts/pingpong-zuerich.py, table_details).
+  material?: string; net?: string; covered?: boolean; condition?: 'good' | 'fair' | 'bad'; checked?: string; ground?: string; osmNote?: string };
 // Lamps are drawn from this zoom on, where a few metres can be told apart.
 const LAMP_ZOOM = 17;
 
@@ -81,6 +83,8 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     <p>«Öffentlich» bezeichnet einen erfassten öffentlichen Zugang am Tisch oder auf der Anlage. Auf Schularealen gelten Schulbetrieb und örtlicher Aushang. Bei «Ungeklärt» fehlt ein Beleg für den öffentlichen Zugang. Bekannte private, kostenpflichtige und Hallenangebote werden ausgefiltert.</p>
     <h3>Licht am Abend</h3>
     <p>«Gut beleuchtet» heisst: Der Tisch, sein Platz oder Spielplatz ist in OpenStreetMap als beleuchtet erfasst, oder eine Lampe steht höchstens 12 Meter entfernt. «Etwas Licht» heisst: eine Lampe in höchstens 30 Metern oder ein beleuchteter Weg direkt daneben. <span id="pingpong-light-sources"></span> Ob die Lampen die ganze Nacht brennen, ist nicht erfasst.</p>
+    <h3>Material, Netz und Zustand</h3>
+    <p>Diese Angaben stammen aus den Merkmalen des Tisches in OpenStreetMap, soweit jemand sie erfasst hat. Fehlen sie, sind sie unbekannt. Ergänzen lassen sie sich direkt in OpenStreetMap oder über einen Hinweis unten.</p>
     <h3>Wie finden wir weitere Tische?</h3>
     <p>Wir gleichen OpenStreetMap mit den Gerätelisten der Stadt und den Umrissen der Schulareale ab. Offene Schulstandorte prüfen wir anhand von Schulwebseiten und Luftbildern. Ein Luftbild kann die Lage zeigen. Für die Zugangsregeln braucht es einen eigenen Beleg.</p>
     <details id="pingpong-school-review"><summary></summary><ul></ul></details>
@@ -100,6 +104,15 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   const osmUrl = (id: string) => 'https://www.openstreetmap.org/' + id;
   const link = (url: string, label: string) => `<a href="${e(url)}" target="_blank" rel="noopener">${label}</a>`;
   const dateFormat = (day: string) => day.split('-').reverse().join('.');
+  const MATERIAL: Record<string, string> = { concrete: 'Betontisch', metal: 'Metalltisch', stone: 'Steintisch', wood: 'Holztisch', plastic: 'Kunststofftisch' };
+  const NET: Record<string, string> = { metal: 'Metallnetz', chain: 'Kettennetz', concrete: 'festes Netz aus Beton', plastic: 'Kunststoffnetz', fabric: 'Stoffnetz', yes: 'mit Netz', none: 'ohne Netz' };
+  const CONDITION: Record<string, string> = { good: 'Zustand gut', fair: 'Zustand mittel', bad: 'Zustand schlecht' };
+  const GROUND: Record<string, string> = { asphalt: 'auf Asphalt', concrete: 'auf Beton', paving: 'auf Pflastersteinen', gravel: 'auf Kies', grass: 'auf Rasen', ground: 'auf Naturboden', tartan: 'auf Kunststoffbelag', sand: 'auf Sand' };
+  function tableText(r: Entry) {
+    const parts = [r.material && MATERIAL[r.material], r.net && NET[r.net], r.covered ? 'überdacht' : '', r.ground && GROUND[r.ground],
+      r.condition && CONDITION[r.condition] + (r.checked ? ` (geprüft ${r.checked.slice(0, 4)})` : '')].filter(Boolean);
+    return parts.length ? parts.join(' · ') : '';
+  }
   const lightShort = (r: Entry) => r.light === 'lit' ? t('Beleuchtet') : r.light === 'some' ? t('Etwas Licht') : '';
   function lightText(r: Entry) {
     if (!r.light) return r.approximate ? '' : 'Licht am Abend: keine Lampe in 30 Metern erfasst.';
@@ -184,6 +197,8 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
       <p>${e(hint)} ${r.free && !r.until ? 'Kostenlose Nutzung erfasst.' : ''}</p>
       ${r.hours ? `<p>Erfasste Zeiten<br><b>${e(r.hours)}</b></p>` : ''}
       ${r.noNet ? '<p>In der Quelle als Tisch ohne Netz erfasst.</p>' : ''}
+      ${tableText(r) ? `<p class="pingpong-table">${e(tableText(r))}</p>` : ''}
+      ${r.osmNote ? `<p>«${e(r.osmNote)}»</p>` : ''}
       ${lightText(r) ? `<p class="pingpong-light">${e(lightText(r))}</p>` : ''}
       <p>${r.approximate ? 'Ungefähre Lage der Anlage. Die genaue Tischposition ist offen.' : r.tables ? `${r.tables} Tische an dieser Position.` : e(siblings.get(r.id) || 'Kartierte Tischposition')}${r.aerial ? ' · Im Luftbild lokalisiert' : ''}</p>
       <p>${link(route, 'Fussweg planen')} · <a href="${e(permalink.href)}">Direktlink</a></p>
