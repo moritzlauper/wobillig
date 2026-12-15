@@ -1,10 +1,15 @@
 name: Pingpong Zürich
 
-# Liest die Pingpongtische neu ein (scripts/pingpong-zuerich.py) und committet
-# den Bestand auf denselben Branch. Auf main nur von Hand, damit der Diff der
+# Ergänzt das Licht am Abend (scripts/pingpong-zuerich.py --light-only) oder liest
+# auf Wunsch alle Tische neu ein und committet den Bestand auf denselben Branch. Auf main nur von Hand, damit der Diff der
 # Einträge vorher geprüft werden kann (siehe pingpong/README.md).
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Alle Tische neu einlesen (sonst nur das Licht der bestehenden Einträge)
+        type: boolean
+        default: false
   push:
     branches-ignore: [main]
     paths:
@@ -30,7 +35,7 @@ jobs:
       - name: Tische, Zugang und Licht einlesen
         run: |
           set -o pipefail
-          if ! python scripts/pingpong-zuerich.py 2>&1 | tee import.log; then
+          if ! python scripts/pingpong-zuerich.py ${{ inputs.full && ' ' || '--light-only' }} 2>&1 | tee import.log; then
             # Visible in the run's annotations, also without access to the full log.
             echo "::error title=Pingpong-Import::$(tail -n 8 import.log | tr '\n' ' ' | cut -c1-900)"
             exit 1

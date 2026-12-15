@@ -56,3 +56,19 @@ def test_osm_lamps_lit_pitch_and_lit_path():
 def test_a_lit_park_alone_is_not_enough():
     park = square(4, 200, leisure='park', lit='yes')
     assert pp.Light([park], []).at(TABLE, {}) == {}
+
+
+def test_add_light_keeps_entries_and_skips_approximate_ones():
+    x, y = offset(9)
+    lighting = [{'type': 'node', 'id': 7, 'lon': TABLE.x, 'lat': TABLE.y, 'tags': {'sport': 'table_tennis', 'lit': 'no'}},
+                {'type': 'node', 'id': 8, 'lon': x, 'lat': y, 'tags': {'highway': 'street_lamp'}}]
+    rows = [{'id': 'node/7', 'lat': TABLE.y, 'lon': TABLE.x, 'name': 'A', 'light': 'lit', 'lightBy': 'table'},
+            {'id': 'city/sp1', 'lat': TABLE.y, 'lon': TABLE.x, 'name': 'B', 'approximate': True, 'light': 'lit'}]
+    pp.add_light(rows, lighting, [])
+    assert rows[0] == {'id': 'node/7', 'lat': TABLE.y, 'lon': TABLE.x, 'name': 'A', 'light': 'some', 'lightBy': 'lamp', 'lamp': 9}
+    assert 'light' not in rows[1]
+
+
+def test_lv95_lamps_are_converted():
+    lon, lat = pp.lv95_to_wgs84(2683250, 1247950)  # Zürich HB, about
+    assert abs(lon - 8.540) < 0.002 and abs(lat - 47.378) < 0.002

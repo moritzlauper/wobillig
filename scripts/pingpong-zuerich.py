@@ -165,6 +165,40 @@ def wfs(service, layer=None):
                                         typeName=layer, outputFormat='application/json', srsName='EPSG:4326'))
 
 
+LAMPS = 'Oeffentliche_Beleuchtung_der_Stadt_Zuerich'
+LIGHTING = (TABLES + '->.t;(.t;way(around.t:60)["lit"];rel(around.t:60)["lit"];'
+            'node(around.t:60)["highway"="street_lamp"];node(around.t:60)["man_made"="street_lamp"];);out geom;')
+
+
+def city_lamps():
+    """Public lighting register of the city (ewz). The WFS first, then the plain download."""
+    try:
+        return wfs(LAMPS)['features']
+    except (ValueError, StopIteration, requests.RequestException) as error:
+        print(f'{LAMPS} WFS: {error}')
+    return download(f'https://www.stadt-zuerich.ch/geodaten/download/{LAMPS}', {'format': '10009'})['features']
+
+
+def add_light(rows, lighting, lamps):
+    """Light for existing map entries; table tags come from the OSM objects in `lighting`."""
+    light = Light(lighting, lamps)
+    tags = {osm_id(o): o.get('tags', {}) for o in lighting}
+    for row in rows:
+        for field in ('light', 'lightBy', 'lamp', 'lightArea'):
+            row.pop(field, None)
+        if not row.get('approximate'):
+            row.update(light.at(Point(row['lon'], row['lat']), tags.get(row['id'], {})))
+    return rows
+
+
+def lv95_to_wgs84(e, n):
+    """Swiss LV95 to WGS84 (swisstopo approximation, about a metre), for downloads without EPSG:4326."""
+    y, x = (e - 2600000) / 1e6, (n - 1200000) / 1e6
+    lon = 2.6779094 + 4.728982 * y + 0.791484 * y * x + 0.1306 * y * x * x - 0.0436 * y ** 3
+    lat = 16.9023892 + 3.238272 * x - 0.270978 * y * y - 0.002528 * x * x - 0.0447 * y * y * x - 0.0140 * x ** 3
+    return lon * 100 / 36, lat * 100 / 36
+
+
 def lit(tags):
     value = (tags.get('lit') or '').lower()
     return value in LIT_VALUES or bool(re.match(r'^(mo|tu|we|th|fr|sa|su|\d{1,2}:\d{2})', value))
@@ -188,7 +222,7 @@ class Light:
             g = shape(f['geometry'])
             if not g.is_empty:
                 c = g.centroid
-                points.append((c.x, c.y))
+                points.append(lv95_to_wgs84(c.x, c.y) if c.x > 1000 else (c.x, c.y))
         self.lamp_tree = STRtree([Point(x * 75400, y * 111180) for x, y in points]) if points else None
 
     def at(self, p, tags):
@@ -481,7 +515,22 @@ def save(path, data, indent=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--reuse-downloads', action='store_true', help='Reprocess the same complete local snapshot')
+    parser.add_argument('--light-only', action='store_true',
+                        help='Only refresh the evening light of the entries already on the map')
     args = parser.parse_args()
+    if args.light_only:
+        path = ROOT / 'public/data/pingpong.json'
+        data = json.loads(path.read_text())
+        lamps = city_lamps()
+        if len(lamps) < 1000:
+            raise ValueError(f'Only {len(lamps)} lamps from the city; preserving the existing map')
+        add_light(data['records'], overpass(LIGHTING)['elements'], lamps)
+        if 'Beleuchtung' not in data['license']:
+            data['license'] = data['license'].replace('Stadt Zürich, CC0', 'Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0')
+        save(path, data)
+        print(len(data['records']), 'map entries', Counter(r.get('light', 'dark') for r in data['records']),
+              Counter(r.get('lightBy') for r in data['records'] if r.get('light')), len(lamps), 'city lamps')
+        return
     cache = ROOT / 'scraper/cache/pingpong'
     cache.mkdir(parents=True, exist_ok=True)
     bundle = cache / 'sources.json'
@@ -501,9 +550,8 @@ def main():
         raw = {'date': date.today().isoformat(), 'tables': overpass(TABLES + ';out geom;')['elements'],
                'contexts': overpass(contexts)['elements'], 'restrictions': overpass(TABLES + '->.t;' + restriction_query)['elements'],
                'streets': overpass(TABLES + '->.t;way(around.t:125)["highway"]["name"];out geom;')['elements'],
-               'lighting': overpass(TABLES + '->.t;(way(around.t:60)["lit"];rel(around.t:60)["lit"];'
-                                    'node(around.t:60)["highway"="street_lamp"];node(around.t:60)["man_made"="street_lamp"];);out geom;')['elements'],
-               'lamps': wfs('Oeffentliche_Beleuchtung_der_Stadt_Zuerich')['features'],
+               'lighting': overpass(LIGHTING)['elements'],
+               'lamps': city_lamps(),
                'schools': wfs('Schulanlagen', 'poi_volksschule_view')['features'],
                'playgrounds': wfs('POI_oeffentliche_Spielplaetze', 'poi_spielplatz_view')['features']}
         save(bundle, raw)
