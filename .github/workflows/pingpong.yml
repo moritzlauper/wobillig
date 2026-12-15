@@ -1,0 +1,39 @@
+name: Pingpong Zürich
+
+# Liest die Pingpongtische neu ein (scripts/pingpong-zuerich.py) und committet
+# den Bestand auf denselben Branch. Auf main nur von Hand, damit der Diff der
+# Einträge vorher geprüft werden kann (siehe pingpong/README.md).
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "scripts/pingpong-zuerich.py"
+      - ".github/workflows/pingpong.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pingpong-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  einlesen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/pingpong-requirements.txt
+      - name: Tische, Zugang und Licht einlesen
+        run: python scripts/pingpong-zuerich.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Bestand committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/pingpong.json pingpong/schulpruefung.json
+          git diff --cached --quiet && exit 0
+          git commit -m "data: Pingpongtische neu eingelesen"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

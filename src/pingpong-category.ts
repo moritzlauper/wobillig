@@ -17,7 +17,9 @@ type Access = 'public' | 'school' | 'unknown';
 type Entry = { id: string; name: string; street?: string; lat: number; lon: number; district: number; access: Access;
   parcel?: string; area?: string; school?: string; playground?: string; evidence?: string; free?: boolean; hours?: string;
   note?: string; until?: string; accessArea?: string; municipalSite?: string; noNet?: boolean; approximate?: boolean; aerial?: string; tables?: number;
-  schoolNote?: string; sharedSchools?: Record<string, string>; surveyId?: string; aerialYear?: string };
+  schoolNote?: string; sharedSchools?: Record<string, string>; surveyId?: string; aerialYear?: string;
+  // Evening light: «lit» enough to play, «some» a lamp or lit path close by (see scripts/pingpong-zuerich.py).
+  light?: 'lit' | 'some'; lightBy?: 'table' | 'area' | 'lamp' | 'path'; lamp?: number; lightArea?: string };
 
 export function isPingpongPath(path: string, base = '/') {
   const relative = path.startsWith(base) ? path.slice(base.length) : path;
@@ -49,6 +51,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   controls.id = 'pingpong-controls'; controls.className = 'pingpong-controls'; controls.hidden = true;
   controls.innerHTML = `<input id="pingpong-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t('Schule, Park, Strasse')}" aria-label="${t('Schule, Anlage oder Strasse suchen')}">
     <select id="pingpong-access" aria-label="${t('Zugang')}"><option value="">${t('Alle Zugänge')}</option><option value="public">${labels.public}</option><option value="school">${labels.school}</option><option value="unknown">${t('Ungeklärt')}</option><option value="free">${t('Gratis belegt')}</option></select>
+    <select id="pingpong-light" aria-label="${t('Licht am Abend')}"><option value="">${t('Licht egal')}</option><option value="some">${t('Mit Licht am Abend')}</option><option value="lit">${t('Gut beleuchtet')}</option></select>
     <select id="pingpong-district" aria-label="${t('Stadtkreis')}"><option value="">${t('Ganze Stadt')}</option>${Array.from({ length: 12 }, (_, k) => `<option value="${k + 1}">${e(t('Kreis {number}', { number: k + 1 }))}</option>`).join('')}</select>`;
   toolbar.append(controls);
 
@@ -73,16 +76,19 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     <p>Ein Punkt zeigt eine kartierte Tischposition. Wo die Stadt nur den Spielplatz nennt, zeigt der Punkt die ungefähre Lage der Anlage. Zahlen auf der Karte fassen Einträge beim Herauszoomen zusammen.</p>
     <h3>Wer darf spielen?</h3>
     <p>«Öffentlich» bezeichnet einen erfassten öffentlichen Zugang am Tisch oder auf der Anlage. Auf Schularealen gelten Schulbetrieb und örtlicher Aushang. Bei «Ungeklärt» fehlt ein Beleg für den öffentlichen Zugang. Bekannte private, kostenpflichtige und Hallenangebote werden ausgefiltert.</p>
+    <h3>Licht am Abend</h3>
+    <p>«Gut beleuchtet» heisst: Der Tisch, sein Platz oder Spielplatz ist in OpenStreetMap als beleuchtet erfasst, oder eine Lampe steht höchstens 12 Meter entfernt. «Etwas Licht» heisst: eine Lampe in höchstens 30 Metern oder ein beleuchteter Weg direkt daneben. Für Lampen nutzen wir das Verzeichnis der öffentlichen Beleuchtung der Stadt Zürich und Lampen in OpenStreetMap. Beleuchtung auf Schularealen fehlt dort oft. Ob die Lampen die ganze Nacht brennen, ist nicht erfasst.</p>
     <h3>Wie finden wir weitere Tische?</h3>
     <p>Wir gleichen OpenStreetMap mit den Gerätelisten der Stadt und den Umrissen der Schulareale ab. Offene Schulstandorte prüfen wir anhand von Schulwebseiten und Luftbildern. Ein Luftbild kann die Lage zeigen. Für die Zugangsregeln braucht es einen eigenen Beleg.</p>
     <details id="pingpong-school-review"><summary></summary><ul></ul></details>
-    <p><a href="https://data.stadt-zuerich.ch/dataset/geo_poi_oeffentliche_spielplaetze">Spielplatzkataster</a> · <a href="https://data.stadt-zuerich.ch/dataset/geo_schulanlagen">Schulverzeichnis</a> · <a href="https://www.stadt-zuerich.ch/spielplaetze.html">Nutzung von Schulanlagen</a> · <a href="https://data.stadt-zuerich.ch/dataset/ktzh_orthofoto_sommer_rgb_infrarot_2026__ogd_">Orthofoto Sommer 2026, Kanton Zürich (CC0)</a></p>
+    <p><a href="https://data.stadt-zuerich.ch/dataset/geo_poi_oeffentliche_spielplaetze">Spielplatzkataster</a> · <a href="https://data.stadt-zuerich.ch/dataset/geo_oeffentliche_beleuchtung_der_stadt_zuerich">Öffentliche Beleuchtung</a> · <a href="https://data.stadt-zuerich.ch/dataset/geo_schulanlagen">Schulverzeichnis</a> · <a href="https://www.stadt-zuerich.ch/spielplaetze.html">Nutzung von Schulanlagen</a> · <a href="https://data.stadt-zuerich.ch/dataset/ktzh_orthofoto_sommer_rgb_infrarot_2026__ogd_">Orthofoto Sommer 2026, Kanton Zürich (CC0)</a></p>
     <p>Standortdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende (ODbL)</a>, Stadt Zürich (CC0). <a href="${import.meta.env.BASE_URL}data/pingpong.json" download>Datensatz herunterladen</a></p>
     <p>Fehlt ein Tisch? <a id="pingpong-report" href="https://www.openstreetmap.org/note/new#map=13/47.377/8.54" target="_blank" rel="noopener">Hinweis auf OpenStreetMap setzen</a></p>`;
   document.body.append(sourcesDialog);
 
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const query = el<HTMLInputElement>('pingpong-search'), access = el<HTMLSelectElement>('pingpong-access'), district = el<HTMLSelectElement>('pingpong-district');
+  const lightFilter = el<HTMLSelectElement>('pingpong-light');
   const list = el('pingpong-results'), locate = el<HTMLButtonElement>('pingpong-locate');
   const position = (r: Entry): [number, number] => [r.lat, r.lon];
   const status = (r: Entry) => `<span class="pingpong-status ${r.access}">${e(r.until ? t('Saisonal öffentlich') : labels[r.access])}</span>`;
@@ -91,6 +97,16 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   const osmUrl = (id: string) => 'https://www.openstreetmap.org/' + id;
   const link = (url: string, label: string) => `<a href="${e(url)}" target="_blank" rel="noopener">${label}</a>`;
   const dateFormat = (day: string) => day.split('-').reverse().join('.');
+  const lightShort = (r: Entry) => r.light === 'lit' ? t('Beleuchtet') : r.light === 'some' ? t('Etwas Licht') : '';
+  function lightText(r: Entry) {
+    if (!r.light) return r.approximate ? '' : 'Licht am Abend: keine Lampe in 30 Metern erfasst.';
+    const lamp = r.lamp !== undefined ? `Lampe in ${r.lamp} m` : '';
+    const how = r.lightBy === 'table' ? 'Der Tisch ist als beleuchtet erfasst'
+      : r.lightBy === 'area' ? 'Platz bzw. Spielplatz als beleuchtet erfasst'
+      : r.lightBy === 'path' ? 'Beleuchteter Weg direkt daneben' : lamp;
+    const extra = r.lightBy === 'area' && lamp ? `, ${lamp}` : '';
+    return `${r.light === 'lit' ? 'Am Abend beleuchtet' : 'Am Abend etwas Licht'}: ${how}${extra}.`;
+  }
   function distanceLabel(r: Entry) {
     const km = distances.get(r);
     if (km === undefined) return '';
@@ -140,6 +156,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     if (r.school) sources.push(link('https://www.stadt-zuerich.ch/stadtplan?poi=' + r.school, 'Schulverzeichnis'));
     if (r.parcel) sources.push(link('https://data.stadt-zuerich.ch/dataset/geo_liegenschafteninventar_ogd', 'Grundstück ' + e(r.parcel)));
     if (r.area) sources.push(link(osmUrl(r.area), 'Areal'));
+    if (r.lightArea && r.lightArea !== r.area) sources.push(link(osmUrl(r.lightArea), 'Beleuchtung'));
     if (r.evidence) sources.push(link(r.evidence, r.sharedSchools ? 'Gemeinsames Schulareal' : 'Standortbeleg'));
     if (r.aerial) sources.push(link(r.aerial.startsWith('/') ? import.meta.env.BASE_URL + r.aerial.slice(1) : r.aerial,
       'Orthofoto Kanton Zürich ' + e(r.aerialYear || '2024/25')));
@@ -154,6 +171,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
       <p>${e(hint)} ${r.free && !r.until ? 'Kostenlose Nutzung erfasst.' : ''}</p>
       ${r.hours ? `<p>Erfasste Zeiten<br><b>${e(r.hours)}</b></p>` : ''}
       ${r.noNet ? '<p>In der Quelle als Tisch ohne Netz erfasst.</p>' : ''}
+      ${lightText(r) ? `<p class="pingpong-light">${e(lightText(r))}</p>` : ''}
       <p>${r.approximate ? 'Ungefähre Lage der Anlage. Die genaue Tischposition ist offen.' : r.tables ? `${r.tables} Tische an dieser Position.` : e(siblings.get(r.id) || 'Kartierte Tischposition')}${r.aerial ? ' · Im Luftbild lokalisiert' : ''}</p>
       <p>${link(route, 'Fussweg planen')} · <a href="${e(permalink.href)}">Direktlink</a></p>
       <footer><small>Quellen · ${sources.join(' · ')}</small></footer></article>`;
@@ -200,7 +218,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     const rows = filtered.slice(0, limit).map(r => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'venue pingpong-row';
-      const detail = [distanceLabel(r), sharedGrounds(r), place(r), r.approximate ? t('Lage ungefähr') : siblings.get(r.id)].filter(Boolean).join(' · ');
+      const detail = [distanceLabel(r), sharedGrounds(r), place(r), lightShort(r), r.approximate ? t('Lage ungefähr') : siblings.get(r.id)].filter(Boolean).join(' · ');
       button.innerHTML = `<span class="pingpong-row-text"><strong>${e(r.name)}</strong><small>${e(detail)}</small></span>${status(r)}`;
       button.onclick = () => showDetails(r, true);
       return button;
@@ -221,7 +239,9 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   function render() {
     const terms = normalizeSearch(query.value).split(' ').filter(Boolean);
     filtered = entries.filter(r => (!district.value || r.district === Number(district.value)) &&
-      (!access.value || (access.value === 'free' ? r.free : r.access === access.value)) && terms.every(term => searchIndex.get(r.id)!.includes(term)));
+      (!access.value || (access.value === 'free' ? r.free : r.access === access.value)) &&
+      (!lightFilter.value || r.light === 'lit' || (lightFilter.value === 'some' && r.light === 'some')) &&
+      terms.every(term => searchIndex.get(r.id)!.includes(term)));
     if (userPosition) filtered.sort((a, b) => distances.get(a)! - distances.get(b)!);
     limit = PAGE; list.scrollTop = 0; map?.closePopup();
     const count = filtered.length === 1 ? t('1 Tisch') : t('{count} Tische', { count: filtered.length });
@@ -229,7 +249,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     renderList(); drawMarkers();
     if (el('pingpong-canvas').offsetWidth) fitResults(); else fitPending = true;
   }
-  query.oninput = render; district.onchange = render; access.onchange = render;
+  query.oninput = render; district.onchange = render; access.onchange = render; lightFilter.onchange = render;
 
   locate.onclick = () => {
     if (userPosition) {

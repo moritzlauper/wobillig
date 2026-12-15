@@ -1,6 +1,7 @@
 """Rebuild the map and the school review queue from public evidence. See pingpong/README.md."""
 import argparse
 from collections import Counter, defaultdict
+import xml.etree.ElementTree as ET
 from datetime import date
 import json
 import os
@@ -64,6 +65,14 @@ PAID_BATHS = {'way/37380208', 'way/38806268'}
 # City operator confirms free winter park access. Limit the exception to the
 # mapped tables in that bath and the announced season; review next winter.
 BATH_URL = 'https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/sport-und-badeanlagen/sommerbaeder/'
+# Light in the evening. «lit»: the table, its pitch or its playground is lit, or a
+# lamp stands right next to it. «some»: a lamp or a lit path close enough to see
+# the ball, if dimly. Lamps from the city's public lighting register and OSM.
+LIT_VALUES = {'yes', '24/7', 'automatic', 'interval', 'limited', 'sunset-sunrise', 'dusk-dawn'}
+LAMP_LIT, LAMP_SOME, PATH_SOME = 12, 30, 12
+SMALL_AREA = {'pitch', 'playground', 'sports_centre', 'track', 'fitness_station'}
+# Lights for shipping do not light anything on land.
+NOT_ON_LAND = re.compile(r'schiff', re.I)
 WINTER = {
     'way/11987164': ('allenmoos', {'node/6666602686', 'node/6666602687'}, '2027-04-04',
                      'Im Winterpark gratis. November bis Februar 9–17 Uhr, März und April 9–18 Uhr.'),
@@ -142,9 +151,69 @@ def overpass(query):
     raise RuntimeError('No complete Overpass response')
 
 
-def wfs(service, layer):
+def wfs(service, layer=None):
+    if layer is None:  # the service's only feature type
+        response = requests.get(WFS + service, params=dict(service='WFS', version='1.1.0', request='GetCapabilities'),
+                                timeout=150, headers={'User-Agent': 'wobillig/1.0 (+https://wobillig.ch/pingpong)'})
+        response.raise_for_status()
+        types = [t for t in ET.fromstring(response.content).iter() if t.tag.split('}')[-1] == 'FeatureType']
+        names = [c.text for t in types for c in t if c.tag.split('}')[-1] == 'Name' and c.text]
+        if not names:
+            raise ValueError(f'No feature type in {service}')
+        layer = names[0]
     return download(WFS + service, dict(service='WFS', version='1.0.0', request='GetFeature',
                                         typeName=layer, outputFormat='application/json', srsName='EPSG:4326'))
+
+
+def lit(tags):
+    value = (tags.get('lit') or '').lower()
+    return value in LIT_VALUES or bool(re.match(r'^(mo|tu|we|th|fr|sa|su|\d{1,2}:\d{2})', value))
+
+
+class Light:
+    """How much light a table gets in the evening, from OSM tags and lamp positions."""
+
+    def __init__(self, lighting, lamps):
+        self.areas = Areas([o for o in lighting if o['type'] != 'node' and lit(o['tags'])
+                            and not o['tags'].get('highway')])
+        paths = [o for o in lighting if o['type'] == 'way' and o['tags'].get('highway') and lit(o['tags'])
+                 and len(o.get('geometry', [])) >= 2]
+        self.path_tree = STRtree([LineString([(x * 75400, y * 111180) for x, y in coords(o['geometry'])]) for o in paths]) if paths else None
+        points = [(o['lon'], o['lat']) for o in lighting if o['type'] == 'node'
+                  and 'street_lamp' in (o['tags'].get('highway'), o['tags'].get('man_made'))]
+        for f in lamps:
+            props = f.get('properties') or {}
+            if any(NOT_ON_LAND.search(str(v)) for v in props.values()):
+                continue
+            g = shape(f['geometry'])
+            if not g.is_empty:
+                c = g.centroid
+                points.append((c.x, c.y))
+        self.lamp_tree = STRtree([Point(x * 75400, y * 111180) for x, y in points]) if points else None
+
+    def at(self, p, tags):
+        own = (tags.get('lit') or '').lower()
+        if lit(tags):
+            return {'light': 'lit', 'lightBy': 'table'}
+        metric = Point(p.x * 75400, p.y * 111180)
+        lamp = None
+        if self.lamp_tree is not None:
+            _, metres = self.lamp_tree.query_nearest(metric, all_matches=False, return_distance=True)
+            lamp = round(float(metres[0])) if len(metres) else None
+        area = next((a for a in self.areas.at(p)), None)
+        small = area is not None and (area['tags'].get('leisure') in SMALL_AREA or area['tags'].get('sport'))
+        if small:
+            return {'light': 'lit', 'lightBy': 'area', 'lightArea': osm_id(area), **({'lamp': lamp} if lamp is not None and lamp <= LAMP_SOME else {})}
+        if lamp is not None and lamp <= LAMP_LIT and own != 'no':
+            return {'light': 'lit', 'lightBy': 'lamp', 'lamp': lamp}
+        if lamp is not None and lamp <= LAMP_SOME:
+            return {'light': 'some', 'lightBy': 'lamp', 'lamp': lamp}
+        if self.path_tree is not None:
+            _, metres = self.path_tree.query_nearest(metric, all_matches=False, return_distance=True)
+            if len(metres) and metres[0] <= PATH_SOME:
+                return {'light': 'some', 'lightBy': 'path'}
+        # A whole park or school ground tagged lit usually means its paths: not counted on its own.
+        return {}
 
 
 class Areas:
@@ -162,8 +231,9 @@ class Areas:
         return [self.items[i] for i in sorted(hits, key=lambda i: self.tree.geometries[i].area)]
 
 
-def collect(tables, contexts, restrictions, streets, schools, playgrounds, districts):
+def collect(tables, contexts, restrictions, streets, schools, playgrounds, districts, lighting=(), lamps=()):
     areas = Areas({osm_id(o): o for o in restrictions + contexts}.values())
+    light = Light(lighting, lamps)
     boundaries = [(shape(d['geometry']), d['properties']['number']) for d in districts]
     roads = [o for o in streets if o['tags'].get('name') and len(o.get('geometry', [])) >= 2]
     # Scale longitude to obtain the nearest street in metres, including long street segments.
@@ -314,6 +384,7 @@ def collect(tables, contexts, restrictions, streets, schools, playgrounds, distr
                        evidence=SCHOOL_REVIEW['schools']['vo041']['communitySource'])
         if tags.get('capacity', '').isdigit() and int(tags['capacity']) > 1:
             row['tables'] = int(tags['capacity'])
+        row.update(light.at(p, tags))
         for a in grounds:
             if a['tags'].get('leisure') in ('playground', 'park', 'garden'):
                 on_grounds.setdefault(osm_id(a), set()).add(key)
@@ -344,6 +415,7 @@ def collect(tables, contexts, restrictions, streets, schools, playgrounds, distr
             row = base(key, p, n, props['name'], 'public')
             if poi in AERIAL:
                 row['aerial'] = aerial_url(p, 18)
+                row.update(light.at(p, {}))
             else:
                 row['approximate'] = True
             if restrictions_here:
@@ -429,6 +501,9 @@ def main():
         raw = {'date': date.today().isoformat(), 'tables': overpass(TABLES + ';out geom;')['elements'],
                'contexts': overpass(contexts)['elements'], 'restrictions': overpass(TABLES + '->.t;' + restriction_query)['elements'],
                'streets': overpass(TABLES + '->.t;way(around.t:125)["highway"]["name"];out geom;')['elements'],
+               'lighting': overpass(TABLES + '->.t;(way(around.t:60)["lit"];rel(around.t:60)["lit"];'
+                                    'node(around.t:60)["highway"="street_lamp"];node(around.t:60)["man_made"="street_lamp"];);out geom;')['elements'],
+               'lamps': wfs('Oeffentliche_Beleuchtung_der_Stadt_Zuerich')['features'],
                'schools': wfs('Schulanlagen', 'poi_volksschule_view')['features'],
                'playgrounds': wfs('POI_oeffentliche_Spielplaetze', 'poi_spielplatz_view')['features']}
         save(bundle, raw)
@@ -438,8 +513,9 @@ def main():
         raise ValueError('Incomplete Zürich coverage; preserving the existing map')
     save(ROOT / 'pingpong/schulpruefung.json', {'date': raw['date'], 'schoolsConsidered': len(raw['schools']), 'review': review}, indent=2)
     save(ROOT / 'public/data/pingpong.json', {'date': raw['date'], 'records': rows,
-         'license': 'OpenStreetMap contributors, ODbL 1.0; Stadt Zürich, CC0; Orthofoto Kanton Zürich (2024/25 und Sommer 2026, letztere Aufnahme CC0).'})
-    print(len(rows), 'map entries', Counter(r['access'] for r in rows), excluded, len(review), 'schools for review')
+         'license': 'OpenStreetMap contributors, ODbL 1.0; Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0; Orthofoto Kanton Zürich (2024/25 und Sommer 2026, letztere Aufnahme CC0).'})
+    print(len(rows), 'map entries', Counter(r['access'] for r in rows), Counter(r.get('light', 'dark') for r in rows),
+          excluded, len(review), 'schools for review')
 
 
 if __name__ == '__main__':

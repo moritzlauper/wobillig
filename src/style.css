@@ -500,9 +500,9 @@ input::placeholder { color: var(--subtle); opacity: 1; }
 #pingpong-school-review li { padding: 8px 0; border-bottom: 1px solid var(--divider); }
 #pingpong-school-review li p { margin: 3px 0; }
 @media (max-width: 760px) {
-  /* One row below the categories: search, access and Kreis. */
-  .pingpong-controls { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 5px; margin: 0; }
-  #pingpong-search { max-width: none; }
+  /* Below the categories: the search, then access, light and Kreis in one row. */
+  .pingpong-controls { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 0; }
+  #pingpong-search { max-width: none; grid-column: 1 / -1; }
   .pingpong-controls select { width: 100%; min-width: 0; }
   .pingpong-content { flex-direction: column; overflow: hidden; }
   .pingpong-list { display: none; flex: 1; min-height: 0; width: 100%; border-right: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
