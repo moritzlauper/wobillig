@@ -31,7 +31,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   const toolbar = app.querySelector<HTMLElement>('.toolbar')!;
   const labels: Record<Access, string> = { public: t('Öffentlich'), school: t('Schulareal'), unknown: t('Zugang ungeklärt') };
   let isOpen = false, loading: Promise<void> | undefined, previousCategory: string | null = null;
-  let entries: Entry[] = [], filtered: Entry[] = [], limit = PAGE, fitPending = false, dataDate = '';
+  let entries: Entry[] = [], filtered: Entry[] = [], limit = PAGE, fitPending = false, dataDate = '', lightSources: string[] = [];
   let map: L.Map | undefined, streets: L.TileLayer | undefined, aerial: L.TileLayer | undefined;
   let markers: L.LayerGroup | undefined, locationLayer: L.LayerGroup | undefined;
   let userPosition: [number, number] | undefined;
@@ -77,7 +77,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     <h3>Wer darf spielen?</h3>
     <p>«Öffentlich» bezeichnet einen erfassten öffentlichen Zugang am Tisch oder auf der Anlage. Auf Schularealen gelten Schulbetrieb und örtlicher Aushang. Bei «Ungeklärt» fehlt ein Beleg für den öffentlichen Zugang. Bekannte private, kostenpflichtige und Hallenangebote werden ausgefiltert.</p>
     <h3>Licht am Abend</h3>
-    <p>«Gut beleuchtet» heisst: Der Tisch, sein Platz oder Spielplatz ist in OpenStreetMap als beleuchtet erfasst, oder eine Lampe steht höchstens 12 Meter entfernt. «Etwas Licht» heisst: eine Lampe in höchstens 30 Metern oder ein beleuchteter Weg direkt daneben. Für Lampen nutzen wir das Verzeichnis der öffentlichen Beleuchtung der Stadt Zürich und Lampen in OpenStreetMap. Beleuchtung auf Schularealen fehlt dort oft. Ob die Lampen die ganze Nacht brennen, ist nicht erfasst.</p>
+    <p>«Gut beleuchtet» heisst: Der Tisch, sein Platz oder Spielplatz ist in OpenStreetMap als beleuchtet erfasst, oder eine Lampe steht höchstens 12 Meter entfernt. «Etwas Licht» heisst: eine Lampe in höchstens 30 Metern oder ein beleuchteter Weg direkt daneben. <span id="pingpong-light-sources"></span> Ob die Lampen die ganze Nacht brennen, ist nicht erfasst.</p>
     <h3>Wie finden wir weitere Tische?</h3>
     <p>Wir gleichen OpenStreetMap mit den Gerätelisten der Stadt und den Umrissen der Schulareale ab. Offene Schulstandorte prüfen wir anhand von Schulwebseiten und Luftbildern. Ein Luftbild kann die Lage zeigen. Für die Zugangsregeln braucht es einen eigenen Beleg.</p>
     <details id="pingpong-school-review"><summary></summary><ul></ul></details>
@@ -295,6 +295,9 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   el('pingpong-info').onclick = () => {
     const center = map?.getCenter();
     if (center) el<HTMLAnchorElement>('pingpong-report').href = `https://www.openstreetmap.org/note/new#map=${map!.getZoom()}/${center.lat.toFixed(5)}/${center.lng.toFixed(5)}`;
+    el('pingpong-light-sources').textContent = lightSources.includes('city')
+      ? 'Lampen stammen aus dem Verzeichnis der öffentlichen Beleuchtung der Stadt Zürich und aus OpenStreetMap. Beleuchtung auf Schularealen fehlt dort oft.'
+      : 'Lampen stammen bisher nur aus OpenStreetMap, wo längst nicht jede Strassenlampe erfasst ist. Fehlt die Angabe, kann es trotzdem Licht haben.';
     el('pingpong-stand').textContent = dataDate ? `Datenabgleich vom ${dateFormat(dataDate)}. Der Bestand wächst mit neuen Meldungen und Nachprüfungen.` : '';
     sourcesDialog.showModal();
   };
@@ -304,7 +307,8 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     return loading ??= (async () => {
       const response = await fetch(import.meta.env.BASE_URL + 'data/pingpong.json');
       if (!response.ok) throw new Error(String(response.status));
-      const data: { date: string; records: Entry[] } = await response.json();
+      const data: { date: string; records: Entry[]; lightSources?: string[] } = await response.json();
+      lightSources = data.lightSources || [];
       const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
       dataDate = data.date;
       entries = data.records.filter(r => !r.until || r.until >= today).sort((a, b) =>

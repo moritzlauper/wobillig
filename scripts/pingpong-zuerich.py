@@ -521,10 +521,16 @@ def main():
     if args.light_only:
         path = ROOT / 'public/data/pingpong.json'
         data = json.loads(path.read_text())
-        lamps = city_lamps()
-        if len(lamps) < 1000:
+        try:
+            lamps = city_lamps()
+        except requests.RequestException as error:
+            # The city's servers refuse some networks (GitHub runners among them): OSM alone then.
+            print(f'City lighting register unreachable, using OpenStreetMap only: {error}')
+            lamps = []
+        if lamps and len(lamps) < 1000:
             raise ValueError(f'Only {len(lamps)} lamps from the city; preserving the existing map')
         add_light(data['records'], overpass(LIGHTING)['elements'], lamps)
+        data['lightSources'] = ['osm', 'city'] if lamps else ['osm']
         if 'Beleuchtung' not in data['license']:
             data['license'] = data['license'].replace('Stadt Zürich, CC0', 'Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0')
         save(path, data)
@@ -551,7 +557,7 @@ def main():
                'contexts': overpass(contexts)['elements'], 'restrictions': overpass(TABLES + '->.t;' + restriction_query)['elements'],
                'streets': overpass(TABLES + '->.t;way(around.t:125)["highway"]["name"];out geom;')['elements'],
                'lighting': overpass(LIGHTING)['elements'],
-               'lamps': city_lamps(),
+               'lamps': city_lamps(),  # the full import runs where the city's servers answer
                'schools': wfs('Schulanlagen', 'poi_volksschule_view')['features'],
                'playgrounds': wfs('POI_oeffentliche_Spielplaetze', 'poi_spielplatz_view')['features']}
         save(bundle, raw)
@@ -560,7 +566,7 @@ def main():
     if not rows or len({r['district'] for r in rows}) != 12:
         raise ValueError('Incomplete Zürich coverage; preserving the existing map')
     save(ROOT / 'pingpong/schulpruefung.json', {'date': raw['date'], 'schoolsConsidered': len(raw['schools']), 'review': review}, indent=2)
-    save(ROOT / 'public/data/pingpong.json', {'date': raw['date'], 'records': rows,
+    save(ROOT / 'public/data/pingpong.json', {'date': raw['date'], 'records': rows, 'lightSources': ['osm', 'city'],
          'license': 'OpenStreetMap contributors, ODbL 1.0; Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0; Orthofoto Kanton Zürich (2024/25 und Sommer 2026, letztere Aufnahme CC0).'})
     print(len(rows), 'map entries', Counter(r['access'] for r in rows), Counter(r.get('light', 'dark') for r in rows),
           excluded, len(review), 'schools for review')
