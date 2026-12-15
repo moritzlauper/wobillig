@@ -84,7 +84,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     <h3>Licht am Abend</h3>
     <p>«Gut beleuchtet» heisst: Der Tisch, sein Platz oder Spielplatz ist in OpenStreetMap als beleuchtet erfasst, oder eine Lampe steht höchstens 12 Meter entfernt. «Etwas Licht» heisst: eine Lampe in höchstens 30 Metern oder ein beleuchteter Weg direkt daneben. <span id="pingpong-light-sources"></span> Ob die Lampen die ganze Nacht brennen, ist nicht erfasst.</p>
     <h3>Material, Netz und Zustand</h3>
-    <p>Diese Angaben stammen aus den Merkmalen des Tisches in OpenStreetMap, soweit jemand sie erfasst hat. Fehlen sie, sind sie unbekannt. Ergänzen lassen sie sich direkt in OpenStreetMap oder über einen Hinweis unten.</p>
+    <p>Diese Angaben stammen aus den Merkmalen des Tisches in OpenStreetMap, soweit jemand sie erfasst hat. In Zürich ist das bisher selten. Fehlen sie, sind sie unbekannt. «Fotos der Umgebung» öffnet frei nutzbare Strassenfotos von Mapillary, auf denen der Tisch oft zu sehen ist. Ergänzen lassen sich die Angaben direkt in OpenStreetMap oder über einen Hinweis unten.</p>
     <h3>Wie finden wir weitere Tische?</h3>
     <p>Wir gleichen OpenStreetMap mit den Gerätelisten der Stadt und den Umrissen der Schulareale ab. Offene Schulstandorte prüfen wir anhand von Schulwebseiten und Luftbildern. Ein Luftbild kann die Lage zeigen. Für die Zugangsregeln braucht es einen eigenen Beleg.</p>
     <details id="pingpong-school-review"><summary></summary><ul></ul></details>
@@ -202,7 +202,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
       ${r.osmNote ? `<p>«${e(r.osmNote)}»</p>` : ''}
       ${lightText(r) ? `<p class="pingpong-light">${e(lightText(r))}</p>` : ''}
       <p>${r.approximate ? 'Ungefähre Lage der Anlage. Die genaue Tischposition ist offen.' : r.tables ? `${r.tables} Tische an dieser Position.` : e(siblings.get(r.id) || 'Kartierte Tischposition')}${r.aerial ? ' · Im Luftbild lokalisiert' : ''}</p>
-      <p>${link(route, 'Fussweg planen')} · <a href="${e(permalink.href)}">Direktlink</a></p>
+      <p>${link(route, 'Fussweg planen')} · ${link(`https://www.mapillary.com/app/?lat=${r.lat}&lng=${r.lon}&z=19`, 'Fotos der Umgebung')} · <a href="${e(permalink.href)}">Direktlink</a></p>
       <footer><small>Quellen · ${sources.join(' · ')}</small></footer></article>`;
     L.popup({ maxWidth: 290, minWidth: 175, maxHeight: Math.max(110, map.getSize().y - 68), autoPanPadding: [15, 20] })
       .setLatLng(position(r)).setContent(markup).openOn(map);
