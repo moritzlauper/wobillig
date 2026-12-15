@@ -159,3 +159,22 @@ test('denied location explains the permission and a second attempt can succeed',
   await expect(page.locator('.pingpong-user')).toBeInViewport();
   await expect(count(page)).toContainText('nächste zuerst');
 });
+
+test('the light filter keeps lit tables and explains the light in the details', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto('/pingpong');
+  await expect(count(page)).toHaveText(/\d+ Tische/);
+  const total = Number((await count(page).textContent())!.match(/\d+/)![0]);
+  await page.locator('#pingpong-light').selectOption('some');
+  await expect(count(page)).not.toHaveText(`${total} Tische`);
+  const some = Number((await count(page).textContent())!.match(/\d+/)![0]);
+  expect(some).toBeGreaterThan(0);
+  await page.locator('#pingpong-light').selectOption('lit');
+  const lit = Number((await count(page).textContent())!.match(/\d+/)![0]);
+  expect(lit).toBeGreaterThan(0);
+  expect(lit).toBeLessThan(some);
+  await rows(page).first().click();
+  await expect(page.locator('.leaflet-popup .pingpong-light')).toContainText('Am Abend beleuchtet');
+  await page.locator('#pingpong-info').click();
+  await expect(page.locator('#pingpong-light-sources')).toContainText('OpenStreetMap');
+});

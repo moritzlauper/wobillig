@@ -531,8 +531,8 @@ def main():
             raise ValueError(f'Only {len(lamps)} lamps from the city; preserving the existing map')
         add_light(data['records'], overpass(LIGHTING)['elements'], lamps)
         data['lightSources'] = ['osm', 'city'] if lamps else ['osm']
-        if 'Beleuchtung' not in data['license']:
-            data['license'] = data['license'].replace('Stadt Zürich, CC0', 'Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0')
+        city, credit = 'Stadt Zürich, CC0', 'Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0'
+        data['license'] = data['license'].replace(*((city, credit) if lamps else (credit, city)))
         save(path, data)
         print(len(data['records']), 'map entries', Counter(r.get('light', 'dark') for r in data['records']),
               Counter(r.get('lightBy') for r in data['records'] if r.get('light')), len(lamps), 'city lamps')
