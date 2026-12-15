@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T15:25:44.171406+00:00",
+  "generatedAt": "2026-12-15T13:36:22.863779+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "discoveredAt": "2026-11-17T15:25:44.171406+00:00",
   "removed": [],
@@ -45,16 +45,16 @@
           "ramenType": "ramen",
           "priceChf": 21,
           "sourceUrl": "https://www.casinobern.ch/assets/lbwp-cdn/casinobern/files/1791889084/casino_bern_izakayabar_speisekarte_20261013.pdf",
-          "observedAt": "2026-11-17T03:20:10.206366+00:00",
+          "observedAt": "2026-12-15T12:49:10.542596+00:00",
           "confidence": "ai",
-          "evidence": "MISO SESAM RAMEN 21 knuspriger Tofu, japanisches Ei, Nudeln und Shiitake",
+          "evidence": "MISO SESAM RAMEN 21",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:49:10.542596+00:00"
     },
     {
       "id": "node/12504239332",
@@ -95,7 +95,7 @@
           "ramenType": "ramen",
           "priceChf": 26.5,
           "sourceUrl": "https://www.huayuan.ch/_files/ugd/c1b1f5_dd9a438a0ea54624b5e43fea5e3e2930.pdf",
-          "observedAt": "2026-11-17T03:57:50.419311+00:00",
+          "observedAt": "2026-12-15T13:26:48.056171+00:00",
           "confidence": "ai",
           "evidence": "Niu Rou Mian - Ramen Nudelsuppe mit Rindfleisch 26.50",
           "alcoholFree": true,
@@ -108,7 +108,20 @@
           "ramenType": "ramen",
           "priceChf": 26.5,
           "sourceUrl": "https://www.huayuan.ch/food-drinks",
-          "observedAt": "2026-11-17T03:57:50.419311+00:00",
+          "observedAt": "2026-12-15T13:26:48.056171+00:00",
+          "confidence": "ai",
+          "evidence": "牛肉面 Niu Rou Mian - Ramennudel mit Rindfleisch & Gemüse CHF 26.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Niu Rou Mian",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.5,
+          "sourceUrl": "https://www.huayuan.ch/food-drinks",
+          "observedAt": "2026-12-15T13:26:48.056171+00:00",
           "confidence": "ai",
           "evidence": "Niu Rou Mian - Ramennudel mit Rindfleisch & Gemüse CHF 26.50",
           "alcoholFree": true,
@@ -116,8 +129,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:26:48.056171+00:00"
     },
     {
       "id": "node/2988406100",
@@ -140,7 +153,7 @@
           "ramenType": "ramen",
           "priceChf": 25.0,
           "sourceUrl": "https://japigo.ch/_upl/files/メインメニュー 2026年9月WEB版.pdf",
-          "observedAt": "2026-11-17T03:23:37.817773+00:00",
+          "observedAt": "2026-12-15T12:52:18.453301+00:00",
           "confidence": "ai",
           "evidence": "SHOYU RAMEN CHF 25",
           "alcoholFree": true,
@@ -153,7 +166,7 @@
           "ramenType": "ramen",
           "priceChf": 26.0,
           "sourceUrl": "https://japigo.ch/_upl/files/メインメニュー 2026年9月WEB版.pdf",
-          "observedAt": "2026-11-17T03:23:37.817773+00:00",
+          "observedAt": "2026-12-15T12:52:18.453301+00:00",
           "confidence": "ai",
           "evidence": "MISO RAMEN CHF 26",
           "alcoholFree": true,
@@ -161,8 +174,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:52:18.453301+00:00"
     },
     {
       "id": "node/2400958501",
@@ -181,6 +194,51 @@
       "offers": [],
       "scrapeStatus": "skipped",
       "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+    },
+    {
+      "id": "node/11386034241",
+      "name": "Miss Miu",
+      "lat": 46.9480265,
+      "lon": 7.4378173,
+      "type": "restaurant",
+      "address": "",
+      "postcode": "",
+      "website": "https://www.miss-miu.ch/de/bern-postparc",
+      "openingHours": "Mo-Su 11:00-23:00; Su 12:00-22:00",
+      "cuisine": [
+        "asian"
+      ],
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Spicy Beef Tantanmen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.miss-miu.ch/files/uploads/202610%20Speisekarten%20WEB/Miss%20Miu%20Speisekarte%20WEB.pdf",
+          "observedAt": "2026-12-15T11:52:48.849150+00:00",
+          "confidence": "ai",
+          "evidence": "SPICY BEEF TANTANMEN mit Ramennudeln, gebratenem Rindshackfleisch, frischem Ingwer, Frühlingszwiebeln und Chiliöl 26.90",
+          "alcoholFree": true,
+          "sourcePage": 13,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Chicken Ramen Soup",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 27.9,
+          "sourceUrl": "https://www.miss-miu.ch/files/uploads/202610%20Speisekarten%20WEB/Miss%20Miu%20Speisekarte%20WEB.pdf",
+          "observedAt": "2026-12-15T11:52:48.849150+00:00",
+          "confidence": "ai",
+          "evidence": "CHICKEN RAMEN SOUP mit Ramennudeln, Poulet, Ei, Shiitake-Pilzen, Karotten, Chinakohl, Spinat, Sojasprossen und Frühlingszwiebeln 27.90",
+          "alcoholFree": true,
+          "sourcePage": 13,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:52:48.849150+00:00"
     },
     {
       "id": "node/3272891441",
@@ -202,10 +260,10 @@
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 28,
-          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_eb2b43f64cb44d789824e38aeeb2427a.pdf",
-          "observedAt": "2026-11-17T02:42:26.972149+00:00",
+          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_28dd3bc9caab4a8b890cff40db321bb4.pdf",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
           "confidence": "ai",
-          "evidence": "MONDO TANTANMEN 28 Nudeln, japanischer Sesam, Chili-Crisp",
+          "evidence": "MONDO TANTANMEN 28",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -215,10 +273,10 @@
           "volumeMl": null,
           "ramenType": "ramen",
           "priceChf": 28,
-          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_eb2b43f64cb44d789824e38aeeb2427a.pdf",
-          "observedAt": "2026-11-17T02:42:26.972149+00:00",
+          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_28dd3bc9caab4a8b890cff40db321bb4.pdf",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
           "confidence": "ai",
-          "evidence": "MISO RAMEN 28 Nudeln, Miso, grillierter Mais",
+          "evidence": "MISO RAMEN 28",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -229,16 +287,325 @@
           "ramenType": "ramen",
           "priceChf": 28,
           "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_eb2b43f64cb44d789824e38aeeb2427a.pdf",
-          "observedAt": "2026-11-17T02:42:26.972149+00:00",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
           "confidence": "ai",
           "evidence": "PUMPKIN MISO RAMEN 28 Nudeln, Kürbiskern-Miso, Hokkaido",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Mondo Tantanmen (Mittagskarte)",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.5,
+          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_3f6313d2c7264312bab245c74c3daf25.pdf",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
+          "confidence": "ai",
+          "evidence": "MONDO TANTANMEN NORMALER HUNGER 26.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Miso Ramen (Mittagskarte)",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.5,
+          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_3f6313d2c7264312bab245c74c3daf25.pdf",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
+          "confidence": "ai",
+          "evidence": "MISO RAMEN NORMALER HUNGER 26.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Pumpkin Miso Ramen (Mittagskarte)",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.5,
+          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_adb16abc2bd64d46ac75d8f99f4d3ef1.pdf",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
+          "confidence": "ai",
+          "evidence": "PUMPKIN MISO RAMEN 21.50 26.50 NORMALER HUNGER",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Kimchi Ramen (Mittagskarte)",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 27.5,
+          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_3f6313d2c7264312bab245c74c3daf25.pdf",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
+          "confidence": "ai",
+          "evidence": "KIMCHI RAMEN NORMALER HUNGER 27.50",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Kimchi Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 29,
+          "sourceUrl": "https://www.mondobern.com/_files/ugd/d69cbc_28dd3bc9caab4a8b890cff40db321bb4.pdf",
+          "observedAt": "2026-12-15T12:01:29.857945+00:00",
+          "confidence": "ai",
+          "evidence": "KIMCHI RAMEN 29",
+          "alcoholFree": true,
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:01:29.857945+00:00"
+    },
+    {
+      "id": "node/6483996052",
+      "name": "Negishi",
+      "lat": 46.9479916,
+      "lon": 7.4380231,
+      "type": "restaurant",
+      "address": "",
+      "postcode": "",
+      "website": "https://www.negishi.ch/de/bern",
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
+      "cuisine": [
+        "sushi"
+      ],
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Chicken Paitan Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.negishi.ch/files/uploads/202610%20Speisekarten%20WEB/Negishi%20Speisekarte%20WEB%20210x210.pdf",
+          "observedAt": "2026-12-15T11:53:18.227055+00:00",
+          "confidence": "ai",
+          "evidence": "CHICKEN PAITAN RAMEN NEW Paitan-Soup mit Ramennudeln ... 26.90",
+          "alcoholFree": true,
+          "sourcePage": 25,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Shrimp Tempura Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 27.9,
+          "sourceUrl": "https://www.negishi.ch/files/uploads/202610%20Speisekarten%20WEB/Negishi%20Speisekarte%20WEB%20210x210.pdf",
+          "observedAt": "2026-12-15T11:53:18.227055+00:00",
+          "confidence": "ai",
+          "evidence": "SHRIMP TEMPURA RAMEN NEW Shoyu Soup mit Ramennudeln ... 27.90",
+          "alcoholFree": true,
+          "sourcePage": 25,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Nippon Bridge",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.negishi.ch/files/uploads/202610%20Speisekarten%20WEB/Negishi%20Speisekarte%20WEB%20210x210.pdf",
+          "observedAt": "2026-12-15T11:53:18.227055+00:00",
+          "confidence": "ai",
+          "evidence": "NIPPON BRIDGE Tantanmen Soup mit Ramennudeln, ... 26.90",
+          "alcoholFree": true,
+          "sourcePage": 25,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:53:18.227055+00:00"
+    },
+    {
+      "id": "node/2343343289",
+      "name": "Nooch",
+      "lat": 46.9548829,
+      "lon": 7.4516443,
+      "type": "restaurant",
+      "address": "Viktoriaplatz 1",
+      "postcode": "3013",
+      "website": "https://nooch.ch/bern-viktoriaplatz",
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
+      "cuisine": [
+        "sushi",
+        "asian"
+      ],
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Chicken Paitan Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.591184+00:00",
+          "confidence": "ai",
+          "evidence": "CHICKEN PAITAN RAMEN Paitan-Soup mit Ramennudeln 26.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Nippon Bridge",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.591184+00:00",
+          "confidence": "ai",
+          "evidence": "NIPPON BRIDGE Tantanmen Soup mit Ramennudeln 26.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Shrimp Tempura Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 27.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.591184+00:00",
+          "confidence": "ai",
+          "evidence": "SHRIMP TEMPURA RAMEN Shoyu Soup mit Ramennudeln, knusprigem Tempura Shrimp 27.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:47:27.591184+00:00"
+    },
+    {
+      "id": "node/7671137613",
+      "name": "Nooch",
+      "lat": 46.9446702,
+      "lon": 7.3744319,
+      "type": "restaurant",
+      "address": "Gilberte-de-Courgenay-Platz 4",
+      "postcode": "3027",
+      "website": "https://nooch.ch/bern-westside/",
+      "openingHours": "Mo-Sa 10:00-23:00; Su 10:00-22:00",
+      "cuisine": [],
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Chicken Paitan Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.048924+00:00",
+          "confidence": "ai",
+          "evidence": "CHICKEN PAITAN RAMEN Paitan-Soup mit Ramennudeln 26.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Nippon Bridge",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.048924+00:00",
+          "confidence": "ai",
+          "evidence": "NIPPON BRIDGE Tantanmen Soup mit Ramennudeln 26.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Shrimp Tempura Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 27.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.048924+00:00",
+          "confidence": "ai",
+          "evidence": "SHRIMP TEMPURA RAMEN Shoyu Soup mit Ramennudeln 27.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Shrimp Dumpling Soup",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 28.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.048924+00:00",
+          "confidence": "ai",
+          "evidence": "SHRIMP DUMPLING SOUP Aromatische Shoyu-Ramen mit Shrimp Dumplings 28.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:47:27.048924+00:00"
+    },
+    {
+      "id": "node/761255429",
+      "name": "Nooch Asian Kitchen",
+      "lat": 46.9498468,
+      "lon": 7.4420458,
+      "type": "restaurant",
+      "address": "Aarbergergasse 52",
+      "postcode": "3011",
+      "website": "https://nooch.ch/bern-aarbergergasse",
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
+      "cuisine": [
+        "asian"
+      ],
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Chicken Paitan Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.519808+00:00",
+          "confidence": "ai",
+          "evidence": "CHICKEN PAITAN RAMEN Paitan-Soup mit Ramennudeln 26.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Nippon Bridge",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 26.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.519808+00:00",
+          "confidence": "ai",
+          "evidence": "NIPPON BRIDGE Tantanmen Soup mit Ramennudeln 26.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Shrimp Tempura Ramen",
+          "volumeMl": null,
+          "ramenType": "ramen",
+          "priceChf": 27.9,
+          "sourceUrl": "https://www.nooch.ch/files/uploads/202610%20Speisekarten%20WEB/NO%20all%20Speisekarte%20190x330%20WEB.pdf",
+          "observedAt": "2026-12-15T11:47:27.519808+00:00",
+          "confidence": "ai",
+          "evidence": "SHRIMP TEMPURA RAMEN Shoyu Soup mit Ramennudeln 27.90",
+          "alcoholFree": true,
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:47:27.519808+00:00"
     },
     {
       "id": "node/662759350",

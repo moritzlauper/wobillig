@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T15:25:44.171406+00:00",
+  "generatedAt": "2026-12-15T13:36:22.862006+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "discoveredAt": "2026-11-17T15:25:44.171406+00:00",
   "removed": [],
@@ -154,22 +154,22 @@
       "outdoor": false,
       "offers": [
         {
-          "name": "Bäre-Burger",
+          "name": "„Bäre-Burger“ mit Tomaten, Zwiebeln, Käse und Speck",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 18.0,
           "sourceUrl": "https://blumenfeld.ch/Grosse%20Karte.pdf",
-          "observedAt": "2026-11-05T23:58:50.073837+00:00",
+          "observedAt": "2026-12-15T13:24:02.285394+00:00",
           "confidence": "ai",
           "evidence": "„Bäre-Burger“ mit Tomaten, Zwiebeln, Käse und Speck 18.00",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:24:02.285394+00:00"
     },
     {
       "id": "node/6509340618",
@@ -393,9 +393,9 @@
           "glutenFree": false,
           "priceChf": 34.5,
           "sourceUrl": "https://www.baeren-oberbottigen.ch/speisekarte",
-          "observedAt": "2026-11-17T02:21:56.121401+00:00",
+          "observedAt": "2026-12-15T11:31:57.847559+00:00",
           "confidence": "ai",
-          "evidence": "«Balthasar Burger» 150g Patty vom CH Weiderind im hausgemachtem Burger-Brötchen ... Blattsalat & Pommes frites 34.50",
+          "evidence": "«Balthasar Burger» 150g Patty vom CH Weiderind im hausgemachtem Burger-Brötchen Bären Art ... Blattsalat & Pommes frites 34.50",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -407,15 +407,15 @@
           "glutenFree": false,
           "priceChf": 28.5,
           "sourceUrl": "https://www.baeren-oberbottigen.ch/speisekarte",
-          "observedAt": "2026-11-17T02:21:56.121401+00:00",
+          "observedAt": "2026-12-15T11:31:57.847559+00:00",
           "confidence": "ai",
-          "evidence": "Vegi Burger «Bäre-Art» Vegi Butcher Burger (Soja, Gemüse & Weizen) im Brötchen ... 28.50",
+          "evidence": "Vegi Burger «Bäre-Art» Vegi Butcher Burger (Soja, Gemüse & Weizen) im Brötchen ... Serviert mit Pommes frites und Gemüse 28.50",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:31:57.847559+00:00"
     },
     {
       "id": "node/1682881673",
@@ -437,10 +437,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 26.0,
-          "sourceUrl": "https://baerenhoefli.ch/wp-content/uploads/Speisekarte-Herbst_D.pdf",
-          "observedAt": "2026-11-05T23:29:45.571195+00:00",
+          "sourceUrl": "https://baerenhoefli.ch/wp-content/uploads/Speisekarte-Winter_D.pdf",
+          "observedAt": "2026-12-15T12:26:11.186239+00:00",
           "confidence": "ai",
-          "evidence": "Bärenhöfli Burger 26.00",
+          "evidence": "Bärenhöfli Burger Rindsburger mit Greyerzer, Essiggurken, Tomaten, eingelegten Zwiebeln und Ketchup 26.00",
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -451,16 +451,16 @@
           "burgerDiet": "vegan",
           "glutenFree": false,
           "priceChf": 27.0,
-          "sourceUrl": "https://baerenhoefli.ch/wp-content/uploads/Speisekarte-Herbst_D.pdf",
-          "observedAt": "2026-11-05T23:29:45.571195+00:00",
+          "sourceUrl": "https://baerenhoefli.ch/wp-content/uploads/Speisekarte-Winter_D.pdf",
+          "observedAt": "2026-12-15T12:26:11.186239+00:00",
           "confidence": "ai",
           "evidence": "Pulled Mushroom Burger Vegan 27.00",
           "sourcePage": 4,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:26:11.186239+00:00"
     },
     {
       "id": "node/559232004",
@@ -483,7 +483,7 @@
           "glutenFree": false,
           "priceChf": 29.5,
           "sourceUrl": "https://www.caledonia-bern.ch/wp-content/uploads/2016/01/Speisekarte-Caledonia-2026.pdf",
-          "observedAt": "2026-11-17T02:26:44.014671+00:00",
+          "observedAt": "2026-12-15T11:36:43.219884+00:00",
           "confidence": "ai",
           "evidence": "Caledonia Cheeseburger 29.5",
           "sourcePage": 1,
@@ -497,15 +497,15 @@
           "glutenFree": false,
           "priceChf": 26.5,
           "sourceUrl": "https://www.caledonia-bern.ch/wp-content/uploads/2016/01/Speisekarte-Caledonia-2026.pdf",
-          "observedAt": "2026-11-17T02:26:44.014671+00:00",
+          "observedAt": "2026-12-15T11:36:43.219884+00:00",
           "confidence": "ai",
           "evidence": "Vegi Burger 26.5",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:36:43.219884+00:00"
     },
     {
       "id": "node/12347717156",
@@ -532,16 +532,16 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 29,
-          "sourceUrl": "https://capitolbern.ch/menu-brunch/",
-          "observedAt": "2026-11-05T23:32:38.722157+00:00",
+          "sourceUrl": "https://capitolbern.ch/menu-dinner/",
+          "observedAt": "2026-12-15T12:42:22.097572+00:00",
           "confidence": "ai",
           "evidence": "Capitol Cheeseburger 29",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:42:22.097572+00:00"
     },
     {
       "id": "node/2572061811",
@@ -568,9 +568,9 @@
           "glutenFree": false,
           "priceChf": 26,
           "sourceUrl": "https://www.casinobern.ch/assets/lbwp-cdn/casinobern/files/1791889084/casino_bern_izakayabar_speisekarte_20261013.pdf",
-          "observedAt": "2026-11-17T03:20:10.206366+00:00",
+          "observedAt": "2026-12-15T12:49:10.542596+00:00",
           "confidence": "ai",
-          "evidence": "BUTTERMILK FRIED CHICKEN BURGER 26 Coleslaw Salat im Brioche Bun",
+          "evidence": "BUTTERMILK FRIED CHICKEN BURGER 26",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -581,8 +581,8 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 35,
-          "sourceUrl": "https://www.casinobern.ch/assets/lbwp-cdn/casinobern/files/1794579448/cb_mittagskarte_per_1611-20112026-.pdf",
-          "observedAt": "2026-11-17T03:20:10.206366+00:00",
+          "sourceUrl": "https://www.casinobern.ch/assets/lbwp-cdn/casinobern/files/1796994393/cb_mittagskarte_per_1412-18122026.pdf",
+          "observedAt": "2026-12-15T12:49:10.542596+00:00",
           "confidence": "ai",
           "evidence": "Casino Burger vom Black Angus Beef 35",
           "sourcePage": 1,
@@ -595,16 +595,16 @@
           "burgerDiet": "vegetarian",
           "glutenFree": false,
           "priceChf": 29,
-          "sourceUrl": "https://www.casinobern.ch/assets/lbwp-cdn/casinobern/files/1794579448/cb_mittagskarte_per_1611-20112026-.pdf",
-          "observedAt": "2026-11-17T03:20:10.206366+00:00",
+          "sourceUrl": "https://www.casinobern.ch/assets/lbwp-cdn/casinobern/files/1796994393/cb_mittagskarte_per_1412-18122026.pdf",
+          "observedAt": "2026-12-15T12:49:10.542596+00:00",
           "confidence": "ai",
           "evidence": "Vegi Burger Green Mountain 29",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:49:10.542596+00:00"
     },
     {
       "id": "node/824801772",
@@ -831,6 +831,53 @@
       "checkedAt": "2026-11-17T15:25:44.171406+00:00"
     },
     {
+      "id": "node/2915897849",
+      "name": "El Mexicano",
+      "lat": 46.9484343,
+      "lon": 7.4423484,
+      "type": "restaurant",
+      "address": "Spitalgasse 26",
+      "postcode": "3011",
+      "website": "https://bern.elmexicano.ch/",
+      "openingHours": "Mo-Sa 11:00-14:00,17:00-00:30; Su 17:00-00:30",
+      "cuisine": [
+        "mexican"
+      ],
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Burger di taco del Messico (vegano)",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "vegan",
+          "glutenFree": false,
+          "priceChf": 22.5,
+          "sourceUrl": "https://www.elmexicano.ch/medien/it-526b1402c68d.pdf",
+          "observedAt": "2026-12-15T12:36:51.854214+00:00",
+          "confidence": "ai",
+          "evidence": "Burger di taco del Messico (vegano) 22.50",
+          "sourcePage": 13,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Mexico Taco Burger (Vegi)",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "vegetarian",
+          "glutenFree": false,
+          "priceChf": 22.5,
+          "sourceUrl": "https://www.elmexicano.ch/medien/fr-b25348c339df.pdf",
+          "observedAt": "2026-12-15T12:36:51.854214+00:00",
+          "confidence": "ai",
+          "evidence": "Mexico Taco Burger (Vegi) 22.50",
+          "sourcePage": 15,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:36:51.854214+00:00"
+    },
+    {
       "id": "node/6552336713",
       "name": "Fabrique28",
       "lat": 46.9439157,
@@ -851,7 +898,7 @@
           "glutenFree": false,
           "priceChf": 16.0,
           "sourceUrl": "https://fabrique28.ch",
-          "observedAt": "2026-11-17T03:16:47.699931+00:00",
+          "observedAt": "2026-12-15T12:45:32.112521+00:00",
           "confidence": "ai",
           "evidence": "Rindsburger (Swiss Prime Angus Beef) mit Speck 16.00",
           "sourcePage": 1,
@@ -865,7 +912,7 @@
           "glutenFree": false,
           "priceChf": 16.0,
           "sourceUrl": "https://fabrique28.ch",
-          "observedAt": "2026-11-17T03:16:47.699931+00:00",
+          "observedAt": "2026-12-15T12:45:32.112521+00:00",
           "confidence": "ai",
           "evidence": "Veganer Burger 16.00",
           "sourcePage": 1,
@@ -879,7 +926,7 @@
           "glutenFree": false,
           "priceChf": 16.0,
           "sourceUrl": "https://fabrique28.ch",
-          "observedAt": "2026-11-17T03:16:47.699931+00:00",
+          "observedAt": "2026-12-15T12:45:32.112521+00:00",
           "confidence": "ai",
           "evidence": "Rindsburger (Swiss Prime Angus Beef) mit Speck 16.00",
           "sourcePage": 1,
@@ -893,15 +940,15 @@
           "glutenFree": false,
           "priceChf": 16.0,
           "sourceUrl": "https://fabrique28.ch",
-          "observedAt": "2026-11-17T03:16:47.699931+00:00",
+          "observedAt": "2026-12-15T12:45:32.112521+00:00",
           "confidence": "ai",
           "evidence": "Veganer Burger 16.00",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:45:32.112521+00:00"
     },
     {
       "id": "node/11367327293",
@@ -924,15 +971,15 @@
           "glutenFree": false,
           "priceChf": 14.5,
           "sourceUrl": "https://www.faeuder.ch/menus",
-          "observedAt": "2026-11-17T02:30:42.630479+00:00",
+          "observedAt": "2026-12-15T11:40:50.463809+00:00",
           "confidence": "ai",
           "evidence": "Beefburger (Black Angus) CHF 14.50",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:40:50.463809+00:00"
     },
     {
       "id": "node/761255430",
@@ -1310,9 +1357,9 @@
           "glutenFree": false,
           "priceChf": 23.8,
           "sourceUrl": "https://kramer-bern.ch/wp-content/uploads/2026/10/Kramer_Menu_Herbst-29102026.pdf",
-          "observedAt": "2026-11-17T03:30:53.312447+00:00",
+          "observedAt": "2026-12-15T12:59:02.129064+00:00",
           "confidence": "ai",
-          "evidence": "KRAMER BURGER (16 STUNDEN GEGART) Pulled Pork - BBQ Sauce - Gewürz-Rotkraut 23.8",
+          "evidence": "KRAMER BURGER (16 STUNDEN GEGART) Pulled Pork - BBQ Sauce - Gewürz-Rotkraut Sesam-Brötchen 23.8",
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1324,15 +1371,15 @@
           "glutenFree": false,
           "priceChf": 23.8,
           "sourceUrl": "https://kramer-bern.ch/wp-content/uploads/2026/10/Kramer_Menu_Herbst-29102026.pdf",
-          "observedAt": "2026-11-17T03:30:53.312447+00:00",
+          "observedAt": "2026-12-15T12:59:02.129064+00:00",
           "confidence": "ai",
           "evidence": "ALTSTADT BURGER - PIKANT - VEGAN Quorn-Patti paniert - Thaicurry-Passionsfrucht-Ketchup 23.8",
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T12:59:02.129064+00:00"
     },
     {
       "id": "node/2583594616",
@@ -1975,29 +2022,15 @@
           "glutenFree": false,
           "priceChf": 23.8,
           "sourceUrl": "https://ristorante-muna.ch/wp-content/uploads/2025/02/Ristorante-Bar-Muna_Speisekarten-Neu-zum-mitnehmen.pdf",
-          "observedAt": "2026-11-17T03:41:05.727833+00:00",
+          "observedAt": "2026-12-15T13:09:03.563678+00:00",
           "confidence": "ai",
           "evidence": "BELINA`s BURGER 150 gr. Rind, Haussauce, Mozzarella, Tomaten, Basilikum, Rucola, Grana Padano und schwarzer Trüffel 23.80",
           "sourcePage": 4,
           "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "BELINA`s Burger",
-          "volumeMl": null,
-          "burgerType": "burger",
-          "burgerDiet": "standard",
-          "glutenFree": false,
-          "priceChf": 29.8,
-          "sourceUrl": "https://ristorante-muna.ch/wp-content/uploads/2025/06/Ristorante-Bar-Muna_Speisekarten-Neu25.pdf",
-          "observedAt": "2026-11-17T03:41:05.727833+00:00",
-          "confidence": "ai",
-          "evidence": "BELINA`s BURGER 150 gr. Rind, Haussauce, Mozzarella, Tomaten ... 29.80",
-          "sourcePage": 5,
-          "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:09:03.563678+00:00"
     },
     {
       "id": "node/13595458462",
@@ -2407,11 +2440,11 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 31.5,
-          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Mittag/Karte_Wilde_Zeiten_2026.pdf",
-          "observedAt": "2026-11-17T03:36:02.923702+00:00",
+          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Abend/Karte_Winter_2026_2027.pdf",
+          "observedAt": "2026-12-15T13:04:35.931698+00:00",
           "confidence": "ai",
           "evidence": "Rinds-Burger mit Speck & Rauchraclettekäse 31.50",
-          "sourcePage": 4,
+          "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         },
         {
@@ -2421,44 +2454,44 @@
           "burgerDiet": "vegan",
           "glutenFree": false,
           "priceChf": 29.5,
-          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Mittag/Karte_Wilde_Zeiten_2026.pdf",
-          "observedAt": "2026-11-17T03:36:02.923702+00:00",
+          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Abend/Karte_Winter_2026_2027.pdf",
+          "observedAt": "2026-12-15T13:04:35.931698+00:00",
           "confidence": "ai",
           "evidence": "Veganer Burger 29.50",
-          "sourcePage": 4,
+          "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Bio Rinds-Burger mit Rauchraclettekäse (Mittagskarte)",
+          "name": "Bio Rinds-Burger mit Rauchraclettekäse",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 26.5,
-          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Mittag/Karte_Mittag_2026.pdf",
-          "observedAt": "2026-11-17T03:36:02.923702+00:00",
+          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Mittag/Karte_Mittag_2026_injera.pdf",
+          "observedAt": "2026-12-15T13:04:35.931698+00:00",
           "confidence": "ai",
           "evidence": "Bio Rinds-Burger mit Rauchraclettekäse 26.50",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Vegi-Burger mit Rauchraclettekäse (Mittagskarte)",
+          "name": "Vegi-Burger mit Rauchraclettekäse",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "vegetarian",
           "glutenFree": false,
           "priceChf": 24.5,
-          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Mittag/Karte_Mittag_2026.pdf",
-          "observedAt": "2026-11-17T03:36:02.923702+00:00",
+          "sourceUrl": "https://provisorium46.ch/fileadmin/user_upload/provisorium46/Essen_und_Trinken/Menue_Mittag/Karte_Mittag_2026_injera.pdf",
+          "observedAt": "2026-12-15T13:04:35.931698+00:00",
           "confidence": "ai",
           "evidence": "Vegi-Burger mit Rauchraclettekäse 24.50",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:04:35.931698+00:00"
     },
     {
       "id": "node/8199621997",
@@ -2552,16 +2585,16 @@
       "outdoor": true,
       "offers": [
         {
-          "name": "Ringgi Wild Burger (Hirsch /eu)",
+          "name": "Ringgi Wild Burger (Hirsch/EU)",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 31.5,
           "sourceUrl": "https://www.restaurant-ringgenberg.ch/wp-content/uploads/2026/09/Deutsche_Speisekarte_Rest_September-2026.pdf",
-          "observedAt": "2026-11-17T03:49:13.686439+00:00",
+          "observedAt": "2026-12-15T13:17:13.522553+00:00",
           "confidence": "ai",
-          "evidence": "Ringgi Wild Burger (Hirsch /EU) Laugen Bun Provolone Käse Gurken Rotkraut 31.50",
+          "evidence": "Ringgi Wild Burger (Hirsch /EU) Laugen Bun 31.50",
           "sourcePage": 4,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -2573,15 +2606,15 @@
           "glutenFree": false,
           "priceChf": 31.5,
           "sourceUrl": "https://www.restaurant-ringgenberg.ch/wp-content/uploads/2026/09/Englische_Speisekarte_Vorder-Rueckseite_September-2026.pdf",
-          "observedAt": "2026-11-17T03:49:13.686439+00:00",
+          "observedAt": "2026-12-15T13:17:13.522553+00:00",
           "confidence": "ai",
           "evidence": "Ringgi Deer Burger (EU) Prezel Bun 31.50",
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:17:13.522553+00:00"
     },
     {
       "id": "node/6352819896",
@@ -2604,7 +2637,7 @@
           "glutenFree": false,
           "priceChf": 26.5,
           "sourceUrl": "https://www.sportbarbern.ch/assets/uploads/Menuekarte-Sportbar-Bern-2025.pdf",
-          "observedAt": "2026-11-17T03:42:57.568873+00:00",
+          "observedAt": "2026-12-15T13:10:57.280275+00:00",
           "confidence": "ai",
           "evidence": "Classic Burger 26.50 Burger mit Rindfleisch",
           "sourcePage": 3,
@@ -2618,7 +2651,7 @@
           "glutenFree": false,
           "priceChf": 28.5,
           "sourceUrl": "https://www.sportbarbern.ch/assets/uploads/Menuekarte-Sportbar-Bern-2025.pdf",
-          "observedAt": "2026-11-17T03:42:57.568873+00:00",
+          "observedAt": "2026-12-15T13:10:57.280275+00:00",
           "confidence": "ai",
           "evidence": "Bacon Cheese Burger 28.50 Burger mit Rindfleisch, Speckstreifen und überbacken mit Cheddar-Cheese",
           "sourcePage": 3,
@@ -2632,29 +2665,116 @@
           "glutenFree": false,
           "priceChf": 26.5,
           "sourceUrl": "https://www.sportbarbern.ch/assets/uploads/Menuekarte-Sportbar-Bern-2025.pdf",
-          "observedAt": "2026-11-17T03:42:57.568873+00:00",
+          "observedAt": "2026-12-15T13:10:57.280275+00:00",
           "confidence": "ai",
           "evidence": "Chicken Burger 26.50 Burger mit Pouletbrust",
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Djoker Burger (vegan)",
+          "name": "Djoker Burger",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "vegan",
           "glutenFree": false,
           "priceChf": 27.0,
           "sourceUrl": "https://www.sportbarbern.ch/assets/uploads/Menuekarte-Sportbar-Bern-2025.pdf",
-          "observedAt": "2026-11-17T03:42:57.568873+00:00",
+          "observedAt": "2026-12-15T13:10:57.280275+00:00",
           "confidence": "ai",
           "evidence": "Djoker Burger (vegan) 27.00 Randen Burger im schwarzen Bun und Guacamole",
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:10:57.280275+00:00"
+    },
+    {
+      "id": "node/9482332061",
+      "name": "Stars and Stripes",
+      "lat": 46.9441427,
+      "lon": 7.3724582,
+      "type": "bar",
+      "address": "Gilberte-de-Courgenay-Platz 4",
+      "postcode": "3027",
+      "website": "https://www.starsandstripes.ch/de/p/standorte/bern-1109.html",
+      "openingHours": "Mo-Th 17:00-22:00; Fr 17:00-23:30; Sa 15:00-23:30; Su 15:00-22:00",
+      "cuisine": [],
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Hamburger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 26.5,
+          "sourceUrl": "https://www.starsandstripes.ch/de/filefly/api?action=stream&path=%2Fstandort%2Fstandort-bern%2Fspeisekartebernweb.pdf",
+          "observedAt": "2026-12-15T11:08:44.501934+00:00",
+          "confidence": "ai",
+          "evidence": "Hamburger 26.50 170g Schweizer Rindfleischburger, mit Chipotle-Cocktailsauce und Country Fries",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Cheese Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 27.5,
+          "sourceUrl": "https://www.starsandstripes.ch/de/filefly/api?action=stream&path=%2Fstandort%2Fstandort-bern%2Fspeisekartebernweb.pdf",
+          "observedAt": "2026-12-15T11:08:44.501934+00:00",
+          "confidence": "ai",
+          "evidence": "Cheese Burger 27.50 170g Schweizer Rindfleischburger mit würzigem Cheddarkäse überbacken",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Texas Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 27.5,
+          "sourceUrl": "https://www.starsandstripes.ch/de/filefly/api?action=stream&path=%2Fstandort%2Fstandort-bern%2Fspeisekartebernweb.pdf",
+          "observedAt": "2026-12-15T11:08:44.501934+00:00",
+          "confidence": "ai",
+          "evidence": "Texas Burger 27.50 170g Schweizer Rindfleischburger, mit hausgemachter BBQ Sauce und Country Fries",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Bacon Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 28.5,
+          "sourceUrl": "https://www.starsandstripes.ch/de/filefly/api?action=stream&path=%2Fstandort%2Fstandort-bern%2Fspeisekartebernweb.pdf",
+          "observedAt": "2026-12-15T11:08:44.501934+00:00",
+          "confidence": "ai",
+          "evidence": "Bacon Burger 28.50 170g Schweizer Rindfleischburger, gebratener Speck",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Mexican Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 28.5,
+          "sourceUrl": "https://www.starsandstripes.ch/de/filefly/api?action=stream&path=%2Fstandort%2Fstandort-bern%2Fspeisekartebernweb.pdf",
+          "observedAt": "2026-12-15T11:08:44.501934+00:00",
+          "confidence": "ai",
+          "evidence": "Mexican Burger 28.50 170g Schweizer Rindfleischburger, Jalapeños und würzigem Cheddarkäse überbacken",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:08:44.501934+00:00"
     },
     {
       "id": "node/1066324532",
@@ -2677,9 +2797,9 @@
           "glutenFree": false,
           "priceChf": 37,
           "sourceUrl": "https://www.beef-steakhouse.ch/wp-content/uploads/2016/01/Barkarte-25.pdf",
-          "observedAt": "2026-11-17T03:44:18.862722+00:00",
+          "observedAt": "2026-12-15T13:12:45.214167+00:00",
           "confidence": "ai",
-          "evidence": "Cheese Burger (200g) Brioche-Bun Cheddar Lattich Gurken Tomate Pommes frites 37",
+          "evidence": "Cheese Burger (200g) Gurken│Tomate│Pommes frites 37",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -2691,9 +2811,9 @@
           "glutenFree": false,
           "priceChf": 34,
           "sourceUrl": "https://www.beef-steakhouse.ch/wp-content/uploads/2016/01/Barkarte-25.pdf",
-          "observedAt": "2026-11-17T03:44:18.862722+00:00",
+          "observedAt": "2026-12-15T13:12:45.214167+00:00",
           "confidence": "ai",
-          "evidence": "Pulled Beef Burger Pulled Beef Classic Bun Lattich Coleslaw Pommes Frites 34",
+          "evidence": "Pulled Beef Burger ... Pommes Frites 34",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -2705,9 +2825,9 @@
           "glutenFree": false,
           "priceChf": 41,
           "sourceUrl": "https://www.beef-steakhouse.ch/wp-content/uploads/2016/01/Barkarte-Juni-26.pdf",
-          "observedAt": "2026-11-17T03:44:18.862722+00:00",
+          "observedAt": "2026-12-15T13:12:45.214167+00:00",
           "confidence": "ai",
-          "evidence": "Truffle & Swiss Burger (180g) Swiss Beef Selection 180g Brioche Bun 41",
+          "evidence": "Truffle & Swiss Burger (180g) ... Pommes frites 41",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -2718,16 +2838,30 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 37,
-          "sourceUrl": "https://www.beef-steakhouse.ch/wp-content/uploads/2016/01/BEEF-Karte-Harvest.pdf",
-          "observedAt": "2026-11-17T03:44:18.862722+00:00",
+          "sourceUrl": "https://www.beef-steakhouse.ch/wp-content/uploads/2016/01/BEEF-Karte-Lunch.pdf",
+          "observedAt": "2026-12-15T13:12:45.214167+00:00",
           "confidence": "ai",
-          "evidence": "Pulled Beef Burger 37",
-          "sourcePage": 2,
+          "evidence": "Pulled Beef Burger 37 | Brioche Bun | Chipotle-Mayo | Coleslaw",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "The Beef Burger \"Truffle & Swiss\"",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 41,
+          "sourceUrl": "https://www.beef-steakhouse.ch/wp-content/uploads/2016/01/BEEF-Karte-Lunch.pdf",
+          "observedAt": "2026-12-15T13:12:45.214167+00:00",
+          "confidence": "ai",
+          "evidence": "The BEEF Burger \"Truffle & Swiss\" 41 | Swiss Beef Selection 180g | Brioche Bun",
+          "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:12:45.214167+00:00"
     },
     {
       "id": "node/2925703789",
@@ -2752,15 +2886,15 @@
           "glutenFree": false,
           "priceChf": 24.5,
           "sourceUrl": "https://truckerbar.ch/wp-content/uploads/2025/06/Speisekarte_online.pdf",
-          "observedAt": "2026-11-17T02:04:19.595937+00:00",
+          "observedAt": "2026-12-15T11:13:12.189426+00:00",
           "confidence": "ai",
           "evidence": "20 | Trucker-Burger (125g) ... 24.50",
           "sourcePage": 3,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:13:12.189426+00:00"
     },
     {
       "id": "node/7893100199",
@@ -2813,10 +2947,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 32,
-          "sourceUrl": "https://www.volkshausbern.ch/wp-content/uploads/sites/4/2026/09/2026_Barkarte_Herbst.pdf",
-          "observedAt": "2026-11-17T03:56:04.046013+00:00",
+          "sourceUrl": "https://www.volkshausbern.ch/wp-content/uploads/sites/4/2026/12/2026_Barkarte_Winter.pdf",
+          "observedAt": "2026-12-15T13:25:01.220459+00:00",
           "confidence": "ai",
-          "evidence": "VOLKSHAUSBURGER (220 g) Rind- und Schweinshackfleisch ... 32",
+          "evidence": "VOLKSHAUSBURGER (220 g) 32",
           "sourcePage": 4,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -2827,16 +2961,30 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 32,
-          "sourceUrl": "https://www.volkshausbern.ch/wp-content/uploads/sites/4/2026/11/2026_Herbst_V3.pdf",
-          "observedAt": "2026-11-17T03:56:04.046013+00:00",
+          "sourceUrl": "https://www.volkshausbern.ch/wp-content/uploads/sites/4/2026/12/2026_Winter_Fremdsprachen.pdf",
+          "observedAt": "2026-12-15T13:25:01.220459+00:00",
+          "confidence": "ai",
+          "evidence": "VOLKSHAUSBURGER, spicy cocktail sauce, bacon, fried egg, alpine cheese, French fries, coleslaw 32",
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Volkshausburger (200g)",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 32,
+          "sourceUrl": "https://www.volkshausbern.ch/wp-content/uploads/sites/4/2026/12/2026_Winter_Speisekarte.pdf",
+          "observedAt": "2026-12-15T13:25:01.220459+00:00",
           "confidence": "ai",
           "evidence": "VOLKSHAUSBURGER (200g) 32",
-          "sourcePage": 3,
+          "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:25:01.220459+00:00"
     },
     {
       "id": "node/550305631",
@@ -2854,22 +3002,22 @@
       "outdoor": true,
       "offers": [
         {
-          "name": "Rosa gebratener Swiss Black Angus Burger (IP-Suisse) (Mittagskarte)",
+          "name": "Rosa gebratener Swiss Black Angus Burger (IP-Suisse) im Bio Silser Brötli",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "standard",
-          "glutenFree": false,
+          "glutenFree": true,
           "priceChf": 24.8,
           "sourceUrl": "https://www.waldheim-bern.ch/menu/menu-specialites/",
-          "observedAt": "2026-11-17T02:07:02.324791+00:00",
+          "observedAt": "2026-12-15T11:15:50.009690+00:00",
           "confidence": "ai",
-          "evidence": "Rosa gebratener Swiss Black Angus Burger (IP-Suisse) im Bio Silser Brötli CHF 24.80",
+          "evidence": "Rosa gebratener Swiss Black Angus Burger (IP-Suisse) im Bio Silser Brötli mit Coleslaw, Speck und Orangen-Senfsauce ... auch Glutenfrei erhältlich CHF 24.80",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:15:50.009690+00:00"
     },
     {
       "id": "node/2407310350",
@@ -2950,8 +3098,8 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 26,
-          "sourceUrl": "https://www.williamsbutcherstable.ch/en/menue-zug-kolinplatz/",
-          "observedAt": "2026-11-17T02:11:09.464639+00:00",
+          "sourceUrl": "https://www.williamsbutcherstable.ch/menu-bern-gurtengasse/",
+          "observedAt": "2026-12-15T11:19:49.004525+00:00",
           "confidence": "ai",
           "evidence": "Classic Swiss Black Angus Cheeseburger 26",
           "sourcePage": 1,
@@ -2964,16 +3112,44 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 39,
-          "sourceUrl": "https://www.williamsbutcherstable.ch/en/menue-zug-kolinplatz/",
-          "observedAt": "2026-11-17T02:11:09.464639+00:00",
+          "sourceUrl": "https://www.williamsbutcherstable.ch/menu-bern-gurtengasse/",
+          "observedAt": "2026-12-15T11:19:49.004525+00:00",
+          "confidence": "ai",
+          "evidence": "Australian Wagyu Cheeseburger 39",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Classic Swiss Black Angus Cheeseburger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 26,
+          "sourceUrl": "https://www.williamsbutcherstable.ch/en/menu-bern-gurtengasse/",
+          "observedAt": "2026-12-15T11:19:49.004525+00:00",
+          "confidence": "ai",
+          "evidence": "Classic Swiss Black Angus Cheeseburger 26",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Australian Wagyu Cheeseburger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 39,
+          "sourceUrl": "https://www.williamsbutcherstable.ch/en/menu-bern-gurtengasse/",
+          "observedAt": "2026-12-15T11:19:49.004525+00:00",
           "confidence": "ai",
           "evidence": "Australian Wagyu Cheeseburger 39",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T11:19:49.004525+00:00"
     },
     {
       "id": "node/33064271",
@@ -2996,17 +3172,17 @@
           "burgerType": "burger",
           "burgerDiet": "standard",
           "glutenFree": false,
-          "priceChf": 46.0,
-          "sourceUrl": "https://restaurantzebra.ch/wp-content/uploads/2026/11/Abendkarte-1.pdf",
-          "observedAt": "2026-11-17T03:50:42.447220+00:00",
+          "priceChf": 44.0,
+          "sourceUrl": "https://restaurantzebra.ch/wp-content/uploads/2026/12/Abendkarte-1.pdf",
+          "observedAt": "2026-12-15T13:19:52.292899+00:00",
           "confidence": "ai",
-          "evidence": "Zebraburger Laugen Bun, Aioli, Rauchrüebli, Crispy Tofuschnitzel ... Vegan möglich / gf möglich 46.00",
+          "evidence": "Zebraburger Laugen Bun, Aioli, Rauchrüebli, Crispy Tofuschnitzel 44.00 Vegan möglich / gf möglich",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-15T13:19:52.292899+00:00"
     }
   ]
 }
