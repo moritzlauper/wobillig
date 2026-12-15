@@ -110,7 +110,8 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   const GROUND: Record<string, string> = { asphalt: 'auf Asphalt', concrete: 'auf Beton', paving: 'auf Pflastersteinen', gravel: 'auf Kies', grass: 'auf Rasen', ground: 'auf Naturboden', tartan: 'auf Kunststoffbelag', sand: 'auf Sand' };
   function tableText(r: Entry) {
     const parts = [r.material && MATERIAL[r.material], r.net && NET[r.net], r.covered ? 'überdacht' : '', r.ground && GROUND[r.ground],
-      r.condition && CONDITION[r.condition] + (r.checked ? ` (geprüft ${r.checked.slice(0, 4)})` : '')].filter(Boolean);
+      r.condition ? CONDITION[r.condition] + (r.checked ? ` (geprüft ${r.checked.slice(0, 4)})` : '')
+        : r.checked ? `zuletzt vor Ort erfasst ${r.checked.slice(0, 4)}` : ''].filter(Boolean);
     return parts.length ? parts.join(' · ') : '';
   }
   const lightShort = (r: Entry) => r.light === 'lit' ? t('Beleuchtet') : r.light === 'some' ? t('Etwas Licht') : '';

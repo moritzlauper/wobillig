@@ -244,8 +244,7 @@ def tag_census(lighting):
     tables = [o for o in lighting if o.get('tags', {}).get('sport', '').find('table_tennis') >= 0
               or o.get('tags', {}).get('leisure') == 'table_tennis_table']
     keys = Counter(k for o in tables for k in o['tags']
-                   if k.split(':')[0] in ('material', 'net', 'covered', 'condition', 'check_date', 'surface',
-                                          'description', 'colour', 'lit', 'table_tennis', 'survey'))
+                   if k not in ('sport', 'leisure', 'name', 'access', 'fee', 'opening_hours'))
     return len(tables), dict(keys.most_common())
 
 
@@ -600,13 +599,14 @@ def main():
             raise ValueError(f'Only {len(lamps)} lamps from the city; preserving the existing map')
         lighting = overpass(LIGHTING)['elements']
         add_light(data['records'], lighting, lamps)
-        print('OSM detail tags on', *tag_census(lighting))
         data['lightSources'] = ['osm', 'city'] if lamps else ['osm']
         city, credit = 'Stadt Zürich, CC0', 'Stadt Zürich (inkl. öffentliche Beleuchtung, ewz), CC0'
         data['license'] = data['license'].replace(*((city, credit) if lamps else (credit, city)))
         save(path, data)
         print(len(data['records']), 'map entries', Counter(r.get('light', 'dark') for r in data['records']),
               Counter(r.get('lightBy') for r in data['records'] if r.get('light')), len(lamps), 'city lamps')
+        # Last line: the workflow shows it as a notice.
+        print('OSM detail tags on', *tag_census(lighting))
         return
     cache = ROOT / 'scraper/cache/pingpong'
     cache.mkdir(parents=True, exist_ok=True)
