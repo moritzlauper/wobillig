@@ -19,7 +19,9 @@ type Entry = { id: string; name: string; street?: string; lat: number; lon: numb
   note?: string; until?: string; accessArea?: string; municipalSite?: string; noNet?: boolean; approximate?: boolean; aerial?: string; tables?: number;
   schoolNote?: string; sharedSchools?: Record<string, string>; surveyId?: string; aerialYear?: string;
   // Evening light: «lit» enough to play, «some» a lamp or lit path close by (see scripts/pingpong-zuerich.py).
-  light?: 'lit' | 'some'; lightBy?: 'table' | 'area' | 'lamp' | 'path'; lamp?: number; lightArea?: string };
+  light?: 'lit' | 'some'; lightBy?: 'table' | 'area' | 'lamp' | 'path'; lamp?: number; lamps?: [number, number][]; lightArea?: string };
+// Lamps are drawn from this zoom on, where a few metres can be told apart.
+const LAMP_ZOOM = 17;
 
 export function isPingpongPath(path: string, base = '/') {
   const relative = path.startsWith(base) ? path.slice(base.length) : path;
@@ -34,6 +36,7 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
   let entries: Entry[] = [], filtered: Entry[] = [], limit = PAGE, fitPending = false, dataDate = '', lightSources: string[] = [];
   let map: L.Map | undefined, streets: L.TileLayer | undefined, aerial: L.TileLayer | undefined;
   let markers: L.LayerGroup | undefined, locationLayer: L.LayerGroup | undefined;
+  let lampLayer: L.LayerGroup | undefined, selectedLamps: L.LayerGroup | undefined;
   let userPosition: [number, number] | undefined;
   const distances = new Map<Entry, number>();
   const searchIndex = new Map<string, string>();
@@ -105,7 +108,8 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
       : r.lightBy === 'area' ? 'Platz bzw. Spielplatz als beleuchtet erfasst'
       : r.lightBy === 'path' ? 'Beleuchteter Weg direkt daneben' : lamp;
     const extra = r.lightBy === 'area' && lamp ? `, ${lamp}` : '';
-    return `${r.light === 'lit' ? 'Am Abend beleuchtet' : 'Am Abend etwas Licht'}: ${how}${extra}.`;
+    const dots = r.lamps?.length ? ` ${r.lamps.length === 1 ? 'Die Lampe ist' : 'Die Lampen sind'} gelb markiert.` : '';
+    return `${r.light === 'lit' ? 'Am Abend beleuchtet' : 'Am Abend etwas Licht'}: ${how}${extra}.${dots}`;
   }
   function distanceLabel(r: Entry) {
     const km = distances.get(r);
@@ -120,9 +124,13 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Stadt Zürich', maxNativeZoom: 19, maxZoom: 21 }).addTo(map);
     aerial = L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg', { attribution: '© <a href="https://www.swisstopo.admin.ch/">swisstopo</a>', maxNativeZoom: 20, maxZoom: 21 });
     L.control.zoom({ position: 'bottomright', zoomInTitle: t('Vergrössern'), zoomOutTitle: t('Verkleinern') }).addTo(map);
+    lampLayer = L.layerGroup().addTo(map);
+    selectedLamps = L.layerGroup().addTo(map);
     markers = L.layerGroup().addTo(map);
+    map.on('popupclose', () => selectedLamps?.clearLayers());
     locationLayer = L.layerGroup().addTo(map);
     map.on('zoomend', drawMarkers);
+    map.on('moveend', () => { if (map!.getZoom() >= LAMP_ZOOM) drawMarkers(); });
     new ResizeObserver(() => { if (map && el('pingpong-canvas').offsetWidth) map.invalidateSize({ pan: false }); }).observe(el('pingpong-canvas'));
   }
   function setAerial(photo: boolean) {
@@ -165,6 +173,11 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     const route = 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lon + '&travelmode=walking';
     const permalink = new URL(import.meta.env.BASE_URL + PINGPONG_MAP_ID, location.origin);
     permalink.searchParams.set('ort', r.id);
+    selectedLamps?.clearLayers();
+    for (const lamp of r.lamps || []) {
+      L.polyline([position(r), lamp], { color: '#c99a00', weight: 1.5, dashArray: '3 4', interactive: false }).addTo(selectedLamps!);
+      L.circleMarker(lamp, { radius: 7, color: '#7a5d00', weight: 2, fillColor: '#ffd23f', fillOpacity: 1, interactive: false, className: 'pingpong-lamp selected' }).addTo(selectedLamps!);
+    }
     const markup = `<article class="pingpong-details">${status(r)}<h2>${e(r.name)}</h2><small>${e([place(r), distanceLabel(r)].filter(Boolean).join(' · '))}</small>
       ${r.sharedSchools ? `<p>Gemeinsames Schulareal von ${e(sharedGrounds(r))}.</p>` : ''}
       ${r.schoolNote ? `<p>${e(r.schoolNote)}</p>` : ''}
@@ -192,6 +205,17 @@ export function pingpong(navigation: ReturnType<typeof categoryNavigation>, onCl
     if (!map || !markers) return;
     markers.clearLayers();
     const zoom = map.getZoom();
+    lampLayer?.clearLayers();
+    if (zoom >= LAMP_ZOOM) {
+      const bounds = map.getBounds().pad(0.2), seen = new Set<string>();
+      for (const r of filtered) for (const lamp of r.lamps || []) {
+        const key = lamp.join(',');
+        if (seen.has(key) || !bounds.contains(lamp)) continue;
+        seen.add(key);
+        L.circleMarker(lamp, { radius: 5, color: '#7a5d00', weight: 1.5, fillColor: '#ffd23f', fillOpacity: 0.95, className: 'pingpong-lamp' })
+          .bindTooltip(t('Lampe'), { direction: 'top' }).addTo(lampLayer!);
+      }
+    }
     const groups: { anchor: L.Point; rows: Entry[] }[] = [];
     for (const r of filtered) {
       const px = map.project(position(r), zoom);

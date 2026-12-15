@@ -16,6 +16,7 @@ export const en: Record<string, string> = {
   'Gut beleuchtet': 'Well lit',
   'Beleuchtet': 'Lit',
   'Etwas Licht': 'Some light',
+  'Lampe': 'Lamp',
   'Stadtkreis': 'District',
   'Ganze Stadt': 'Whole city',
   'Schule, Park, Strasse': 'School, park, street',

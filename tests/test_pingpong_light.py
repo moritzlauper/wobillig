@@ -30,8 +30,9 @@ def test_lit_table_tag_wins():
 
 
 def test_city_lamp_distance_decides_how_much_light():
-    assert pp.Light([], [lamp_feature(8)]).at(TABLE, {}) == {'light': 'lit', 'lightBy': 'lamp', 'lamp': 8}
-    assert pp.Light([], [lamp_feature(22)]).at(TABLE, {}) == {'light': 'some', 'lightBy': 'lamp', 'lamp': 22}
+    near, far = pp.Light([], [lamp_feature(8)]).at(TABLE, {}), pp.Light([], [lamp_feature(22)]).at(TABLE, {})
+    assert {k: near[k] for k in ('light', 'lightBy', 'lamp')} == {'light': 'lit', 'lightBy': 'lamp', 'lamp': 8}
+    assert {k: far[k] for k in ('light', 'lightBy', 'lamp')} == {'light': 'some', 'lightBy': 'lamp', 'lamp': 22}
     assert pp.Light([], [lamp_feature(45)]).at(TABLE, {}) == {}
     # A table explicitly mapped as unlit only gets «some», even next to a lamp.
     assert pp.Light([], [lamp_feature(5)]).at(TABLE, {'lit': 'no'})['light'] == 'some'
@@ -65,10 +66,19 @@ def test_add_light_keeps_entries_and_skips_approximate_ones():
     rows = [{'id': 'node/7', 'lat': TABLE.y, 'lon': TABLE.x, 'name': 'A', 'light': 'lit', 'lightBy': 'table'},
             {'id': 'city/sp1', 'lat': TABLE.y, 'lon': TABLE.x, 'name': 'B', 'approximate': True, 'light': 'lit'}]
     pp.add_light(rows, lighting, [])
-    assert rows[0] == {'id': 'node/7', 'lat': TABLE.y, 'lon': TABLE.x, 'name': 'A', 'light': 'some', 'lightBy': 'lamp', 'lamp': 9}
+    assert rows[0] == {'id': 'node/7', 'lat': TABLE.y, 'lon': TABLE.x, 'name': 'A', 'light': 'some', 'lightBy': 'lamp', 'lamp': 9,
+                       'lamps': [[round(y, 6), round(x, 6)]]}
     assert 'light' not in rows[1]
 
 
 def test_lv95_lamps_are_converted():
     lon, lat = pp.lv95_to_wgs84(2683250, 1247950)  # Zürich HB, about
     assert abs(lon - 8.540) < 0.002 and abs(lat - 47.378) < 0.002
+
+
+def test_the_lamps_that_matter_are_stored_nearest_first():
+    lamps = [lamp_feature(m) for m in (25, 6, 40, 14, 18, 29)]
+    r = pp.Light([], lamps).at(TABLE, {})
+    assert r['lamp'] == 6 and len(r['lamps']) == pp.LAMPS_SHOWN
+    east = [round((lon - TABLE.x) * 75400) for _, lon in r['lamps']]
+    assert east == [6, 14, 18, 25]  # 40 m is too far, the fifth within 30 m is left out

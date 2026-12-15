@@ -70,6 +70,7 @@ BATH_URL = 'https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/sport-
 # the ball, if dimly. Lamps from the city's public lighting register and OSM.
 LIT_VALUES = {'yes', '24/7', 'automatic', 'interval', 'limited', 'sunset-sunrise', 'dusk-dawn'}
 LAMP_LIT, LAMP_SOME, PATH_SOME = 12, 30, 12
+LAMPS_SHOWN = 4  # lamps stored per table for the map, nearest first
 SMALL_AREA = {'pitch', 'playground', 'sports_centre', 'track', 'fitness_station'}
 # Lights for shipping do not light anything on land.
 NOT_ON_LAND = re.compile(r'schiff', re.I)
@@ -184,7 +185,7 @@ def add_light(rows, lighting, lamps):
     light = Light(lighting, lamps)
     tags = {osm_id(o): o.get('tags', {}) for o in lighting}
     for row in rows:
-        for field in ('light', 'lightBy', 'lamp', 'lightArea'):
+        for field in ('light', 'lightBy', 'lamp', 'lamps', 'lightArea'):
             row.pop(field, None)
         if not row.get('approximate'):
             row.update(light.at(Point(row['lon'], row['lat']), tags.get(row['id'], {})))
@@ -223,25 +224,35 @@ class Light:
             if not g.is_empty:
                 c = g.centroid
                 points.append(lv95_to_wgs84(c.x, c.y) if c.x > 1000 else (c.x, c.y))
+        self.lamp_points = points
         self.lamp_tree = STRtree([Point(x * 75400, y * 111180) for x, y in points]) if points else None
+
+    def near(self, metric):
+        """Lamps within LAMP_SOME metres, nearest first: (metres, [lat, lon])."""
+        if self.lamp_tree is None:
+            return []
+        hits = self.lamp_tree.query(metric.buffer(LAMP_SOME))
+        found = sorted((metric.distance(self.lamp_tree.geometries[i]), i) for i in hits)
+        return [(d, [round(self.lamp_points[i][1], 6), round(self.lamp_points[i][0], 6)])
+                for d, i in found if d <= LAMP_SOME][:LAMPS_SHOWN]
 
     def at(self, p, tags):
         own = (tags.get('lit') or '').lower()
         if lit(tags):
-            return {'light': 'lit', 'lightBy': 'table'}
+            near = self.near(Point(p.x * 75400, p.y * 111180))
+            return {'light': 'lit', 'lightBy': 'table', **({'lamps': [pos for _, pos in near]} if near else {})}
         metric = Point(p.x * 75400, p.y * 111180)
-        lamp = None
-        if self.lamp_tree is not None:
-            _, metres = self.lamp_tree.query_nearest(metric, all_matches=False, return_distance=True)
-            lamp = round(float(metres[0])) if len(metres) else None
+        near = self.near(metric)
+        lamp = round(near[0][0]) if near else None
+        shown = {'lamp': lamp, 'lamps': [pos for _, pos in near]} if near else {}
         area = next((a for a in self.areas.at(p)), None)
         small = area is not None and (area['tags'].get('leisure') in SMALL_AREA or area['tags'].get('sport'))
         if small:
-            return {'light': 'lit', 'lightBy': 'area', 'lightArea': osm_id(area), **({'lamp': lamp} if lamp is not None and lamp <= LAMP_SOME else {})}
+            return {'light': 'lit', 'lightBy': 'area', 'lightArea': osm_id(area), **shown}
         if lamp is not None and lamp <= LAMP_LIT and own != 'no':
-            return {'light': 'lit', 'lightBy': 'lamp', 'lamp': lamp}
-        if lamp is not None and lamp <= LAMP_SOME:
-            return {'light': 'some', 'lightBy': 'lamp', 'lamp': lamp}
+            return {'light': 'lit', 'lightBy': 'lamp', **shown}
+        if lamp is not None:
+            return {'light': 'some', 'lightBy': 'lamp', **shown}
         if self.path_tree is not None:
             _, metres = self.path_tree.query_nearest(metric, all_matches=False, return_distance=True)
             if len(metres) and metres[0] <= PATH_SOME:
