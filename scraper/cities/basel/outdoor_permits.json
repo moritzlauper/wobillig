@@ -1,9 +1,9 @@
 {
   "source": "https://data.bs.ch/explore/dataset/100018/",
   "license": "CC BY 4.0",
-  "retrievedAt": "2026-11-17",
-  "currentPermits": 399,
-  "matchedPermits": 273,
+  "retrievedAt": "2026-12-15",
+  "currentPermits": 398,
+  "matchedPermits": 271,
   "venues": {
     "node/10031814189": {
       "season": "unspecified",
@@ -169,7 +169,9 @@
       ]
     },
     "node/11163250005": {
-      "season": "unspecified",
+      "season": "seasonal",
+      "from": "02-15",
+      "until": "11-15",
       "areaM2": 24.0,
       "permitIds": [
         "9036945"
@@ -1756,9 +1758,7 @@
       ]
     },
     "node/5765337053": {
-      "season": "seasonal",
-      "from": "02-15",
-      "until": "11-15",
+      "season": "unspecified",
       "areaM2": 81.0,
       "permitIds": [
         "9030029"
@@ -1855,16 +1855,6 @@
       ],
       "permitNames": [
         "CAFE ST. TROPEZ"
-      ]
-    },
-    "node/585056537": {
-      "season": "unspecified",
-      "areaM2": 21.0,
-      "permitIds": [
-        "9031533"
-      ],
-      "permitNames": [
-        "KLYBECKCASINO"
       ]
     },
     "node/585184294": {
@@ -2018,6 +2008,16 @@
         "Cuba Bar / El Mexicano"
       ]
     },
+    "node/6372498653": {
+      "season": "unspecified",
+      "areaM2": 74.5,
+      "permitIds": [
+        "9167351"
+      ],
+      "permitNames": [
+        "NOMA"
+      ]
+    },
     "node/6372546501": {
       "season": "year",
       "areaM2": 8.0,
@@ -2140,16 +2140,6 @@
       ],
       "permitNames": [
         "PINAR"
-      ]
-    },
-    "node/7003029881": {
-      "season": "year",
-      "areaM2": 46.0,
-      "permitIds": [
-        "9019843"
-      ],
-      "permitNames": [
-        "CASA PICCOLA ITALIA"
       ]
     },
     "node/7178593691": {
@@ -2430,16 +2420,6 @@
       "permitNames": [
         "DIO MIO",
         "DIO/MIO"
-      ]
-    },
-    "node/9006190876": {
-      "season": "unspecified",
-      "areaM2": 42.5,
-      "permitIds": [
-        "9087919"
-      ],
-      "permitNames": [
-        "THE AULD DUBLINER"
       ]
     },
     "node/9006432485": {
