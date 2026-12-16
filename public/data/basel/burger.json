@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T09:28:42.706234+00:00",
-  "discoveredAt": "2026-11-17T15:08:05.626214+00:00",
+  "generatedAt": "2026-12-16T01:56:17.537616+00:00",
+  "discoveredAt": "2026-12-16T01:56:17.537616+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "removed": [],
   "bars": [
@@ -35,7 +35,96 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
+    },
+    {
+      "id": "node/13110679208",
+      "name": "Astro Fries",
+      "lat": 47.5596511,
+      "lon": 7.587729,
+      "type": "fast_food",
+      "address": "Marktgasse 3",
+      "postcode": "4051",
+      "website": "https://astrofries.ch/",
+      "cuisine": [
+        "fries"
+      ],
+      "openingHours": "Tu-Fr 11:30-22:00; Sa 12:00-22:00; Su,PH 12:00-21:00",
+      "outdoor": true,
+      "offers": [
+        {
+          "name": "Double Cheese Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Double Cheese Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Astro Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Astro Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Chili Cheese Chicken Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Chili Cheese Chicken Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Classic Chicken Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Classic Chicken Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Gochujang Glazed Chicken Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Gochujang Glazed Chicken Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4665834588",
@@ -53,50 +142,78 @@
       "outdoor": true,
       "offers": [
         {
-          "name": "Smashburger",
+          "name": "Double Cheese Burger",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 16,
-          "sourceUrl": "https://astrofries.ch/standorte/feldbergstrasse/menu-feldbergstrasse/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "SMASHBURGER 16 DOUBLE CHEESEBURGER 100% SWISS BEEF POTATO BUN",
+          "evidence": "Double Cheese Burger 16",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Veggie Smashburger",
-          "volumeMl": null,
-          "burgerType": "burger",
-          "burgerDiet": "vegetarian",
-          "glutenFree": false,
-          "priceChf": 16,
-          "sourceUrl": "https://astrofries.ch/standorte/feldbergstrasse/menu-feldbergstrasse/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "VEGGIE SMASHBURGER 16 DOUBLE CHEESEBURGER POTATO BUN, KETCHUP, MUSTARD, DOUBLE BEYOND MEAT PATTY",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Chicken Burger",
+          "name": "Astro Burger",
           "volumeMl": null,
           "burgerType": "burger",
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 16,
-          "sourceUrl": "https://astrofries.ch/standorte/feldbergstrasse/menu-feldbergstrasse/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "CHICKEN BURGER 16 CHILI CHEESE CHICKEN BURGER 100% SWISS CHICKEN",
+          "evidence": "Astro Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Chili Cheese Chicken Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Chili Cheese Chicken Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Classic Chicken Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Classic Chicken Burger 16",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Gochujang Glazed Chicken Burger",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 16,
+          "sourceUrl": "https://astrofries.ch/standorte/schifflande/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Gochujang Glazed Chicken Burger 16",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2074770492",
@@ -160,7 +277,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/385647957",
@@ -361,7 +478,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7529438648",
@@ -562,7 +679,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9871385224",
@@ -762,8 +879,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:36:36.257259+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6804284317",
@@ -821,8 +938,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:17:26.467470+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5693840423",
@@ -867,7 +984,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7871792488",
@@ -912,7 +1029,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6372498649",
@@ -958,8 +1075,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:22:24.916014+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9677739617",
@@ -1045,8 +1162,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:57:07.918717+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4840045318",
@@ -1554,8 +1671,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:10:24.325337+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8059059296",
@@ -1579,10 +1696,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 19.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "RÖSTIGRABEN Bœuf, sauce aïoli 19.40 24.90",
+          "evidence": "RÖSTIGRABEN 19.40 24.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1593,10 +1710,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 18.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "MEXICANA BEEF Bœuf, chorizo (porc) 18.40 23.90",
+          "evidence": "MEXICANA BEEF 18.40 23.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1607,10 +1724,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 17.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "YO GINZA BEEF Bœuf, teriyaki sauce 17.40 22.90",
+          "evidence": "YO GINZA BEEF 17.40 22.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1621,10 +1738,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 17.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "VIVA ESPAÑA Bœuf, fromage de chèvre 17.40 22.90",
+          "evidence": "VIVA ESPAÑA 17.40 22.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1635,10 +1752,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 17.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "ELVIS BLUE CHEESE Bœuf, gorgonzola 17.40 22.90",
+          "evidence": "ELVIS BLUE CHEESE 17.40 22.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1649,10 +1766,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 16.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "BACON AVOCADO BEEF Bœuf, bacon (porc) 16.40 21.90",
+          "evidence": "BACON AVOCADO BEEF 16.40 21.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1663,10 +1780,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 15.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "SMOKY BIG CHEESE AND BACON Bœuf, cheddar 15.40 20.90",
+          "evidence": "SMOKY BIG CHEESE AND BACON 15.40 20.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1677,10 +1794,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 13.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "BIG CHEESE Bœuf, cheddar, ketchup 13.40 18.90",
+          "evidence": "BIG CHEESE 13.40 18.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1691,38 +1808,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 12.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "BIG BEEF Bœuf, ketchup, confit d'oignons 12.40 17.90",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Smokin' Holy Cowboy",
-          "volumeMl": null,
-          "burgerType": "burger",
-          "burgerDiet": "standard",
-          "glutenFree": false,
-          "priceChf": 22.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "SMOKIN' HOLY COWBOY Double bœuf, double cheddar 22.40 27.90",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "King Kong Carnivore",
-          "volumeMl": null,
-          "burgerType": "burger",
-          "burgerDiet": "standard",
-          "glutenFree": false,
-          "priceChf": 22.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "KING KONG CARNIVORE Double bœuf, double bacon (porc) 22.40 27.90",
+          "evidence": "BIG BEEF 12.40 17.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1733,10 +1822,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 19.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "MEXICANA CHICKEN Poulet, cheddar, chorizo (porc) 19.40 24.90",
+          "evidence": "MEXICANA CHICKEN 19.40 24.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1747,10 +1836,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 18.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "CAMEMBERT CRANBERRY Poulet, camembert 18.40 23.90",
+          "evidence": "CAMEMBERT CRANBERRY 18.40 23.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1761,10 +1850,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 17.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "BACON AVOCADO CHICKEN Poulet, bacon (porc) 17.40 22.90",
+          "evidence": "BACON AVOCADO CHICKEN 17.40 22.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1775,10 +1864,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 16.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "BBQ CHICK'N'CHEESE Poulet, cheddar, lime basil mayo 16.40 21.90",
+          "evidence": "BBQ CHICK'N'CHEESE 16.40 21.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1789,10 +1878,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 15.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "THE CHICKEN Poulet, lime basil mayo 15.40 20.90",
+          "evidence": "THE CHICKEN 15.40 20.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1803,10 +1892,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 20.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "CAJUN CRUNCH Poulet crispy, cheddar, bacon (porc) 20.40 25.90",
+          "evidence": "CAJUN CRUNCH 20.40 25.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1817,10 +1906,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 19.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "CRISPY CHICKEN CLUB Poulet crispy, cheddar, bacon 19.90 25.40",
+          "evidence": "CRISPY CHICKEN CLUB 19.90 25.40",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1831,10 +1920,10 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 19.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "BUFFALO CRISPY CHICKEN Poulet crispy, purée de cornichons 19.40 24.90",
+          "evidence": "BUFFALO CRISPY CHICKEN 19.40 24.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1845,10 +1934,38 @@
           "burgerDiet": "standard",
           "glutenFree": false,
           "priceChf": 19.4,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "KATSU CURRY CRUNCH Poulet crispy, purée de cornichons 19.40 24.90",
+          "evidence": "KATSU CURRY CRUNCH 19.40 24.90",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Smokin' Holy Cowboy",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 22.4,
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "SMOKIN' HOLY COWBOY 22.40 27.90",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "King Kong Carnivore",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "standard",
+          "glutenFree": false,
+          "priceChf": 22.4,
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "KING KONG CARNIVORE 22.40 27.90",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1859,24 +1976,10 @@
           "burgerDiet": "vegetarian",
           "glutenFree": false,
           "priceChf": 16.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "AZTEC VEGGIE Veggie patty, cheddar, red bean salsa 16.90 21.90",
-          "sourcePage": 2,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Veggie Chèvre",
-          "volumeMl": null,
-          "burgerType": "burger",
-          "burgerDiet": "vegetarian",
-          "glutenFree": false,
-          "priceChf": 16.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "VEGGIE CHÈVRE Veggie patty, fromage de chèvre, miel 16.90 21.90",
+          "evidence": "AZTEC VEGGIE 16.90 21.90",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1887,10 +1990,10 @@
           "burgerDiet": "vegetarian",
           "glutenFree": false,
           "priceChf": 14.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "VEGGIE ZEST Veggie patty, funky salsa, lime basil mayo 14.90 19.90",
+          "evidence": "VEGGIE ZEST 14.90 19.90",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         },
@@ -1901,16 +2004,30 @@
           "burgerDiet": "vegetarian",
           "glutenFree": false,
           "priceChf": 13.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "THE VEGGIE Veggie patty, lime basil mayo, apple chutney 13.90 18.90",
+          "evidence": "THE VEGGIE 13.90 18.90",
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Veggie Chèvre",
+          "volumeMl": null,
+          "burgerType": "burger",
+          "burgerDiet": "vegetarian",
+          "glutenFree": false,
+          "priceChf": 16.9,
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "VEGGIE CHÈVRE 16.90 21.90",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2215970143",
@@ -1940,8 +2057,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:11:45.326880+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9800319929",
@@ -1975,7 +2092,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/11368724666",
@@ -2047,8 +2164,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:30:21.057101+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/593639050",
@@ -2191,7 +2308,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/12076469769",
@@ -2217,7 +2334,7 @@
           "glutenFree": false,
           "priceChf": 14,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "CLASSIC SMASH 14.- Double Smash (150g) American Cheese (Cheddar), Weisse Zwiebel, Pickles, Ketchup, Senf",
           "sourcePage": 1,
@@ -2231,7 +2348,7 @@
           "glutenFree": false,
           "priceChf": 17,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "HOT MEXICAN 17.- Double Smash (150g), American Cheese (Cheddar), Lettuce, Spicy Salsa, Guacamole",
           "sourcePage": 1,
@@ -2245,7 +2362,7 @@
           "glutenFree": false,
           "priceChf": 15,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "McDREAMY 15.- Double Smash (150g), American Cheese (Cheddar), Lettuce, Rote Zwiebel, Tomate, Pickles, Home Sauce",
           "sourcePage": 1,
@@ -2259,7 +2376,7 @@
           "glutenFree": false,
           "priceChf": 15,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "ARGENTINO 15.- Double Smash (150g), Rucola, American Cheese (Cheddar), Chimichurri, Tomate",
           "sourcePage": 1,
@@ -2273,7 +2390,7 @@
           "glutenFree": false,
           "priceChf": 17,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "BÜNZLI BÖRGER 17.- Doppel Smäshli (150g), Rucola, Raclette Käse, Rösti, Bacon",
           "sourcePage": 1,
@@ -2287,7 +2404,7 @@
           "glutenFree": false,
           "priceChf": 17,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "BACON BBQ 17.- Double Smash (150g), Bacon, American Cheese (Cheddar), Rotkabis Salat, Rote Zwiebel, BBQ Sauce",
           "sourcePage": 1,
@@ -2301,7 +2418,7 @@
           "glutenFree": false,
           "priceChf": 21,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "MEGATRON 21.- Triple Smash (225g), Bacon, 2x American Cheese (Cheddar), Weisskabis Salat",
           "sourcePage": 1,
@@ -2315,7 +2432,7 @@
           "glutenFree": false,
           "priceChf": 18,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "CHEESE US CRUST 18.- Knusprige Pouletbrust, 2xAmerican Cheese (Cheddar), Lettuce, Pickles, Mayo",
           "sourcePage": 1,
@@ -2329,7 +2446,7 @@
           "glutenFree": false,
           "priceChf": 18,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "MR. MIYAGI 18.- Knusprige Pouletbrust, Weisskabis Salat, Karotten, Teriyaki, Karotten, Mayo",
           "sourcePage": 1,
@@ -2343,7 +2460,7 @@
           "glutenFree": false,
           "priceChf": 16,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "PLAN B 16.– Plant-based \"Rind\", Lettuce, Rote Zwiebel, Tomate, Pickles, Vegan Home Sauce (Vegan Brioche Bun)",
           "sourcePage": 1,
@@ -2357,7 +2474,7 @@
           "glutenFree": false,
           "priceChf": 16,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "CRISPY AUBERGINE 16.- Hausgemachte knusprige Aubergine, Lettuce, Pickles, Vegan Home Sauce (Vegan Brioche Bun)",
           "sourcePage": 1,
@@ -2371,7 +2488,7 @@
           "glutenFree": false,
           "priceChf": 16,
           "sourceUrl": "https://www.pandasmashburger.ch/menu-panda",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "HALLOUMI 16.- Halloumi Grill Käse, Rucola, Tomate, Rotkabis, Home Sauce",
           "sourcePage": 1,
@@ -2379,7 +2496,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6047355929",
@@ -2409,8 +2526,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:19:20.086823+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/586283598",
@@ -2484,8 +2601,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:37:53.935480+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6133118090",
@@ -2516,7 +2633,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2485517211",
@@ -2548,8 +2665,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:27:11.758501+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3811616615",
@@ -2778,7 +2895,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8060373608",
@@ -3005,7 +3122,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5377769532",
@@ -3036,7 +3153,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3751874033",
@@ -3061,15 +3178,15 @@
           "glutenFree": false,
           "priceChf": 14.0,
           "sourceUrl": "https://vegitat.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Cigköfte Burger 14,00 CHF Zubereitet mit Zutaten und Sauce nach Wahl; Menu: alles 100% pflanzlich",
+          "evidence": "Cigköfte Burger 14,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4031085803",
@@ -3094,15 +3211,15 @@
           "glutenFree": false,
           "priceChf": 14.0,
           "sourceUrl": "https://vegitat.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Cigköfte Burger 14,00 CHF Zubereitet mit Zutaten und Sauce nach Wahl; Menu: alles 100% pflanzlich",
+          "evidence": "Cigköfte Burger 14,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2984329486",
@@ -3132,8 +3249,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:47:19.260449+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4031088875",
@@ -3163,8 +3280,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:22:38.139631+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13637537873",
@@ -3362,8 +3479,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:26:57.807395+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5157189625",
@@ -3377,7 +3494,7 @@
       "cuisine": [
         "lebanese"
       ],
-      "openingHours": "Mo-Sa 11:00-23:00",
+      "openingHours": "Mo-Su 11:00-23:00",
       "outdoor": true,
       "offers": [
         {
@@ -3437,8 +3554,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:03:03.651489+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9914824152",
@@ -3512,8 +3629,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:02:47.290557+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/698552423",
@@ -3543,8 +3660,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:20:13.787313+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     }
   ]
 }

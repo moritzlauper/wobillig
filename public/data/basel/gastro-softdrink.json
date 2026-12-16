@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:28:42.694404+00:00",
+  "generatedAt": "2026-12-16T01:56:17.537616+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "category": "softdrink",
   "removed": [],
@@ -67,7 +67,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/585184294",
@@ -131,8 +131,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:31:17.597127+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6556102796",
@@ -208,8 +208,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:05:57.443071+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13894492703",
@@ -273,8 +273,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:41:23.941325+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/593079669",
@@ -285,8 +285,8 @@
       "address": "Steinenbachgässlein 34",
       "postcode": "4051",
       "website": "https://www.baltazarbar.ch/",
-      "openingHours": null,
       "cuisine": [],
+      "openingHours": null,
       "outdoor": true,
       "offers": [
         {
@@ -326,8 +326,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:06:56.786746+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2074770492",
@@ -398,96 +398,12 @@
       "outdoor": false,
       "offers": [
         {
-          "name": "Fanta Lemon 0,5l",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Fanta Lemon 0,5l 4,00 CHF",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Rivella Rot 0,5l",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Rivella Rot 0,5l 4,00 CHF",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Coca Cola 0,5l",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Coca Cola 0,5l 4,00 CHF",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Coca Cola Zero 0,5l",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Coca Cola Zero 0,5l 4,00 CHF",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Sprite 0,5l",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Sprite 0,5l 4,00 CHF",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Fanta Orange 0,5l",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Fanta Orange 0,5l 4,00 CHF",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Fanta Shokata 0,5l",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Fanta Shokata 0,5l 4,00 CHF",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
           "name": "Fanta Lemon",
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Fanta Lemon 0,5l 4,00 CHF",
           "sourcePage": 1,
@@ -498,8 +414,8 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Rivella Rot 0,5l 4,00 CHF",
           "sourcePage": 1,
@@ -510,8 +426,8 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca Cola 0,5l 4,00 CHF",
           "sourcePage": 1,
@@ -522,8 +438,8 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca Cola Zero 0,5l 4,00 CHF",
           "sourcePage": 1,
@@ -534,8 +450,8 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Sprite 0,5l 4,00 CHF",
           "sourcePage": 1,
@@ -546,20 +462,92 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 4.0,
-          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Fanta Orange 0,5l 4,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Fanta Shokata",
+          "name": "Fanta Lemon 0,5l",
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 4.0,
           "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Fanta Lemon 0,5l 4,00 CHF",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Rivella Rot 0,5l",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 4.0,
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Rivella Rot 0,5l 4,00 CHF",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Coca Cola 0,5l",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 4.0,
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Coca Cola 0,5l 4,00 CHF",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Coca Cola Zero 0,5l",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 4.0,
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Coca Cola Zero 0,5l 4,00 CHF",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Sprite 0,5l",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 4.0,
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Sprite 0,5l 4,00 CHF",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Fanta Orange 0,5l",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 4.0,
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "Fanta Orange 0,5l 4,00 CHF",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Fanta Shokata 0,5l",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 4.0,
+          "sourceUrl": "https://www.baslerkebabhaus-basel.ch/",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Fanta Shokata 0,5l 4,00 CHF",
           "sourcePage": 1,
@@ -567,7 +555,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4150413389",
@@ -596,7 +584,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/11163250005",
@@ -650,8 +638,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:32:28.621302+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2663868226",
@@ -665,7 +653,7 @@
       "cuisine": [
         "ramen"
       ],
-      "openingHours": "Tu-Sa 11:00-14:00,18:00-22:00; Mo,Su,PH off",
+      "openingHours": "Tu-Sa 11:30-14:00, 18:00-22:00; Mo,Su off; PH off",
       "outdoor": true,
       "offers": [
         {
@@ -825,8 +813,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:31:58.317080+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7809972322",
@@ -988,8 +976,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:49:52.284950+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/1936100732",
@@ -1161,8 +1149,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:35:33.453877+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/385647957",
@@ -1193,7 +1181,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7529438648",
@@ -1224,7 +1212,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9871385224",
@@ -1266,8 +1254,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:36:36.257259+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8016865752",
@@ -1343,8 +1331,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:56:10.642418+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7625132435",
@@ -1376,8 +1364,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:27:40.931970+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/11835158537",
@@ -1417,8 +1405,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:33:22.726607+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/10652308129",
@@ -1459,7 +1447,7 @@
         }
       ],
       "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/473398645",
@@ -1537,8 +1525,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:11:18.093822+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13200691848",
@@ -1678,8 +1666,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:38:21.504129+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9006499388",
@@ -1733,8 +1721,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:54:53.149911+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/14248554055",
@@ -1775,7 +1763,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4472355417",
@@ -1816,7 +1804,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4828208000",
@@ -1828,7 +1816,7 @@
       "postcode": "4051",
       "website": "https://confiserie-schiesser.ch",
       "cuisine": [],
-      "openingHours": "Mo-Sa 09:00-18:00; Su 10:00-18:00",
+      "openingHours": "Mo-Sa 08:00-18:00; Su 11:30-18:00",
       "outdoor": true,
       "offers": [
         {
@@ -1868,8 +1856,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:55:47.488575+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2074770460",
@@ -1897,8 +1885,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:07:13.185404+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/14174002895",
@@ -1929,7 +1917,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9326577381",
@@ -2062,8 +2050,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:50:58.608696+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5364617921",
@@ -2165,8 +2153,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:53:56.779220+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5364628821",
@@ -2268,8 +2256,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:50:59.333846+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5364651421",
@@ -2371,8 +2359,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:51:16.942255+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8727999200",
@@ -2436,8 +2424,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:50:22.787862+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9006190118",
@@ -2479,8 +2467,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:33:39.456880+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7747207685",
@@ -2546,8 +2534,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:27:58.827245+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7871792488",
@@ -2732,7 +2720,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3811616609",
@@ -2832,8 +2820,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:59:08.620299+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6372498649",
@@ -3043,8 +3031,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:22:24.916014+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13902829473",
@@ -3120,8 +3108,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:52:10.535212+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/10884236353",
@@ -3363,8 +3351,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:57:07.918717+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/11368724658",
@@ -3387,7 +3375,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.0,
           "sourceUrl": "https://www.gruenpfahlmeze.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Eistee 0,5l 5,00 CHF",
           "sourcePage": 1,
@@ -3399,7 +3387,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.0,
           "sourceUrl": "https://www.gruenpfahlmeze.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca-Cola 0,45l 5,00 CHF",
           "sourcePage": 1,
@@ -3411,7 +3399,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.0,
           "sourceUrl": "https://www.gruenpfahlmeze.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Fanta 0,45l 5,00 CHF",
           "sourcePage": 1,
@@ -3423,7 +3411,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.0,
           "sourceUrl": "https://www.gruenpfahlmeze.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca-Cola Zero 0,45l 5,00 CHF",
           "sourcePage": 1,
@@ -3431,7 +3419,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4840045318",
@@ -3593,8 +3581,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:10:24.325337+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8059059296",
@@ -3616,8 +3604,8 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_de.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-de.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "APFELSAFT | SCHORLE 50CL 3.90",
           "sourcePage": 2,
@@ -3628,8 +3616,8 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_de.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-de.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "EISTEE 50CL 3.90",
           "sourcePage": 2,
@@ -3640,20 +3628,44 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_en.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "HOLY COLA 50CL 3.90",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Apple juice | Schorle",
+          "name": "Ice Tea 50cl",
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_en.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-en.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "ICE TEA 50CL 3.90",
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Holy Cola 50cl",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 3.9,
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-en.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
+          "confidence": "ai",
+          "evidence": "HOLY COLA 50CL 3.90",
+          "sourcePage": 2,
+          "extractionModel": "claude-haiku-5-5"
+        },
+        {
+          "name": "Apple Juice | Schorle 50cl",
+          "volumeMl": 500,
+          "gastroType": "softdrink",
+          "priceChf": 3.9,
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-en.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "APPLE JUICE | SCHORLE 50CL 3.90",
           "sourcePage": 2,
@@ -3664,44 +3676,20 @@
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_en.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "ICE TEA 50CL 3.90",
           "sourcePage": 2,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Ice Tea 50cl",
+          "name": "Schorle",
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "ICE TEA 50CL Citron | Pêche | Herbes des Alpes 3.90",
-          "sourcePage": 2,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Holy Cola 50cl",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "HOLY COLA 50CL Original | Sugar free 3.90",
-          "sourcePage": 2,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Jus DE Pomme | Schorle 50cl",
-          "volumeMl": 500,
-          "gastroType": "softdrink",
-          "priceChf": 3.9,
-          "sourceUrl": "https://holycow.ch/wp-content/uploads/2026/10/Menu-HolyCow-20261012_fr.pdf",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "sourceUrl": "https://holycow.ch/wp-content/uploads/holycow-menu-fr.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "JUS DE POMME | SCHORLE 50CL 3.90",
           "sourcePage": 2,
@@ -3709,7 +3697,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7598139857",
@@ -3785,8 +3773,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:29:13.701559+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2987527171",
@@ -3838,8 +3826,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:51:13.899063+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/10608357008",
@@ -3965,8 +3953,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:54:50.281281+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "way/225127782",
@@ -4006,8 +3994,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:10:21.446826+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2215970143",
@@ -4071,8 +4059,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:11:45.326880+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6372498635",
@@ -4083,10 +4071,10 @@
       "address": "Steinenvorstadt 55",
       "postcode": "4051",
       "website": "https://www.kuechlin.ch/",
-      "openingHours": "Mo 11:00-23:00; Tu-Fr 11:00-24:00; Sa 00:00-02:00,11:00-24:00; Su 00:00-02:00,14:00-23:00",
       "cuisine": [
         "international"
       ],
+      "openingHours": "Mo 11:00-23:00; Tu-Fr 11:00-24:00; Sa 00:00-02:00,11:00-24:00; Su 00:00-02:00,14:00-23:00",
       "outdoor": true,
       "offers": [
         {
@@ -4102,8 +4090,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:27:07.212037+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/585133165",
@@ -4157,8 +4145,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:26:12.489119+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13061564803",
@@ -4210,8 +4198,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:10:41.533779+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3888881365",
@@ -4323,8 +4311,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:55:42.285273+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5691850621",
@@ -4388,8 +4376,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:55:20.522289+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4144545589",
@@ -4431,8 +4419,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:03:44.817929+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9800319929",
@@ -4475,8 +4463,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:56:40.856606+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9269725977",
@@ -4540,8 +4528,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:59:45.851307+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7778233543",
@@ -4653,8 +4641,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:16:07.371273+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3207784678",
@@ -4675,7 +4663,7 @@
           "gastroType": "softdrink",
           "priceChf": 6.0,
           "sourceUrl": "https://www.musical-grill.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca-Cola Zero 0,5l 6,00 CHF",
           "sourcePage": 1,
@@ -4687,31 +4675,31 @@
           "gastroType": "softdrink",
           "priceChf": 6.0,
           "sourceUrl": "https://www.musical-grill.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Rivella 0,5l 6,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Ice Tea 0,5l",
+          "name": "Ice Tea",
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 6.0,
           "sourceUrl": "https://www.musical-grill.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Ice Tea 0,5l 6,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Coca-Cola 0,5l",
+          "name": "Coca-Cola",
           "volumeMl": 500,
           "gastroType": "softdrink",
           "priceChf": 6.0,
           "sourceUrl": "https://www.musical-grill.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca-Cola 0,5l 6,00 CHF",
           "sourcePage": 1,
@@ -4723,7 +4711,7 @@
           "gastroType": "softdrink",
           "priceChf": 6.0,
           "sourceUrl": "https://www.musical-grill.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Fanta Orange 0,5l 6,00 CHF",
           "sourcePage": 1,
@@ -4735,7 +4723,7 @@
           "gastroType": "softdrink",
           "priceChf": 6.0,
           "sourceUrl": "https://www.musical-grill.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Sprite 0,5l 6,00 CHF",
           "sourcePage": 1,
@@ -4747,7 +4735,7 @@
           "gastroType": "softdrink",
           "priceChf": 6.0,
           "sourceUrl": "https://www.musical-grill.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Fanta Shokata 0,5l 6,00 CHF",
           "sourcePage": 1,
@@ -4755,7 +4743,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/12718300663",
@@ -4786,7 +4774,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9080191421",
@@ -4840,8 +4828,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:54:32.727085+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3890667653",
@@ -4895,8 +4883,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:54:30.856478+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/1592876743",
@@ -4907,10 +4895,10 @@
       "address": "St. Johanns-Vorstadt 58",
       "postcode": "4056",
       "website": "https://www.negishi.ch/de/basel-johanniterbruecke",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "sushi"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -4986,8 +4974,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:49:54.741055+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/593639027",
@@ -4998,10 +4986,10 @@
       "address": "Stänzlergasse 7",
       "postcode": "4051",
       "website": "https://www.negishi.ch/basel-steinen",
-      "openingHours": "11:00-23:00",
       "cuisine": [
         "sushi"
       ],
+      "openingHours": "11:00-23:00",
       "outdoor": true,
       "offers": [
         {
@@ -5077,8 +5065,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:49:51.431278+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7540941985",
@@ -5089,8 +5077,8 @@
       "address": "Aeschenvorstadt 24",
       "postcode": "4051",
       "website": "https://www.negishi.ch/basel-drachencenter",
-      "openingHours": null,
       "cuisine": [],
+      "openingHours": null,
       "outdoor": false,
       "offers": [
         {
@@ -5166,8 +5154,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:49:50.037263+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7540821543",
@@ -5178,10 +5166,10 @@
       "address": "Gerbergasse 73",
       "postcode": "4001",
       "website": "https://nooch.ch/basel-barfi",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "asian"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -5257,8 +5245,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:50:16.483038+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3237678599",
@@ -5300,8 +5288,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:05:08.461360+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/122337395",
@@ -5365,8 +5353,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:03:11.685318+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8909393066",
@@ -5588,8 +5576,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:01:46.384046+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9524853160",
@@ -5739,8 +5727,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:08:46.671691+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/11920082769",
@@ -5763,7 +5751,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.5,
           "sourceUrl": "https://piccolo-cibo-buvette.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Cola/Cola Zero 33 cl CHF 5.50",
           "sourcePage": 1,
@@ -5775,7 +5763,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.5,
           "sourceUrl": "https://piccolo-cibo-buvette.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Rivella rot/blau 33 cl CHF 5.50",
           "sourcePage": 1,
@@ -5787,7 +5775,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.5,
           "sourceUrl": "https://piccolo-cibo-buvette.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Fanta 33 cl CHF 5.50",
           "sourcePage": 1,
@@ -5795,7 +5783,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2578294254",
@@ -5935,8 +5923,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:05:25.813145+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4417769694",
@@ -6050,8 +6038,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:26:36.761083+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3888956159",
@@ -6201,8 +6189,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:04:15.987499+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6047355929",
@@ -6254,8 +6242,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:19:20.086823+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2624405472",
@@ -6417,8 +6405,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:14:02.452738+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/582950406",
@@ -6494,8 +6482,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:12:55.711275+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4601277651",
@@ -6583,8 +6571,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:05:31.181164+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/273223709",
@@ -6724,8 +6712,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:23:45.091765+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/11757900217",
@@ -6756,7 +6744,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9381403405",
@@ -6786,8 +6774,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:48:53.455933+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5016417015",
@@ -6877,8 +6865,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:18:01.252900+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/1610930944",
@@ -6918,8 +6906,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:10:55.213174+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/10116280190",
@@ -6995,8 +6983,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:21:14.862346+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9350766920",
@@ -7048,8 +7036,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:24:23.023835+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/292058711",
@@ -7069,8 +7057,8 @@
           "volumeMl": 330,
           "gastroType": "softdrink",
           "priceChf": 5.5,
-          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6ae75825606e454e4eee595e/1793546277324/01+Gartensaal+Speisekarte+Herbst+Karte+2026.pdf",
-          "observedAt": "2026-11-05T23:45:44.472630+00:00",
+          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6b1e8828ba82db6238e31633/1797163048137/01+Gartensaal+Speisekarte+Herbst+Karte+2026+-+Kopie+-+Kopie.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca Cola 33 cl 5.50",
           "sourcePage": 8,
@@ -7081,8 +7069,8 @@
           "volumeMl": 330,
           "gastroType": "softdrink",
           "priceChf": 5.5,
-          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6ae75825606e454e4eee595e/1793546277324/01+Gartensaal+Speisekarte+Herbst+Karte+2026.pdf",
-          "observedAt": "2026-11-05T23:45:44.472630+00:00",
+          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6b1e8828ba82db6238e31633/1797163048137/01+Gartensaal+Speisekarte+Herbst+Karte+2026+-+Kopie+-+Kopie.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Cola Zero 33 cl 5.50",
           "sourcePage": 8,
@@ -7093,8 +7081,8 @@
           "volumeMl": 330,
           "gastroType": "softdrink",
           "priceChf": 5.5,
-          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6ae75825606e454e4eee595e/1793546277324/01+Gartensaal+Speisekarte+Herbst+Karte+2026.pdf",
-          "observedAt": "2026-11-05T23:45:44.472630+00:00",
+          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6b1e8828ba82db6238e31633/1797163048137/01+Gartensaal+Speisekarte+Herbst+Karte+2026+-+Kopie+-+Kopie.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Rivella Rot | Blau 33 cl 5.50",
           "sourcePage": 8,
@@ -7105,16 +7093,16 @@
           "volumeMl": 200,
           "gastroType": "softdrink",
           "priceChf": 5.5,
-          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6ae75825606e454e4eee595e/1793546277324/01+Gartensaal+Speisekarte+Herbst+Karte+2026.pdf",
-          "observedAt": "2026-11-05T23:45:44.472630+00:00",
+          "sourceUrl": "https://static1.squarespace.com/static/69bac1af4e3a801d1a4022b5/t/6b1e8828ba82db6238e31633/1797163048137/01+Gartensaal+Speisekarte+Herbst+Karte+2026+-+Kopie+-+Kopie.pdf",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Tonic Water 20 cl 5.50",
           "sourcePage": 8,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "scrapeStatus": "prices_found",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3758773688",
@@ -7168,8 +7156,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:19:09.484760+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/14178506071",
@@ -7192,7 +7180,7 @@
           "gastroType": "softdrink",
           "priceChf": 5.5,
           "sourceUrl": "https://so.pizza/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "Coca Cola / Zero, Sprite, Schorle 5.50 30 cl",
           "sourcePage": 1,
@@ -7200,7 +7188,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/12533458853",
@@ -7302,8 +7290,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "scrapeStatus": "fetch_failed",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9350766921",
@@ -7393,8 +7381,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:23:22.383338+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4377355190",
@@ -7506,8 +7494,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:29:50.404108+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/11997975469",
@@ -7571,8 +7559,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:11:17.392135+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6133118090",
@@ -7636,8 +7624,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:17:35.455348+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8012279898",
@@ -7655,128 +7643,80 @@
       "outdoor": false,
       "offers": [
         {
-          "name": "Sprite 0,5l",
+          "name": "Sprite",
           "volumeMl": 500,
           "gastroType": "softdrink",
-          "priceChf": 5.0,
+          "priceChf": 5,
           "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Sprite 0,5l 5,00 CHF inkl. Pfand (0,00 CHF), 10,00 CHF/l, 0,5l",
+          "evidence": "Sprite 0,5l 5,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Eistee 0,5l",
+          "name": "Eistee",
           "volumeMl": 500,
           "gastroType": "softdrink",
-          "priceChf": 5.0,
+          "priceChf": 5,
           "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Eistee 0,5l 5,00 CHF Enthält Koffein (25,0 mg/100 ml), inkl. Pfand (0,00 CHF), 10,00 CHF/l, 0,5l",
+          "evidence": "Eistee 0,5l 5,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Eistee 1,5l",
-          "volumeMl": 100,
-          "gastroType": "softdrink",
-          "priceChf": 7.0,
-          "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Eistee 1,5l 7,00 CHF Enthält Koffein (25,0 mg/100 ml), inkl. Pfand (0,00 CHF), 4,67 CHF/l, 1,5l",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Coca Cola Zero 0,5l",
+          "name": "Coca Cola Zero",
           "volumeMl": 500,
           "gastroType": "softdrink",
-          "priceChf": 5.0,
+          "priceChf": 5,
           "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Coca Cola Zero 0,5l 5,00 CHF Enthält Koffein (10,0 mg/100 ml), inkl. Pfand (0,00 CHF), 10,00 CHF/l, 0,5l",
+          "evidence": "Coca Cola Zero 0,5l 5,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Coca Cola Zero 1,5l",
-          "volumeMl": 100,
-          "gastroType": "softdrink",
-          "priceChf": 7.0,
-          "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Coca Cola Zero 1,5l 7,00 CHF Enthält Koffein (10,0 mg/100 ml), inkl. Pfand (0,00 CHF), 4,67 CHF/l, 1,5l",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Fanta 0,5l",
+          "name": "Fanta",
           "volumeMl": 500,
           "gastroType": "softdrink",
-          "priceChf": 5.0,
+          "priceChf": 5,
           "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Fanta 0,5l 5,00 CHF inkl. Pfand (0,00 CHF), 10,00 CHF/l, 0,5l",
+          "evidence": "Fanta 0,5l 5,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Coca Cola 0,5l",
+          "name": "Coca Cola",
           "volumeMl": 500,
           "gastroType": "softdrink",
-          "priceChf": 5.0,
+          "priceChf": 5,
           "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Coca Cola 0,5l 5,00 CHF Enthält Koffein (10,0 mg/100 ml), inkl. Pfand (0,00 CHF), 10,00 CHF/l, 0,5l",
+          "evidence": "Coca Cola 0,5l 5,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         },
         {
-          "name": "Coca Cola 1,5l",
-          "volumeMl": 100,
-          "gastroType": "softdrink",
-          "priceChf": 7.0,
-          "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Coca Cola 1,5l 7,00 CHF Enthält Koffein (10,0 mg/100 ml), inkl. Pfand (0,00 CHF), 4,67 CHF/l, 1,5l",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Coca Cola Light 0,5l",
+          "name": "Coca Cola Light",
           "volumeMl": 500,
           "gastroType": "softdrink",
-          "priceChf": 5.0,
+          "priceChf": 5,
           "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
-          "evidence": "Coca Cola Light 0,5l 5,00 CHF Enthält Koffein (12,0 mg/100 ml), inkl. Pfand (0,00 CHF), 10,00 CHF/l, 0,5l",
-          "sourcePage": 1,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Coca Cola Light 1,5l",
-          "volumeMl": 100,
-          "gastroType": "softdrink",
-          "priceChf": 7.0,
-          "sourceUrl": "https://www.sultansaray.ch/",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
-          "confidence": "ai",
-          "evidence": "Coca Cola Light 1,5l 7,00 CHF Enthält Koffein (12,0 mg/100 ml), inkl. Pfand (0,00 CHF), 4,67 CHF/l, 1,5l",
+          "evidence": "Coca Cola Light 0,5l 5,00 CHF",
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6954999086",
@@ -7840,8 +7780,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:17:30.705058+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2485517211",
@@ -7919,8 +7859,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:27:11.758501+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/1611634279",
@@ -8082,8 +8022,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:54:48.285949+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7457896182",
@@ -8171,8 +8111,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:21:27.037933+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/14352555819",
@@ -8238,8 +8178,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:09:50.437484+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/593094712",
@@ -8675,8 +8615,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:01:32.791276+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6877659262",
@@ -9088,8 +9028,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:01:32.748162+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6349326159",
@@ -9131,8 +9071,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:10:43.037772+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/12299581241",
@@ -9172,8 +9112,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "scrapeStatus": "fetch_failed",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/6318613814",
@@ -9225,8 +9165,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:21:04.740758+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3811616615",
@@ -9280,8 +9220,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:54:14.654910+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/8060373608",
@@ -9333,8 +9273,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:55:42.120935+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3751874033",
@@ -9357,7 +9297,7 @@
           "gastroType": "softdrink",
           "priceChf": 4.9,
           "sourceUrl": "https://vegitat.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "fritz-cola 4,90 CHF 0.33l",
           "sourcePage": 1,
@@ -9365,7 +9305,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4031085803",
@@ -9388,7 +9328,7 @@
           "gastroType": "softdrink",
           "priceChf": 4.9,
           "sourceUrl": "https://vegitat.ch",
-          "observedAt": "2026-11-17T15:08:05.626214+00:00",
+          "observedAt": "2026-12-16T01:56:17.537616+00:00",
           "confidence": "ai",
           "evidence": "fritz-cola 4,90 CHF 0.33l",
           "sourcePage": 1,
@@ -9396,7 +9336,7 @@
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/593094711",
@@ -9520,8 +9460,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:31:48.387475+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4031088875",
@@ -9597,8 +9537,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:22:38.139631+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/5341699522",
@@ -9688,8 +9628,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:28:00.966117+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13637537873",
@@ -9777,8 +9717,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:26:57.807395+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/584725541",
@@ -10034,8 +9974,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:53:26.234525+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13543480945",
@@ -10111,8 +10051,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:21:01.675968+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/1796023933",
@@ -10154,8 +10094,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:17:35.581031+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4601267408",
@@ -10269,8 +10209,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:26:39.535683+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/698552423",
@@ -10310,8 +10250,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:20:13.787313+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/2579987341",
@@ -10459,8 +10399,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:09:44.769272+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T09:28:42.708296+00:00",
-  "discoveredAt": "2026-11-17T15:08:05.626214+00:00",
+  "generatedAt": "2026-12-16T01:56:17.537616+00:00",
+  "discoveredAt": "2026-12-16T01:56:17.537616+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "removed": [],
   "bars": [
@@ -16,7 +16,7 @@
       "cuisine": [
         "ramen"
       ],
-      "openingHours": "Tu-Sa 11:00-14:00,18:00-22:00; Mo,Su,PH off",
+      "openingHours": "Tu-Sa 11:30-14:00, 18:00-22:00; Mo,Su off; PH off",
       "outdoor": true,
       "offers": [
         {
@@ -111,8 +111,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T08:31:58.317080+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/13997991120",
@@ -130,7 +130,7 @@
       "outdoor": false,
       "offers": [],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/4144545589",
@@ -161,8 +161,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T09:03:44.817929+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/10581639707",
@@ -180,7 +180,7 @@
       "outdoor": true,
       "offers": [],
       "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/9080191421",
@@ -302,8 +302,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:54:32.727085+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/3890667653",
@@ -425,8 +425,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:54:30.856478+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/1592876743",
@@ -437,10 +437,10 @@
       "address": "St. Johanns-Vorstadt 58",
       "postcode": "4056",
       "website": "https://www.negishi.ch/de/basel-johanniterbruecke",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "sushi"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -483,8 +483,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:49:54.741055+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/593639027",
@@ -495,10 +495,10 @@
       "address": "Stänzlergasse 7",
       "postcode": "4051",
       "website": "https://www.negishi.ch/basel-steinen",
-      "openingHours": "11:00-23:00",
       "cuisine": [
         "sushi"
       ],
+      "openingHours": "11:00-23:00",
       "outdoor": true,
       "offers": [
         {
@@ -541,8 +541,24 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:49:51.431278+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
+    },
+    {
+      "id": "node/7540941985",
+      "name": "Negishi Sushi Bar",
+      "lat": 47.5528555,
+      "lon": 7.5926713,
+      "type": "restaurant",
+      "address": "Aeschenvorstadt 24",
+      "postcode": "4051",
+      "website": "https://www.negishi.ch/basel-drachencenter",
+      "cuisine": [],
+      "openingHours": null,
+      "outdoor": false,
+      "offers": [],
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/7540821543",
@@ -553,10 +569,10 @@
       "address": "Gerbergasse 73",
       "postcode": "4001",
       "website": "https://nooch.ch/basel-barfi",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "asian"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -599,8 +615,44 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T07:50:16.483038+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
+    },
+    {
+      "id": "node/7540825695",
+      "name": "Nooch",
+      "lat": 47.5587471,
+      "lon": 7.5869101,
+      "type": "restaurant",
+      "address": "Marktplatz 34",
+      "postcode": "4001",
+      "website": "https://nooch.ch/basel-singerhaus",
+      "cuisine": [
+        "asian"
+      ],
+      "openingHours": null,
+      "outdoor": false,
+      "offers": [],
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
+    },
+    {
+      "id": "node/7540841261",
+      "name": "Nooch",
+      "lat": 47.5796916,
+      "lon": 7.5953353,
+      "type": "restaurant",
+      "address": "Hochbergerstrasse 70",
+      "postcode": "4057",
+      "website": "https://www.nooch.ch/nooch-basel-stuecki-shopping",
+      "cuisine": [
+        "asian"
+      ],
+      "openingHours": null,
+      "outdoor": false,
+      "offers": [],
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     },
     {
       "id": "node/1255857521",
@@ -618,7 +670,7 @@
       "outdoor": false,
       "offers": [],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:08:05.626214+00:00"
+      "checkedAt": "2026-12-16T01:56:17.537616+00:00"
     }
   ]
 }
