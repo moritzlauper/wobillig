@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-15T13:36:22.863779+00:00",
+  "generatedAt": "2026-12-16T02:03:43.256757+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
-  "discoveredAt": "2026-11-17T15:25:44.171406+00:00",
+  "discoveredAt": "2026-12-16T02:03:43.256757+00:00",
   "removed": [],
   "bars": [
     {
@@ -20,7 +20,7 @@
       "outdoor": true,
       "offers": [],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2572061811",
@@ -53,8 +53,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:49:10.542596+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/12504239332",
@@ -72,7 +72,7 @@
       "outdoor": false,
       "offers": [],
       "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3271092775",
@@ -129,8 +129,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:26:48.056171+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2988406100",
@@ -174,8 +174,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:52:18.453301+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2400958501",
@@ -193,7 +193,7 @@
       "outdoor": false,
       "offers": [],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/11386034241",
@@ -204,10 +204,10 @@
       "address": "",
       "postcode": "",
       "website": "https://www.miss-miu.ch/de/bern-postparc",
-      "openingHours": "Mo-Su 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "asian"
       ],
+      "openingHours": "Mo-Su 11:00-23:00; Su 12:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -237,8 +237,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:52:48.849150+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3272891441",
@@ -360,8 +360,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:01:29.857945+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6483996052",
@@ -372,10 +372,10 @@
       "address": "",
       "postcode": "",
       "website": "https://www.negishi.ch/de/bern",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "sushi"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -418,8 +418,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:53:18.227055+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2343343289",
@@ -430,11 +430,11 @@
       "address": "Viktoriaplatz 1",
       "postcode": "3013",
       "website": "https://nooch.ch/bern-viktoriaplatz",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "sushi",
         "asian"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -477,8 +477,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:47:27.591184+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/7671137613",
@@ -489,8 +489,8 @@
       "address": "Gilberte-de-Courgenay-Platz 4",
       "postcode": "3027",
       "website": "https://nooch.ch/bern-westside/",
-      "openingHours": "Mo-Sa 10:00-23:00; Su 10:00-22:00",
       "cuisine": [],
+      "openingHours": "Mo-Sa 10:00-23:00; Su 10:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -546,8 +546,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:47:27.048924+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/761255429",
@@ -558,10 +558,10 @@
       "address": "Aarbergergasse 52",
       "postcode": "3011",
       "website": "https://nooch.ch/bern-aarbergergasse",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "asian"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -604,8 +604,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:47:27.519808+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/662759350",
@@ -623,7 +623,7 @@
       "outdoor": false,
       "offers": [],
       "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/14128693245",
@@ -646,9 +646,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://www.tinyfish.ch/menu",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "Nudelsuppen Tantanmen · Satay · Szechuan · Shoyu-Miso CHF 15.50",
+          "evidence": "NUDELSUPPEN Nudelsuppen Tantanmen · Satay · Szechuan · Shoyu-Miso CHF 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -659,9 +659,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Shoyu-Miso je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -672,9 +672,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Tantanmen je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -685,9 +685,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Satay je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -698,16 +698,16 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Szechuan je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6195724374",
@@ -730,9 +730,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://www.tinyfish.ch/menu",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "Nudelsuppen Tantanmen · Satay · Szechuan · Shoyu-Miso CHF 15.50",
+          "evidence": "NUDELSUPPEN Nudelsuppen Tantanmen · Satay · Szechuan · Shoyu-Miso CHF 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -743,9 +743,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Shoyu-Miso je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -756,9 +756,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Tantanmen je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -769,9 +769,9 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Satay je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
@@ -782,16 +782,16 @@
           "ramenType": "ramen",
           "priceChf": 15.5,
           "sourceUrl": "https://cdn.prod.website-files.com/5f16dcd8c5ecc2bea7e28975/6a9622afb43ce4dd929c68a4_Menu%CC%88%20A4%20-%20Winter.pdf",
-          "observedAt": "2026-11-17T15:25:44.171406+00:00",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
           "confidence": "ai",
-          "evidence": "NUDELSUPPEN Szechuan je 15.50",
+          "evidence": "NUDELSUPPEN • Shoyu-Miso • Tantanmen • Satay • Szechuan je 15.50",
           "alcoholFree": true,
           "sourcePage": 1,
           "extractionModel": "claude-haiku-5-5"
         }
       ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/11782849549",
@@ -809,7 +809,7 @@
       "outdoor": false,
       "offers": [],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     }
   ]
 }

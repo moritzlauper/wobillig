@@ -1,9 +1,8 @@
 {
-  "generatedAt": "2026-12-15T13:36:22.854622+00:00",
+  "generatedAt": "2026-12-16T02:03:43.256757+00:00",
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "removed": [
-    "node/286879723",
-    "way/96211624"
+    "node/8349766427"
   ],
   "category": "wine",
   "bars": [
@@ -35,8 +34,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:21:44.387348+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879753",
@@ -138,8 +137,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:02:43.548472+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "way/379582648",
@@ -239,8 +238,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:02:31.135715+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/253201072",
@@ -426,8 +425,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:41:04.344242+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/101292381",
@@ -656,8 +655,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:21:50.024997+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/4688138991",
@@ -690,8 +689,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:21:45.786691+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/1809394316",
@@ -702,10 +701,10 @@
       "address": "Bonstettenstrasse 2",
       "postcode": "3012",
       "website": "https://www.apfelgold.ch",
-      "openingHours": "Th-Su 08:00-18:00",
       "cuisine": [
         "dessert"
       ],
+      "openingHours": "Th-Su 08:00-18:00",
       "outdoor": true,
       "offers": [
         {
@@ -723,55 +722,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:25:36.676450+00:00"
-    },
-    {
-      "id": "node/8349766427",
-      "name": "Asia Höck",
-      "lat": 46.9437576,
-      "lon": 7.4362244,
-      "type": "restaurant",
-      "address": "Monbijoustrasse 29",
-      "postcode": "3011",
-      "website": "https://asiahoeck.ch/",
-      "cuisine": [
-        "asian"
-      ],
-      "openingHours": "Mo-Fr 11:00-14:00,17:30-21:00; Sa-Su 17:30-21:30",
-      "outdoor": true,
-      "offers": [
-        {
-          "name": "Rotwein Primitivo 1dl",
-          "volumeMl": 100,
-          "gastroType": "wine",
-          "priceChf": 4.0,
-          "wineType": "red",
-          "natural": false,
-          "sourceUrl": "https://asiahoeck.ch/Home.html?file=files/Bilder/Karte.pdf&cid=124554",
-          "observedAt": "2026-11-05T23:59:26.527379+00:00",
-          "confidence": "ai",
-          "evidence": "Rotwein Primitivo 1dl, 4.00",
-          "sourcePage": 2,
-          "extractionModel": "claude-haiku-5-5"
-        },
-        {
-          "name": "Rosé Oeil de Perdrix 1dl",
-          "volumeMl": 100,
-          "gastroType": "wine",
-          "priceChf": 4.5,
-          "wineType": "rose",
-          "natural": false,
-          "sourceUrl": "https://asiahoeck.ch/Home.html?file=files/Bilder/Karte.pdf&cid=124554",
-          "observedAt": "2026-11-05T23:59:26.527379+00:00",
-          "confidence": "ai",
-          "evidence": "Rosé Oeil de Perdrix 1dl, 4.50",
-          "sourcePage": 2,
-          "extractionModel": "claude-haiku-5-5"
-        }
-      ],
-      "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/14091131003",
@@ -801,8 +753,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:23:12.157714+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2705367348",
@@ -832,8 +784,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:29:44.951095+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/5151793121",
@@ -863,8 +815,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:25:35.923716+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/745461263",
@@ -896,8 +848,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:44:46.297580+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/14291014339",
@@ -1018,8 +970,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:40:32.614267+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/8920573511",
@@ -1221,7 +1173,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879743",
@@ -1405,8 +1357,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:40:05.325823+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/9272067500",
@@ -1576,8 +1528,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:38:56.881499+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "way/460523809",
@@ -1596,9 +1548,13 @@
         "breakfast",
         "cake",
         "tea",
-        "pastry"
+        "pastry",
+        "fondue",
+        "glühwein",
+        "kaffee",
+        "café"
       ],
-      "openingHours": "Do-So 09:00-22:00",
+      "openingHours": "Th-Su 09:00-21:30",
       "outdoor": true,
       "offers": [
         {
@@ -1658,8 +1614,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:57:37.117846+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/514536836",
@@ -1706,7 +1662,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/559232004",
@@ -1736,8 +1692,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:36:43.219884+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/738207062",
@@ -1825,8 +1781,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:26:30.662308+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/12347717156",
@@ -1862,7 +1818,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/438280382",
@@ -2006,8 +1962,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "fetch_failed",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2572061811",
@@ -2069,8 +2025,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:49:10.542596+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/824801772",
@@ -2103,8 +2059,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:38:38.826616+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/282774266",
@@ -2176,8 +2132,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:59:28.796256+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/1337634616",
@@ -2391,8 +2347,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:37:46.191562+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/13112421546",
@@ -2618,8 +2574,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:37:56.000983+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2337120408",
@@ -2630,8 +2586,8 @@
       "address": "Kornhausplatz 14",
       "postcode": "3011",
       "website": "https://bern.cubabar.ch/",
-      "openingHours": "Mo-Th 08:00-03:30; Fr-Sa 08:00-06:00; Su 08:00-03:30",
       "cuisine": [],
+      "openingHours": "Mo-Th 08:00-03:30; Fr-Sa 08:00-06:00; Su 08:00-03:30",
       "outdoor": false,
       "offers": [
         {
@@ -2649,8 +2605,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:26:25.239001+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/282774221",
@@ -2794,8 +2750,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:50:30.497173+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/5137495924",
@@ -2940,8 +2896,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:43:01.985356+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/7545709020",
@@ -2974,8 +2930,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:43:47.949152+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879727",
@@ -3343,8 +3299,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:36:22.680609+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/598242991",
@@ -3572,8 +3528,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:20:29.748854+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2208907675",
@@ -3619,8 +3575,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "scrapeStatus": "fetch_failed",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/1297306803",
@@ -3804,8 +3760,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:43:08.039937+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/13110086301",
@@ -3816,10 +3772,10 @@
       "address": "Könizstrasse 71",
       "postcode": "3008",
       "website": "https://dimelocantando.ch",
-      "openingHours": "Tu-Fr 11:45-14:30, 18:00-24:00; Sa 17:00-24:00",
       "cuisine": [
         "pasta"
       ],
+      "openingHours": "Tu-Fr 11:45-14:30, 18:00-24:00; Sa 17:00-24:00",
       "outdoor": false,
       "offers": [
         {
@@ -3921,8 +3877,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:42:02.807132+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/9547726418",
@@ -3952,8 +3908,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:45:22.419264+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/540599716",
@@ -3985,8 +3941,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:42:01.872360+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/444434142",
@@ -4130,8 +4086,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:26:21.507337+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/283213503",
@@ -4161,8 +4117,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:40:40.696589+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/278791780",
@@ -4332,8 +4288,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:46:37.654426+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2915897849",
@@ -4421,8 +4377,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:36:51.854214+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/614862146",
@@ -4578,8 +4534,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:46:26.354107+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/277019735",
@@ -4735,8 +4691,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:52:43.545174+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6552336713",
@@ -4836,8 +4792,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:45:32.112521+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/282774244",
@@ -4867,8 +4823,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:50:31.666724+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/5703484736",
@@ -4940,8 +4896,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:50:58.704512+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/259025158",
@@ -5041,8 +4997,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:17:13.285759+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/265627185",
@@ -5075,8 +5031,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:42:31.188490+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3082108093",
@@ -5120,8 +5076,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:50:09.906997+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/598684504",
@@ -5207,8 +5163,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:51:04.814580+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3271092775",
@@ -5408,8 +5364,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:26:48.056171+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/379712215",
@@ -5441,8 +5397,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:52:06.139497+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/7278483007",
@@ -5474,8 +5430,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:26:43.940497+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/13205261901",
@@ -5563,8 +5519,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:00:39.182904+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/282774043",
@@ -5608,8 +5564,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:53:06.154384+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/7417396228",
@@ -5667,8 +5623,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:51:35.897992+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3283703322",
@@ -5700,8 +5656,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:55:09.040430+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/101292376",
@@ -5859,8 +5815,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:55:47.383849+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/1831483517",
@@ -6030,8 +5986,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:01:28.028006+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3045013204",
@@ -6159,8 +6115,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:54:25.848520+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3210641928",
@@ -6344,8 +6300,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:59:02.129064+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879776",
@@ -6405,8 +6361,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:01:31.672182+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/13667025050",
@@ -6478,8 +6434,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:54:37.000283+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2910740696",
@@ -6579,8 +6535,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:55:30.972790+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/1287682678",
@@ -6695,7 +6651,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/583398360",
@@ -6809,8 +6765,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:57:03.289610+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/8819936791",
@@ -6868,8 +6824,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:56:44.455350+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/1296972964",
@@ -6880,8 +6836,8 @@
       "address": "Kramgasse 19a",
       "postcode": "3011",
       "website": "https://www.lirum-larum.ch",
-      "openingHours": "Mo-Fr 08:00-00:30; Sa 09:00-00:30; Su 11:00-18:00",
       "cuisine": [],
+      "openingHours": "Mo-Fr 08:00-00:30; Sa 09:00-00:30; Su 11:00-18:00",
       "outdoor": true,
       "offers": [
         {
@@ -6899,8 +6855,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T10:53:11.410254+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/540729997",
@@ -7028,8 +6984,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T10:52:02.844039+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/619787933",
@@ -7037,13 +6993,13 @@
       "lat": 46.9564727,
       "lon": 7.4451463,
       "type": "cafe",
-      "address": "Lorrainestrasse 22",
-      "postcode": "3013",
+      "address": "",
+      "postcode": "",
       "website": "https://lorraine22.ch/",
-      "openingHours": "Mo-We 16:00-22:00, Th-Fr 16:00-00:30, Sa 10:00-00:30",
       "cuisine": [
         "bistro"
       ],
+      "openingHours": "Mo-We 16:00-22:00, Th-Fr 16:00-00:30, Sa 10:00-00:30",
       "outdoor": true,
       "offers": [
         {
@@ -7061,8 +7017,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T10:51:51.477347+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/445018177",
@@ -7318,8 +7274,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:58:15.063469+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/4083144290",
@@ -7419,8 +7375,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:56:51.100985+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/4540081519",
@@ -7548,8 +7504,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:00:52.725121+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/313051043",
@@ -7595,8 +7551,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:02:03.567070+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2838925989",
@@ -7626,8 +7582,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:57:41.975785+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2336992357",
@@ -7788,8 +7744,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:00:48.354067+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2583594616",
@@ -7906,8 +7862,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T10:57:31.506950+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6425484034",
@@ -8105,8 +8061,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T10:59:35.944616+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2968521296",
@@ -8248,8 +8204,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:46:49.048351+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/11386034241",
@@ -8260,10 +8216,10 @@
       "address": "",
       "postcode": "",
       "website": "https://www.miss-miu.ch/de/bern-postparc",
-      "openingHours": "Mo-Su 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "asian"
       ],
+      "openingHours": "Mo-Su 11:00-23:00; Su 12:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -8281,8 +8237,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:52:48.849150+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/13595458460",
@@ -8315,7 +8271,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2577907280",
@@ -8347,8 +8303,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:00:34.034557+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/11703444045",
@@ -8464,8 +8420,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:09:03.563678+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/812915211",
@@ -8495,8 +8451,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:00:44.697280+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6483996052",
@@ -8507,10 +8463,10 @@
       "address": "",
       "postcode": "",
       "website": "https://www.negishi.ch/de/bern",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "sushi"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -8612,8 +8568,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:53:18.227055+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/14133063701",
@@ -8813,8 +8769,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:04:05.947579+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3283725291",
@@ -8876,8 +8832,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:18:24.548804+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2343343289",
@@ -8888,11 +8844,11 @@
       "address": "Viktoriaplatz 1",
       "postcode": "3013",
       "website": "https://nooch.ch/bern-viktoriaplatz",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "sushi",
         "asian"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -8910,8 +8866,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:47:27.591184+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/7671137613",
@@ -8922,8 +8878,8 @@
       "address": "Gilberte-de-Courgenay-Platz 4",
       "postcode": "3027",
       "website": "https://nooch.ch/bern-westside/",
-      "openingHours": "Mo-Sa 10:00-23:00; Su 10:00-22:00",
       "cuisine": [],
+      "openingHours": "Mo-Sa 10:00-23:00; Su 10:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -9039,8 +8995,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:47:27.048924+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/761255429",
@@ -9051,10 +9007,10 @@
       "address": "Aarbergergasse 52",
       "postcode": "3011",
       "website": "https://nooch.ch/bern-aarbergergasse",
-      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "cuisine": [
         "asian"
       ],
+      "openingHours": "Mo-Sa 11:00-23:00; Su 12:00-22:00",
       "outdoor": false,
       "offers": [
         {
@@ -9170,8 +9126,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:47:27.519808+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/280528108",
@@ -9203,8 +9159,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:11:26.811245+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879733",
@@ -9472,8 +9428,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T10:58:40.903628+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/11417054366",
@@ -9517,8 +9473,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:05:16.497304+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/9103327518",
@@ -9588,10 +9544,10 @@
       "address": "Seftigenstrasse 32",
       "postcode": "3007",
       "website": "https://www.la-perla-nera.ch",
-      "openingHours": "Mo-Fr 10:00-14:00,17:30-23:00; Sa 17:00-23:00; Su 11:00-15:00,17:30-22:30",
       "cuisine": [
         "italian"
       ],
+      "openingHours": "Mo-Fr 10:00-14:00,17:30-23:00; Sa 17:00-23:00; Su 11:00-15:00,17:30-22:30",
       "outdoor": false,
       "offers": [
         {
@@ -9609,8 +9565,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:53:27.621729+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/815768463",
@@ -9657,8 +9613,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:03:19.399694+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879738",
@@ -9760,8 +9716,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:04:11.134637+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/474362126",
@@ -9877,8 +9833,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:02:11.826526+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/4219531601",
@@ -10078,8 +10034,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:04:35.931698+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/8199621997",
@@ -10125,8 +10081,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:11:06.931541+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/559232107",
@@ -10282,8 +10238,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:05:15.616087+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2892516176",
@@ -10385,8 +10341,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:10:41.727675+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/410086516",
@@ -10444,8 +10400,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:05:49.746360+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879740",
@@ -10601,8 +10557,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:17:13.522553+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/8210172451",
@@ -10613,8 +10569,8 @@
       "address": "Rathausgasse 11",
       "postcode": "",
       "website": "https://www.restaurant-romy.ch/",
-      "openingHours": null,
       "cuisine": [],
+      "openingHours": null,
       "outdoor": false,
       "offers": [
         {
@@ -10758,8 +10714,39 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
+    },
+    {
+      "id": "node/286879723",
+      "name": "Röschtigrabe",
+      "lat": 46.947796,
+      "lon": 7.4440127,
+      "type": "restaurant",
+      "address": "Bärenplatz 11",
+      "postcode": "3011",
+      "website": "https://www.roeschtigrabe.ch",
+      "cuisine": [],
+      "openingHours": "Mo-Fr 07:00-23:30; Sa 08:00-23:30; Su 09:00-23:30",
+      "outdoor": false,
+      "offers": [
+        {
+          "name": "Château Suduiraut, 1er Cru Classé Sauternes",
+          "volumeMl": 50,
+          "gastroType": "wine",
+          "priceChf": 8,
+          "wineType": "white",
+          "natural": false,
+          "sourceUrl": "https://www.roeschtigrabe.ch/fileadmin/files/allgemein/Dessert/desserteinlageblatt/Desserteinlageblatt_ROE.pdf",
+          "observedAt": "2026-12-16T02:03:43.256757+00:00",
+          "confidence": "ai",
+          "evidence": "Château Suduiraut, 1er Cru Classé Sauternes | 5 cl | 8.–",
+          "sourcePage": 1,
+          "extractionModel": "claude-haiku-5-5"
+        }
+      ],
       "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:05:42.223745+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879737",
@@ -10845,8 +10832,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:06:09.097959+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/447293342",
@@ -10861,7 +10848,7 @@
         "italian"
       ],
       "openingHours": "Mo-Fr 08:00-23:00; Sa 16:00-23:00",
-      "outdoor": false,
+      "outdoor": true,
       "offers": [
         {
           "name": "Gespritzter Weisswein, Süss oder Sauer",
@@ -11074,8 +11061,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:11:16.155069+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "way/379588170",
@@ -11161,8 +11148,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:05:58.419835+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "way/1313090962",
@@ -11290,8 +11277,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:21:31.751197+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6448420112",
@@ -11449,8 +11436,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:10:12.877751+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6352819896",
@@ -11480,8 +11467,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:10:57.280275+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/9482332061",
@@ -11525,8 +11512,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:08:44.501934+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2950532982",
@@ -11612,8 +11599,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:10:53.332096+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/537955663",
@@ -11646,7 +11633,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/9464255217",
@@ -11692,14 +11679,14 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:24:32.427979+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3480736878",
       "name": "Suresh",
-      "lat": 46.9475234,
-      "lon": 7.4565883,
+      "lat": 46.9475475,
+      "lon": 7.4565581,
       "type": "restaurant",
       "address": "Gerberngasse 34",
       "postcode": "3011",
@@ -11751,8 +11738,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:06:12.986097+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/3103757460",
@@ -11810,8 +11797,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:10:15.388769+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6448420114",
@@ -11843,8 +11830,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:17:07.287292+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/1066324532",
@@ -11930,8 +11917,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:12:45.214167+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6142423528",
@@ -12101,8 +12088,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:13:55.471815+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2687061491",
@@ -12496,8 +12483,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:09:30.497757+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/6855277335",
@@ -12935,8 +12922,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:16:00.735450+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/283213579",
@@ -13122,8 +13109,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T12:17:11.462371+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/9482332062",
@@ -13183,8 +13170,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:59:21.436018+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/10035927167",
@@ -13214,8 +13201,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:12:54.341121+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/550199534",
@@ -13247,8 +13234,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:18:57.184953+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/290910758",
@@ -13256,11 +13243,11 @@
       "lat": 46.9504824,
       "lon": 7.4435615,
       "type": "pub",
-      "address": "Speichergasse 4",
-      "postcode": "3011",
+      "address": "",
+      "postcode": "",
       "website": "https://www.progr.ch/de/turnhalle/",
-      "openingHours": "Mo-We 09:00-23:00; Th 09:00-24:00; Fr 09:00-02:00; Sa 10:00-02:00; ; Su 10:00-22:00",
       "cuisine": [],
+      "openingHours": "Mo-We 09:00-23:00; Th 09:00-24:00; Fr 09:00-02:00; Sa 10:00-02:00; ; Su 10:00-22:00",
       "outdoor": true,
       "offers": [
         {
@@ -13376,8 +13363,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:56:54.552931+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/9792700894",
@@ -13421,8 +13408,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:19:30.468788+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/598242974",
@@ -13494,8 +13481,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:20:19.056713+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2574170317",
@@ -13637,8 +13624,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:25:01.220459+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/2407310350",
@@ -13668,8 +13655,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:18:52.418092+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/33064271",
@@ -13744,7 +13731,7 @@
         }
       ],
       "scrapeStatus": "skipped",
-      "checkedAt": "2026-11-17T15:25:44.171406+00:00"
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/286879773",
@@ -13846,8 +13833,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T13:23:23.341495+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     },
     {
       "id": "node/308973695",
@@ -13905,8 +13892,8 @@
           "extractionModel": "claude-haiku-5-5"
         }
       ],
-      "scrapeStatus": "prices_found",
-      "checkedAt": "2026-12-15T11:22:25.683421+00:00"
+      "scrapeStatus": "skipped",
+      "checkedAt": "2026-12-16T02:03:43.256757+00:00"
     }
   ]
 }
