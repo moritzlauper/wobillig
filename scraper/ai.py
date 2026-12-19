@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import io
+import atexit
 import json
 import math
 import os
@@ -18,8 +19,8 @@ from scraper.coffee import ALIASES
 from scraper.product_images import image_for_offer
 
 MODEL = 'claude-haiku-5-5'
-DEFAULT_BUDGET_USD = 20.00
-MAX_BUDGET_USD = 20.00
+DEFAULT_BUDGET_USD = 5.00
+MAX_BUDGET_USD = 5.00
 MAX_INPUT_TOKENS = 100_000
 MAX_OUTPUT_TOKENS = 6000
 # A long wine list or drinks menu can need more: a cut-off answer is asked once more with this much room.
@@ -54,6 +55,31 @@ ESTIMATE_SCHEMA = obj({'estimates': {'type': 'array', 'items': obj({
 })}})
 
 
+# Monthly cap across all workflows (.github/actions/claude-cache): the action passes what is left of
+# this month as CLAUDE_MONTH_LEFT_USD and collects what each process spent from CLAUDE_SPENT_FILE.
+_month = {'lock': threading.Lock(), 'spent': 0.0, 'left': None}
+
+
+def _month_left():
+    """USD this process may still spend this month, or None without a monthly cap."""
+    if _month['left'] is None and os.environ.get('CLAUDE_MONTH_LEFT_USD'):
+        left = float(os.environ['CLAUDE_MONTH_LEFT_USD'])
+        # Earlier processes of the same job have already spent part of it.
+        try:
+            left -= sum(float(x) for x in Path(os.environ.get('CLAUDE_SPENT_FILE', '')).read_text().split())
+        except (OSError, ValueError):
+            pass
+        _month['left'] = max(0.0, left)
+        atexit.register(_record_spent)
+    return None if _month['left'] is None else _month['left'] - _month['spent']
+
+
+def _record_spent():
+    if _month['spent'] > 0 and os.environ.get('CLAUDE_SPENT_FILE'):
+        with open(os.environ['CLAUDE_SPENT_FILE'], 'a') as f:
+            f.write(f"{_month['spent']:.6f}\n")
+
+
 class BudgetExhausted(Exception):
     def __init__(self, reason='budget_limit'):
         super().__init__(reason)
@@ -83,6 +109,9 @@ class Claude:
             return 'request_limit'
         if self.spent >= self.budget or self.spent + reserve > self.budget:
             return 'budget_limit'
+        left = _month_left()
+        if left is not None and (left <= 0 or reserve > left):
+            return 'monthly_limit'
         return None
 
     def post(self, path, payload):
@@ -136,6 +165,7 @@ class Claude:
             if self.disabled: raise APIUnavailable('Anthropic für diesen Lauf deaktiviert')
             if reason := self.limit_reason(reserve): raise BudgetExhausted(reason)
             self.requests += 1; self.spent += reserve
+            with _month['lock']: _month['spent'] += reserve
         reply = self.post('messages', payload)
         usage = reply.get('usage', {})
         actual = reserve  # Missing/invalid usage must never refund a reservation.
@@ -144,6 +174,7 @@ class Claude:
             input_rate, output_rate = (.10, .50) if input_tokens <= MAX_INPUT_TOKENS else (.50, 2.50)
             actual = (input_tokens * input_rate + usage['output_tokens'] * output_rate) / 1_000_000
         with self.lock: self.spent += actual - reserve
+        with _month['lock']: _month['spent'] += actual - reserve
         if reply.get('stop_reason') == 'max_tokens' and max_tokens < RETRY_OUTPUT_TOKENS:
             # Cut off by length, not refused: one more try with room for the whole list (e.g. Gamper Bar's wine list).
             return self.ask(content, schema, system, RETRY_OUTPUT_TOKENS)

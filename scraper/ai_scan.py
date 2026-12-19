@@ -239,7 +239,7 @@ def main():
         if not args.estimates_only:
             rows = json.loads((ROOT / 'scraper/menu_photos.json').read_text())
             photo_offers, photo_report = scan_photos(rows, merged, client, Fetcher())
-            stop_reason = next((r['status'] for r in photo_report if r['status'] in ('budget_limit', 'request_limit', 'time_limit')), stop_reason)
+            stop_reason = next((r['status'] for r in photo_report if r['status'] in ('budget_limit', 'monthly_limit', 'request_limit', 'time_limit')), stop_reason)
             for bar_id, offer in photo_offers:
                 drink = 'coffee' if offer.get('coffeeType') else 'beer'
                 old = by_drink[drink].get(bar_id, {**merged[bar_id], 'offers': []})
@@ -277,7 +277,7 @@ def main():
                             if status == 'checked':
                                 menu_checks[b['id']] = {'checkedAt': observed, 'items': {c: len(v) for c, v in menus[b['id']].items() if v}}
                         failures.extend(errors)
-                        if status in ('budget_limit', 'request_limit', 'time_limit', 'api_error'):
+                        if status in ('budget_limit', 'monthly_limit', 'request_limit', 'time_limit', 'api_error'):
                             stop = True
                             stop_reason = status
                         else: checks[b['id']] = {'checkedAt': now(), 'status': status, 'offers': len(found)}

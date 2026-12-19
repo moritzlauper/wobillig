@@ -19,7 +19,7 @@ on:
         options: [zurich, basel, bern, lausanne, geneva, winterthur, olten, luzern]
         default: zurich
       ai_budget_usd:
-        description: Haiku 5.5 API budget in USD per category (empty uses 3 in Zürich and 1.50 in Basel and Bern, like the scheduled runs)
+        description: Haiku 5.5 API budget in USD per category (empty uses 2 in Zürich and 1 in Basel and Bern, like the scheduled runs)
         type: string
         default: ""
       tief:
@@ -115,23 +115,24 @@ jobs:
           if [ "$TIEF" = "true" ]; then FLAG="--tief"; fi
           if [ "$EVENT" = "schedule" ]; then
             # Zürich: three categories share the job limit with 110 minutes each. Basel and Bern: two with 150.
-            if [ "$WOBILLIG_CITY" = "zurich" ]; then CATS="cocktail softdrink brot"; BUDGET=3; MINUTES=110
-            else CATS="cocktail softdrink"; BUDGET=1.5; MINUTES=150; fi
+            if [ "$WOBILLIG_CITY" = "zurich" ]; then CATS="cocktail softdrink brot"; BUDGET=2; MINUTES=110
+            else CATS="cocktail softdrink"; BUDGET=1; MINUTES=150; fi
           else
             if [ "$CATEGORY" = "brot" ] && [ "$WOBILLIG_CITY" != "zurich" ]; then
               echo "::error::Bread in restaurants is scanned only in Zürich."; exit 1
             fi
             CATS="$CATEGORY"; MINUTES=300
-            if [ -z "$BUDGET" ]; then BUDGET=$([ "$WOBILLIG_CITY" = "zurich" ] && echo 3 || echo 1.5); fi
+            if [ -z "$BUDGET" ]; then BUDGET=$([ "$WOBILLIG_CITY" = "zurich" ] && echo 2 || echo 1); fi
           fi
           for c in $CATS; do
             python -m scraper.gastro --category "$c" --budget-usd "$BUDGET" --minutes "$MINUTES" $FLAG
           done
 
       - name: Keep Claude answers for the next run
-        if: always() && steps.claude-cache.outputs.ok == 'true'
+        if: ${{ always() && steps.claude-cache.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache.outputs.ok }}
           mode: save
           name: claude-cache-gastro-${{ matrix.city }}
           path: scraper/cache/ai-gastro

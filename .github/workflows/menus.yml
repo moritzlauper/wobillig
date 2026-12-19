@@ -3,7 +3,7 @@ name: Refresh menu prices (cocktails, soft drinks, burgers, ramen)
 # The city price scan (Monday) reads cocktails, soft drinks, burgers and ramen in the same requests as beer
 # and coffee. This scan (Tuesday, the day after) reads only the restaurant and bar websites the city scan
 # did not read completely (scraper/menu_scan.py), so every menu is paid for once. Deep scan in Zürich
-# (3 USD), Basel and Bern (1.50 USD each); other cities by hand.
+# (2 USD), Basel and Bern (1 USD each); other cities by hand.
 
 on:
   schedule:
@@ -16,7 +16,7 @@ on:
         options: [zurich, basel, bern, lausanne, geneva, winterthur, olten, luzern]
         default: zurich
       ai_budget_usd:
-        description: Haiku 5.5 API budget in USD for all four categories (empty uses 3 in Zürich and 1.50 elsewhere; hard cap 12)
+        description: Haiku 5.5 API budget in USD for all four categories (empty uses 2 in Zürich and 1 elsewhere; hard cap 5)
         type: string
         default: ""
       tief:
@@ -119,13 +119,14 @@ jobs:
           FLAG=""
           if [ "$TIEF" = "true" ]; then FLAG="--tief"; fi
           if [ "$ALLE" = "true" ]; then FLAG="$FLAG --all"; fi
-          if [ -z "$BUDGET" ]; then BUDGET=$([ "$WOBILLIG_CITY" = "zurich" ] && echo 3 || echo 1.5); fi
+          if [ -z "$BUDGET" ]; then BUDGET=$([ "$WOBILLIG_CITY" = "zurich" ] && echo 2 || echo 1); fi
           python -m scraper.menu_scan --budget-usd "$BUDGET" $FLAG --only "$NUR"
 
       - name: Keep Claude answers for the next run
-        if: always() && steps.claude-cache.outputs.ok == 'true'
+        if: ${{ always() && steps.claude-cache.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache.outputs.ok }}
           mode: save
           name: claude-cache-menus-${{ matrix.city }}
           path: scraper/cache/${{ matrix.city }}/ai-menus

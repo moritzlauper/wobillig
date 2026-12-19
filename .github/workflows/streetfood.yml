@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       ai_budget_usd:
-        description: Haiku 5.5 API budget in USD for döner and falafel together (hard cap 8.00)
+        description: Haiku 5.5 API budget in USD for döner and falafel together (default 2, hard cap 5.00)
         type: number
         default: 4
       tief:
@@ -86,16 +86,17 @@ jobs:
         if: steps.cadence.outputs.refresh == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          BUDGET: ${{ inputs.ai_budget_usd || 4 }}
+          BUDGET: ${{ inputs.ai_budget_usd || 2 }}
           TIEF: ${{ inputs.tief }}
         run: |
           if [ "$TIEF" = "true" ]; then DEPTH="--max-pages 150 --max-documents 200"; else DEPTH=""; fi
           python -m scraper.streetfood_ai --budget-usd "$BUDGET" $DEPTH
 
       - name: Keep Claude answers for the next run
-        if: always() && steps.claude-cache.outputs.ok == 'true'
+        if: ${{ always() && steps.claude-cache.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache.outputs.ok }}
           mode: save
           name: claude-cache-streetfood
           path: scraper/cache/zurich/ai-streetfood

@@ -125,15 +125,44 @@ class APIErrorTests(unittest.TestCase):
                     client.ask([{'type': 'text', 'text': 'near budget'}])
                 self.assertEqual([c.args[0] for c in post.call_args_list], ['messages/count_tokens'])
 
+    def test_monthly_cap_counts_earlier_processes_and_records_spending(self):
+        import scraper.ai as ai
+        with tempfile.TemporaryDirectory() as tmp:
+            spent_file = Path(tmp) / 'spent.txt'
+            spent_file.write_text('0.4\n')  # an earlier process of the same job
+            env = {'ANTHROPIC_API_KEY': 'test-secret', 'CLAUDE_MONTH_LEFT_USD': '0.5', 'CLAUDE_SPENT_FILE': str(spent_file)}
+            def reply(path, payload):
+                if path.endswith('count_tokens'): return {'input_tokens': 1000}
+                return {'stop_reason': 'end_turn', 'content': [{'type': 'text', 'text': '{"offers":[]}'}],
+                        'usage': {'input_tokens': 1000, 'output_tokens': 100}}
+            with patch.dict(os.environ, env), patch.dict(ai._month, {'spent': 0.0, 'left': None}), \
+                    patch.object(ai.atexit, 'register'):
+                client = Claude(5, cache=Path(tmp) / 'cache')
+                with patch.object(client, 'post', side_effect=reply):
+                    with self.assertRaisesRegex(BudgetExhausted, 'monthly_limit'):
+                        for i in range(1000):
+                            client.ask([{'type': 'text', 'text': str(i)}])
+                # 0.1 USD left this month; each answer costs about 0.00015 USD, the reserve about 0.0158.
+                self.assertLessEqual(ai._month['spent'], 0.1)
+                self.assertGreater(client.requests, 0)
+                ai._record_spent()
+                self.assertEqual(len(spent_file.read_text().split()), 2)
+
+    def test_without_monthly_cap_nothing_is_limited_or_recorded(self):
+        import scraper.ai as ai
+        with patch.dict(os.environ, {'CLAUDE_MONTH_LEFT_USD': ''}), patch.dict(ai._month, {'spent': 0.0, 'left': None}):
+            self.assertIsNone(ai._month_left())
+
     @patch.dict(os.environ,{'ANTHROPIC_API_KEY':'test-secret'})
     def test_haiku_only_and_hard_budget_even_with_oversized_input(self):
         from scraper.ai import MODEL, MAX_BUDGET_USD
         self.assertEqual(MODEL, 'claude-haiku-5-5')
         with tempfile.TemporaryDirectory() as tmp:
             c=Claude(100,1000,Path(tmp))
-            self.assertEqual(c.budget, 20.00)
-            self.assertEqual(Claude(cache=Path(tmp)).budget, 20.00)
-            self.assertEqual(Claude(10, cache=Path(tmp)).budget, 10.00)
+            self.assertEqual(c.budget, 5.00)
+            self.assertEqual(Claude(cache=Path(tmp)).budget, 5.00)
+            self.assertEqual(Claude(10, cache=Path(tmp)).budget, 5.00)
+            self.assertEqual(Claude(3, cache=Path(tmp)).budget, 3.00)
             self.assertEqual(Claude(.50, cache=Path(tmp)).budget, .50)
             for bad in [float('nan'), float('inf'), -1]:
                 with self.assertRaises(ValueError): Claude(bad,cache=Path(tmp))

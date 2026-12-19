@@ -85,9 +85,10 @@ jobs:
           BUDGET: ${{ inputs.ai_budget_usd || 1 }}
         run: python -m scraper.ramen --budget-usd "$BUDGET"
       - name: Keep Claude answers for the next run
-        if: always() && steps.claude-cache.outputs.ok == 'true'
+        if: ${{ always() && steps.claude-cache.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache.outputs.ok }}
           mode: save
           name: claude-cache-ramen-${{ matrix.city }}
           path: scraper/cache/${{ matrix.city }}/ai-ramen

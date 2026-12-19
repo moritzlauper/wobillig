@@ -109,9 +109,10 @@ jobs:
           PIZZA_AI_BUDGET: ${{ inputs.scan_mode == 'pizza_only' && inputs.ai_budget_usd || 0 }}
         run: python -m scraper.scrape_pizza --discover --limit 0 --workers 8 --max-pages "$PIZZA_PAGES" --ai-budget-usd "$PIZZA_AI_BUDGET" --ai-max-documents "$AI_PAGES" --ai-minutes "$AI_MINUTES"
       - name: Keep Claude answers for the next run
-        if: ${{ always() && steps.claude-cache-pizza.outputs.ok == 'true' }}
+        if: ${{ always() && steps.claude-cache-pizza.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache-pizza.outputs.ok }}
           mode: save
           name: claude-cache-pizza-${{ inputs.city }}
           path: scraper/cache/${{ inputs.city }}/pizza-ai
@@ -128,7 +129,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AI_BUDGET: ${{ inputs.ai_budget_usd }}
-          AI_BUDGET_CAP: '20.00'
+          AI_BUDGET_CAP: '5.00'
           SCAN_MODE: ${{ inputs.scan_mode }}
           CITY_COUNT: ${{ inputs.city_count }}
         run: |
@@ -159,9 +160,10 @@ jobs:
           path: ${{ runner.temp }}/scan-report.json
           if-no-files-found: warn
       - name: Keep Claude answers for the next run
-        if: ${{ always() && inputs.stage == 'ai' && steps.claude-cache.outputs.ok == 'true' }}
+        if: ${{ always() && inputs.stage == 'ai' && steps.claude-cache.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache.outputs.ok }}
           mode: save
           name: claude-cache-city-${{ inputs.city }}
           path: scraper/cache/ai

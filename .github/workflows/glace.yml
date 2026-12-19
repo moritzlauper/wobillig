@@ -83,9 +83,10 @@ jobs:
           if [ "$TIEF" = "true" ]; then DEPTH="--max-pages 150 --max-documents 200"; else DEPTH=""; fi
           python -m scraper.glace --budget-usd "$BUDGET" $DEPTH
       - name: Keep Claude answers for the next run
-        if: always() && steps.claude-cache.outputs.ok == 'true'
+        if: ${{ always() && steps.claude-cache.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache.outputs.ok }}
           mode: save
           name: claude-cache-glace
           path: scraper/cache/ai-glace

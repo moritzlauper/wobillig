@@ -9,7 +9,7 @@ on:
         options: [zurich, basel, bern, lausanne, geneva, winterthur, olten, luzern]
         default: zurich
       ai_budget_usd:
-        description: Haiku 5.5 API budget in USD for all restaurant menus (default 3)
+        description: Haiku 5.5 API budget in USD for all restaurant menus (default 2, hard cap 5)
         type: number
         default: 3
 permissions:
@@ -82,12 +82,13 @@ jobs:
         if: steps.cadence.outputs.refresh == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          BUDGET: ${{ inputs.ai_budget_usd || 3 }}
+          BUDGET: ${{ inputs.ai_budget_usd || 2 }}
         run: python -m scraper.burger --budget-usd "$BUDGET"
       - name: Keep Claude answers for the next run
-        if: always() && steps.claude-cache.outputs.ok == 'true'
+        if: ${{ always() && steps.claude-cache.outcome == 'success' }}
         uses: ./.github/actions/claude-cache
         with:
+          complete: ${{ steps.claude-cache.outputs.ok }}
           mode: save
           name: claude-cache-burger-${{ matrix.city }}
           path: scraper/cache/${{ matrix.city }}/ai-burger

@@ -6,8 +6,17 @@ description: >
   most scans run every one to four weeks: every run then paid for every menu
   again (16.11.2026, Zürich: 4821 requests, 62 cache hits).
   mode=restore sets the output ok=true when the folder is complete (restored,
-  or nothing saved yet). Save only then: a run whose restore failed would
-  otherwise replace the full set with its few new answers.
+  or nothing saved yet). Pass it to mode=save as `complete`: a run whose
+  restore failed would otherwise replace the full set with its few new answers.
+
+  Monthly cap: restore adds up what all jobs spent this month (UTC) and passes
+  the rest to scraper/ai.py as CLAUDE_MONTH_LEFT_USD; once it is used up, no
+  scan pays for Claude, scheduled or started by hand. save records what this
+  job spent as an artifact whose name carries the amount
+  (claude-spend-2026-12-<run>-<attempt>-<name>-usd0.8123), so jobs running at
+  the same time never overwrite each other. Parallel jobs can each spend the
+  rest once, at most their own budget per run (scraper/ai.py, 5 USD).
+  Change the cap here, in `monthly_usd`.
 inputs:
   mode:
     description: restore or save
@@ -18,6 +27,14 @@ inputs:
   path:
     description: The folder the Claude client caches in
     required: true
+  complete:
+    description: mode=save only, the restore step's ok output; the answers are kept only when it is true
+    required: false
+    default: 'false'
+  monthly_usd:
+    description: Claude spending cap for all scans together per calendar month (UTC)
+    required: false
+    default: '25'
 outputs:
   ok:
     description: true when restore left a complete folder that may be saved again
@@ -32,8 +49,20 @@ runs:
         GH_TOKEN: ${{ github.token }}
         NAME: ${{ inputs.name }}
         DIR: ${{ inputs.path }}
+        CAP: ${{ inputs.monthly_usd }}
       run: |
         mkdir -p "$DIR"
+        month=$(date -u +%Y-%m)
+        echo "CLAUDE_SPENT_FILE=$RUNNER_TEMP/claude-spent.txt" >> "$GITHUB_ENV"
+        if names=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[].name'); then
+          spent=$(grep -E "^claude-spend-$month-.*-usd[0-9.]+$" <<<"$names" | sed -E 's/.*-usd//' | awk '{s+=$1} END {printf "%.4f", s}')
+          left=$(awk -v c="$CAP" -v s="$spent" 'BEGIN {l=c-s; printf "%.4f", (l>0?l:0)}')
+          echo "Claude this month: $spent of $CAP USD spent, $left USD left for this job."
+          echo "CLAUDE_MONTH_LEFT_USD=$left" >> "$GITHUB_ENV"
+          if [ "$left" = "0.0000" ]; then echo "::warning::Monthly Claude cap of $CAP USD reached; this run reads no menus with Claude."; fi
+        else
+          echo "::warning::Claude spending of this month could not be listed; only the budget of this run applies."
+        fi
         if ! list=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$NAME&per_page=100"); then
           echo "::warning::Saved Claude answers for $NAME could not be listed; this run will not save its answers."
           exit 0
@@ -52,7 +81,26 @@ runs:
           echo "::warning::Saved Claude answers for $NAME could not be restored; this run will not save its answers."
         fi
         rm -f "$zip"
-    - if: ${{ inputs.mode == 'save' }}
+    - id: spent
+      if: ${{ inputs.mode == 'save' }}
+      shell: bash
+      env:
+        NAME: ${{ inputs.name }}
+      run: |
+        usd=$(awk '{s+=$1} END {printf "%.4f", s}' "${CLAUDE_SPENT_FILE:-/dev/null}" 2>/dev/null || echo 0)
+        echo "This job spent $usd USD on Claude."
+        if awk -v u="$usd" 'BEGIN {exit !(u > 0)}'; then
+          mkdir -p "$RUNNER_TEMP/claude-spend"
+          echo "{\"usd\": $usd, \"name\": \"$NAME\"}" > "$RUNNER_TEMP/claude-spend/spend.json"
+          echo "artifact=claude-spend-$(date -u +%Y-%m)-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$NAME-usd$usd" >> "$GITHUB_OUTPUT"
+        fi
+    - if: ${{ inputs.mode == 'save' && steps.spent.outputs.artifact }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ steps.spent.outputs.artifact }}
+        path: ${{ runner.temp }}/claude-spend/spend.json
+        retention-days: 45
+    - if: ${{ inputs.mode == 'save' && inputs.complete == 'true' }}
       uses: actions/upload-artifact@v4
       with:
         name: ${{ inputs.name }}

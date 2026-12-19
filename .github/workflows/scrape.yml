@@ -18,7 +18,7 @@ on:
         options: [full, pizza_only, ai_only, estimates_only, photos_only]
         default: full
       ai_budget_usd:
-        description: Haiku 5.5 API budget per city in USD (default 4.00, hard cap 20.00; no request cap)
+        description: Haiku 5.5 API budget per city in USD (scheduled runs 3.00, hard cap 5.00; no request cap)
         type: number
         default: 4.00
       exhaustive_scan:
@@ -70,7 +70,7 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   basel:
@@ -85,7 +85,7 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   bern:
@@ -100,7 +100,7 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   lausanne:
@@ -115,7 +115,7 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   geneva:
@@ -130,7 +130,7 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   winterthur:
@@ -145,7 +145,7 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   olten:
@@ -160,7 +160,7 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   luzern:
@@ -175,6 +175,6 @@ jobs:
       scan_mode: ${{ inputs.scan_mode || 'full' }}
       exhaustive_scan: ${{ inputs.exhaustive_scan || false }}
       deep_scan: ${{ github.event_name == 'schedule' || inputs.deep_scan || inputs.exhaustive_scan }}
-      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 7 || inputs.ai_budget_usd || 0)) }}
+      ai_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'schedule' && 3 || inputs.ai_budget_usd || 0)) }}
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
