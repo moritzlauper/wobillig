@@ -87,7 +87,8 @@ runs:
       env:
         NAME: ${{ inputs.name }}
       run: |
-        usd=$(awk '{s+=$1} END {printf "%.4f", s}' "${CLAUDE_SPENT_FILE:-/dev/null}" 2>/dev/null || echo 0)
+        usd=0
+        if [ -s "${CLAUDE_SPENT_FILE:-}" ]; then usd=$(awk '{s+=$1} END {printf "%.4f", s}' "$CLAUDE_SPENT_FILE"); fi
         echo "This job spent $usd USD on Claude."
         if awk -v u="$usd" 'BEGIN {exit !(u > 0)}'; then
           mkdir -p "$RUNNER_TEMP/claude-spend"
