@@ -20,19 +20,23 @@ export class Audio {
       for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
       this.noise = noise;
     }
-    if (this.ctx.state !== 'running') await this.ctx.resume();
+    if (this.ctx.state !== 'running') { await this.ctx.resume(); this.shift = undefined; }
     return this.ctx;
   }
   get now() { return this.ctx?.currentTime ?? 0; }
   setLevel(v) { this.level = v; if (this.ctx) this.master.gain.setTargetAtTime(v, this.now, 0.02); }
   gain(v, to) { const g = this.ctx.createGain(); g.gain.value = v; if (to) g.connect(to); return g; }
 
-  // Audio time → performance.now(). heard: when the listener hears it, not when it is computed.
+  // Audio time → performance.now(). currentTime moves in steps of a whole buffer, so the offset between the
+  // clocks is taken from the freshest reading seen lately instead of from any single one.
+  sync() {
+    const seen = performance.now() / 1000 - this.ctx.currentTime;
+    if (this.shift === undefined || seen > this.shift + 0.25) this.shift = seen; else this.shift = Math.min(this.shift + 2e-6, seen);
+  }
+  // heard: when the listener hears it, not when it is computed.
   toPerf(t, heard = true) {
-    const lag = heard ? (this.ctx.outputLatency || this.ctx.baseLatency || 0) : 0;
-    const stamp = this.ctx.getOutputTimestamp?.();
-    if (heard && stamp?.performanceTime > 0 && stamp.contextTime > 0) return stamp.performanceTime + (t - stamp.contextTime) * 1000;
-    return performance.now() + (t - this.ctx.currentTime + lag) * 1000;
+    this.sync();
+    return (this.shift + t + (heard ? this.ctx.outputLatency || this.ctx.baseLatency || 0 : 0)) * 1000;
   }
 
   // ── instruments ───────────────────────────────────────────────────────────
@@ -115,9 +119,10 @@ export class Clock {
     this.stop();
     const len = 60 / bpm / 4;
     this.len = len; this.t0 = this.audio.now + lead; this.n = 0; this.swing = swing;
-    // One fixed mapping per block: re-reading the clocks would add its own jitter to every note.
+    // One fixed mapping per set, so that every note is measured against the same ruler.
     this.perf0 = this.audio.toPerf(this.t0);
     const run = () => {
+      this.audio.sync();
       while (this.timer && this.at(this.n) < this.audio.now + 0.18) { const i = this.n++; step(i, this.at(i), len); }
     };
     this.timer = setInterval(run, 30); run();

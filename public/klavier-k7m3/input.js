@@ -10,12 +10,14 @@ export class Input {
   constructor(audio) {
     this.audio = audio; this.listeners = new Set(); this.held = new Map(); this.src = 'touch';
     this.octave = 60; this.midiPorts = []; this.watching = null; this.level = []; this.channels = 0; this.onLevel = null; this.onPorts = null;
-    this.down = new Map();
+    this.down = new Map(); this.attackFns = new Set();
     addEventListener('keydown', e => this.computerKey(e, true));
     addEventListener('keyup', e => this.computerKey(e, false));
     addEventListener('blur', () => this.releaseAll());
   }
   on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
+  // Every struck chord or note in the audio signal, also those the note tracker cannot name.
+  onAttack(fn) { this.attackFns.add(fn); return () => this.attackFns.delete(fn); }
   // Timing from an audio signal is good to a few milliseconds, but octaves and quiet inner notes are not certain.
   get approx() { return this.src === 'audio'; }
 
@@ -82,7 +84,7 @@ export class Input {
     this.setChannel(channel);
     this.rate = ctx.sampleRate > 50000 ? ctx.sampleRate / 2 : ctx.sampleRate;
     this.ring = new Float32Array(16384); this.base = null; this.src = 'audio';
-    this.tracker = new LineTracker(this.rate, e => this.fromTracker(e), t => { this.attack = this.streamToPerf(t); });
+    this.tracker = new LineTracker(this.rate, e => this.fromTracker(e), t => { this.attack = this.streamToPerf(t); for (const fn of [...this.attackFns]) fn(this.attack); });
     this.attack = 0; this.lastFrame = 0;
     this.tap.port.onmessage = ({ data }) => this.block(data);
     return this.stream.getAudioTracks()[0]?.label || 'Audio-Eingang';
@@ -100,6 +102,7 @@ export class Input {
     this.level = levels; this.channels = levels.length; this.onLevel?.(levels);
     this.base ??= at - (this.tracker.count + block.length) / this.rate;
     this.ring.copyWithin(0, block.length); this.ring.set(block, this.ring.length - block.length);
+    this.audio.sync();
     this.tracker.push(block);
     const now = performance.now();
     if (this.watching && now - this.lastFrame > FRAME_MS) { this.lastFrame = now; this.chordFrame(now); }

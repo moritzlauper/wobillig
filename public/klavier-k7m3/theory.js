@@ -46,6 +46,16 @@ export function spell(keyPc, letterSteps, semis, minor = false) {
   return Math.abs(acc) > 1 || ['C♭', 'F♭', 'E♯', 'B♯'].includes(name) ? MAJOR_NAMES[pc] : name;
 }
 
+// The same tone is C♯ over A and D♭ over B♭: names follow the root they belong to.
+const DEGREE_LETTER = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+export function nameFrom(root, midi) {
+  const letter = LETTERS.indexOf(root[0]), pc = mod(NATURAL[letter] + (root[1] === '♯' ? 1 : root[1] === '♭' ? -1 : 0));
+  const target = mod(letter + DEGREE_LETTER[mod(midi - pc)], 7);
+  let acc = mod(midi - NATURAL[target]);
+  if (acc > 6) acc -= 12;
+  const name = LETTERS[target] + (acc > 0 ? '♯' : '♭').repeat(Math.abs(acc));
+  return Math.abs(acc) > 1 || ['C♭', 'F♭', 'E♯', 'B♯'].includes(name) ? (root[1] === '♯' ? MINOR_NAMES : MAJOR_NAMES)[mod(midi)] : name;
+}
 export const noteName = (midi, minor = false) => (minor ? MINOR_NAMES : MAJOR_NAMES)[mod(midi)];
 export const pcSet = notes => new Set([...notes].map(n => mod(n)));
 export const chordPcs = (root, type) => TYPES[type].all.map(i => mod(root + i));

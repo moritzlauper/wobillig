@@ -51,7 +51,9 @@ export function matchSequence(expected, played, win, loose = false) {
       });
       if (best >= 0) { used.add(best); pairs.push([e, played[best]]); }
     }
-    return { pairs, extras: played.length - used.size };
+    // A low string often reports its octave as a second note; that is not a wrong key.
+    const ghosts = loose ? played.filter((p, i) => !used.has(i) && pairs.some(([, q]) => Math.abs(q.t - p.t) < 70 && mod(p.midi - q.midi) === 0)).length : 0;
+    return { pairs, extras: played.length - used.size - ghosts };
   };
   let best = { pairs: [], extras: played.length }, bestShift = 0;
   for (const shift of loose ? [0] : [0, 12, -12, 24, -24, 36, -36]) {
@@ -131,7 +133,7 @@ export function findLicks(notes, licks) {
 }
 
 const nearBeat = (beat, width = 0.2) => Math.abs(beat - Math.round(beat)) <= width;
-export function soloScore(kind, notes, { chordAt, beats, changes, allowed, licks = [] }) {
+export function soloScore(kind, notes, { chordAt, beats, changes, allowed, licks = [], approx = false }) {
   const isChord = n => chordPcs(chordAt(n.beat).root, chordAt(n.beat).type).includes(mod(n.midi));
   const onBeats = notes.filter(n => nearBeat(n.beat));
   const goals = onBeats.length ? onBeats.filter(isChord).length / onBeats.length : 0;
@@ -230,9 +232,11 @@ export function soloScore(kind, notes, { chordAt, beats, changes, allowed, licks
       break;
     }
     case 'links': {
-      const low = notes.filter(n => n.midi < 62).length / Math.max(1, notes.length);
+      // Heard through a microphone, a low string can be taken for its octave: then only the tones count.
+      const low = approx ? 1 : notes.filter(n => n.midi < 62).length / Math.max(1, notes.length);
       score = 50 * clamp((low - 0.5) / 0.45) + 50 * clamp((goals - 0.3) / 0.45);
-      facts.push(`${Math.round(low * 100)}% unterhalb vom mittleren C`, `${Math.round(goals * 100)}% Akkordtöne auf den Schlägen`);
+      if (!approx) facts.push(`${Math.round(low * 100)}% unterhalb vom mittleren C`);
+      facts.push(`${Math.round(goals * 100)}% Akkordtöne auf den Schlägen`);
       break;
     }
     default:
