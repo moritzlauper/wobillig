@@ -25,7 +25,7 @@ export class Input {
     if (e.on) this.held.set(e.midi, e.t); else this.held.delete(e.midi);
     this.src = e.src;
     for (const fn of [...this.listeners]) fn(e);
-    if (e.on && this.watching && e.src !== 'audio') {
+    if (e.on && this.watching && e.src !== 'audio' && e.t >= this.watching.since - 5) {
       const notes = [...this.held.keys()];
       this.watching.fn({ t: e.t, notes, ...judgeChord(notes, this.watching.task) });
     }

@@ -37,7 +37,7 @@ function home() {
       el('div', { class: 'start' },
         el('button', { class: 'go big', onclick: () => round() }, 'Runde spielen'),
         el('div', { class: 'choice', role: 'group', 'aria-label': 'Dauer der Runde' }, [5, 12, 20].map(m => el('button', { 'aria-pressed': String(m === minutes), onclick: () => { state.settings.minutes = m; home(); } }, `${m} min`))),
-        el('p', { class: 'small' }, music(`Tonart des Tages: ${MAJOR_NAMES[day]}. ${weakest ? 'Sie ist deine schwächste und zählt doppelt.' : 'Sie zählt doppelt.'}`)))),
+        el('p', { class: 'small' }, music(`Tonart des Tages: ${MAJOR_NAMES[day]}. ${weakest ? 'Sie braucht Übung und zählt doppelt.' : 'Sie zählt doppelt.'}`)))),
     el('section', { class: 'piano', 'aria-label': 'Einzeln üben' },
       P.MODULES.map((m, i) => {
         const l = P.ladder(state, m), fill = ((l.level + l.share) / l.of) * 100;
@@ -167,7 +167,8 @@ function stats() {
     if (!cell || r.at > cell.at) rows[b][a] = { ...r, goal };
   }
   const shade = r => { const x = r.ms / r.goal; return x <= 0.7 ? 4 : x <= 1 ? 3 : x <= 1.8 ? 2 : 1; };
-  const chords = Object.keys(TYPES).filter(t => rows[t]).map(t => el('tr', {}, el('th', { scope: 'row' }, music(TYPES[t].name)), CIRCLE.map(k => {
+  const order = [...new Set(CHORD_STAGES.flatMap(c => c.types || []))];
+  const chords = order.filter(t => rows[t]).map(t => el('tr', {}, el('th', { scope: 'row' }, music(TYPES[t].name)), CIRCLE.map(k => {
     const r = rows[t][k];
     return r ? hover(el('td', { class: `s${shade(r)}` }, seconds(r.ms)), `${MAJOR_NAMES[k]} ${TYPES[t].name}: ${seconds(r.ms)} s, Ziel ${seconds(r.goal)} s, ${Math.round(r.ok * 100)}% auf Anhieb`) : el('td', { class: 's0' }, '');
   })));
@@ -180,7 +181,7 @@ function stats() {
 
   const curve = Object.entries(state.days).filter(([, d]) => P.dayValue(d, 'ms')).sort().slice(-40).map(([k, d]) => [k, P.dayValue(d, 'ms')]);
   const trend = () => {
-    const NS = 'http://www.w3.org/2000/svg', W = 640, H = 180, top = Math.ceil(Math.max(...curve.map(c => c[1])) / 1000) * 1000, x = i => 34 + (i / Math.max(1, curve.length - 1)) * (W - 90), y = v => 14 + (1 - v / top) * (H - 40);
+    const NS = 'http://www.w3.org/2000/svg', W = Math.min(640, innerWidth - 36), H = 180, top = Math.ceil(Math.max(...curve.map(c => c[1])) / 1000) * 1000, x = i => 34 + (i / Math.max(1, curve.length - 1)) * (W - 90), y = v => 14 + (1 - v / top) * (H - 40);
     const svg = document.createElementNS(NS, 'svg'), add = (tag, at, text) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (text) n.textContent = text; svg.append(n); return n; };
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'trend'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Zeit pro Akkord nach Tagen');
     for (const v of [0, top / 2, top]) { add('line', { x1: 34, x2: W - 50, y1: y(v), y2: y(v), class: 'grid' }); add('text', { x: 28, y: y(v) + 4, class: 'axis end' }, seconds(v)); }

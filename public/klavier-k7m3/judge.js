@@ -72,8 +72,8 @@ export function matchSequence(expected, played, win, loose = false) {
     offset, jitter: devs.length > 3 ? spread(devs) : 999, velSpread: spread(vels),
   };
 }
-// How uneven a run may be: a seventh of the note length, never stricter than 14 ms.
-export const jitterLimit = (stepMs, approx = false) => Math.max(14, stepMs / 7) * (approx ? 1.5 : 1);
+// How uneven a run may be: an eighth of the note length, but between 14 and 32 ms.
+export const jitterLimit = (stepMs, approx = false) => Math.min(32, Math.max(14, stepMs / 8)) * (approx ? 1.5 : 1);
 
 // ── echo ────────────────────────────────────────────────────────────────────
 function lcs(a, b) {

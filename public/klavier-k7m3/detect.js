@@ -228,8 +228,11 @@ export class LineTracker {
     const most = near.reduce((a, f) => (f.up > a.up ? f : a), { up: 0, t: t - 0.05 });
     const hit = near.find(f => f.t > most.t - 0.014 && f.up > most.up * 0.3) || most;
     const at = hit.t - 0.0015;
-    if (this.held.has(midi)) this.emit({ on: false, midi, vel: 0, t: at });
-    this.held.set(midi, { seen: t, max: v, gain });
+    const known = this.held.get(midi);
+    // Out of silence a tone keeps growing for a while: without a second attack it is still the same key.
+    if (known && at - known.at < 0.07) { known.seen = t; known.max = Math.max(known.max, v); return; }
+    if (known) this.emit({ on: false, midi, vel: 0, t: at });
+    this.held.set(midi, { seen: t, at, max: v, gain });
     this.emit({ on: true, midi, vel: Math.max(0.15, Math.min(1, 0.3 + 0.6 * Math.sqrt(v / this.peak))), t: at });
   }
 }

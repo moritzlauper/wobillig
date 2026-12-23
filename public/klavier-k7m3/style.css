@@ -140,7 +140,7 @@ input[type=range] { width: min(100%, 340px); accent-color: var(--mark); height: 
   .line { grid-template-columns: 1fr; }
   .bartop { gap: 6px; padding: 8px 6px; } .bartop > b { font-size: 16px; } .path { gap: 3px; } .path i { height: 5px; } .quiet { padding: .5em .55em; font-size: 15px; } .tones { font-size: 18px; gap: 7px; }
   .contour .name { font-size: 4px; }
-  .pair { grid-template-columns: 96px 1fr; }
+  .pair { grid-template-columns: 112px 1fr; font-size: 15px; }
 }
 @media (max-height: 480px) { .prompt { font-size: clamp(60px, 26vh, 130px); } .prompt.small { font-size: 34px; } .keys { height: 110px; } .stage { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .tones .up, .prompt.won { animation: none; } * { transition: none !important; } }

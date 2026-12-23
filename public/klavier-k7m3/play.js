@@ -59,10 +59,10 @@ export class Session {
   bad() { this.combo = Math.max(1, Math.round(this.combo * 2) / 4); this.hud.score(this.state.tones, this.combo, 0); }
 
   // How far this input trails behind the clock (audio path plus habit), learned from the sets themselves.
-  get lag() { return this.state.lag[this.input.src] || 0; }
+  get lag() { return this.state.lag[this.input.src] ?? (this.input.src === 'audio' ? 40 : 0); }
   learnLag(rest) {
     const src = this.input.src, known = this.state.lag[src] !== undefined;
-    this.state.lag[src] = Math.max(-90, Math.min(400, Math.round((this.state.lag[src] || 0) + rest * (known ? 0.35 : 1))));
+    this.state.lag[src] = Math.max(-90, Math.min(400, Math.round(this.lag + rest * (known ? 0.35 : 1))));
   }
 
   async run(module, seconds = Infinity) {
@@ -217,7 +217,7 @@ export class Session {
   }
   degreeText({ degree, key }) {
     const r = P.resolve({ degree, key }), roman = ['I', 'ii', 'iii', 'IV', 'V', 'vi', '♭VII', 'iv'][degree];
-    return `${roman}${r.type === 'maj' ? '' : TYPES[r.type].sym.replace(/^m(?!aj)/, '')} in ${MAJOR_NAMES[key]}`;
+    return `${roman}${r.type === 'maj' ? '' : TYPES[r.type].sym.replace(/^m(?!aj)/, '')}`;
   }
 
   // ── Loop ──────────────────────────────────────────────────────────────────
@@ -275,7 +275,8 @@ export class Session {
           this.keyboard.mark(help ? shape.map(m => [m, 'on', c.named(m)]) : []);
         };
         // The next chord appears half a beat early, the way one reads ahead in a chart.
-        await this.until(start - stepMs * 3); paint();
+        if (bar) await this.until(start - stepMs * 3);
+        paint();
         let got = null;
         input.watch(task, r => { if (r.complete && !got) { got = { t: r.t, notes: r.notes }; if (r.notes) shapesPlayed.push([...r.notes]); big.classList.add('won'); } });
         input.watching.since = start - 160 + this.lag;
@@ -388,7 +389,7 @@ export class Session {
     const passed = (state.solo[mission.id]?.keys || []).length, level = state.settings.help === 'an' ? 0 : state.settings.help === 'aus' ? 2 : Math.min(2, passed);
     for (let bar = 0; bar < bars; bar++) {
       const c = chords[bar % chords.length], n = chords[(bar + 1) % chords.length];
-      await this.until(clock.perf(COUNT + bar * 16) - clock.len * 1000 * 2);
+      if (bar) await this.until(clock.perf(COUNT + bar * 16) - clock.len * 1000 * 2);
       big.replaceChildren(music(c.name)); next.replaceChildren(bar + 1 < bars ? el('span', {}, 'danach ', music(n.name)) : 'letzter Takt'); count.textContent = `Takt ${bar + 1} von ${bars}`;
       if (mission.id === 'drei') this.keyboard.markPcs(allowed, 'on', m => nameFrom(tonic, m));
       else {
