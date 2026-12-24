@@ -144,6 +144,10 @@ function memoryStore(initial: ApartmentState = { alerts: [] }): ApartmentStore &
 const data = (inserate: Apartment[], erstellt = '2026-11-09T10:00:00Z'): ApartmentData => ({ erstellt, quellen: [], inserate });
 
 describe('apartment alerts', () => {
+  // Confirmation links expire after 48 hours, so the clock has to stand at the fixtures' date.
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'], now }); });
+  afterEach(() => { vi.useRealTimers(); });
+
   it('needs a confirmed email before anything is sent', async () => {
     const store = memoryStore();
     const alert = await createAlert(store, { email: ' Anna@Example.org ', filter: { mieteMax: 2500, nurGemerkt: true }, locale: 'de' }, now);
