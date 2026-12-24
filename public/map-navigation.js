@@ -5,6 +5,10 @@
     if (!link) return;
     const params = new URLSearchParams(location.search);
     for (const key of ['payment_intent', 'payment_intent_client_secret', 'redirect_status']) params.delete(key);
+    // Old links say ?drink=…; the map itself writes ?category=….
+    const drink = params.get('drink');
+    params.delete('drink');
+    if (drink && !params.has('category')) params.set('category', drink);
     link.search = params.toString();
   }
   document.addEventListener('DOMContentLoaded', update);
