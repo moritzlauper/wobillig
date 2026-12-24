@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('selects a residential address by keyboard, shows nearby venues and restores it after reload', async ({ page }) => {
-  const search = page.getByRole('combobox', { name: 'Lokal oder Adresse suchen' });
+  const search = page.getByRole('combobox', { name: 'Lokal, Adresse oder Wunsch in eigenen Worten' });
   await search.fill('Buemplizstr.97 a');
   await expect(page.locator('#search-suggestions').getByRole('option', { name: /Bümplizstrasse 97a.*Adresse \/ Ort/ })).toBeVisible();
   await search.press('ArrowDown');
@@ -64,7 +64,8 @@ test('discarded requests cannot reopen the dropdown or move the map', async ({ p
   await page.getByRole('button', { name: 'Suche löschen' }).click();
   await page.waitForTimeout(800);
   await expect(page.locator('#search')).toHaveValue('');
-  await expect(page.locator('#search-dropdown')).toBeHidden();
+  // The emptied field shows its examples again, but no result of the discarded request.
+  await expect(page.locator('#search-suggestions').getByRole('option')).toHaveCount(0);
   await expect(page.locator('#count')).not.toContainText('Bezugspunkt');
 });
 
@@ -105,6 +106,8 @@ test('history survives reload, restores addresses without lookup and can be clea
   await expect(page.locator('.leaflet-tooltip')).toHaveCount(1);
   await expect(page.locator('.leaflet-tooltip')).toBeVisible();
   await page.getByRole('button', { name: 'Suche löschen' }).click();
+  await expect(page.locator('#search-dropdown')).toBeHidden();
+  await search.focus();
   await expect(page.getByText('Letzte Suchen', { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.locator('#count')).not.toHaveText('Laden …');
@@ -115,21 +118,29 @@ test('history survives reload, restores addresses without lookup and can be clea
   await page.locator('#search-suggestions').getByRole('option', { name: /Bümplizstrasse 97a/ }).tap();
   await expect(page.locator('.leaflet-tooltip')).toHaveText('Bümplizstrasse 97a 3018 Bern');
   await page.getByRole('button', { name: 'Suche löschen' }).click();
-  await expect(page.locator('#search-suggestions').getByRole('option')).toHaveCount(1);
-  await search.press('ArrowDown');
+  await search.focus();
+  const recent = page.locator('#search-suggestions').getByRole('option');
+  await expect(recent).toHaveCount(1);
+  // The examples come before the history.
+  const recentIndex = Number(await recent.getAttribute('data-suggestion'));
+  for (let index = 0; index <= recentIndex; index++) await search.press('ArrowDown');
   await search.press('Enter');
   await expect(page.locator('.leaflet-tooltip')).toHaveCount(1);
   await expect(page.locator('.leaflet-tooltip')).toBeVisible();
   await page.getByRole('button', { name: 'Suche löschen' }).click();
-  await search.press('Tab');
+  await search.focus();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Verlauf löschen' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#search-dropdown')).toBeHidden();
+  await expect(page.locator('#search-history-heading')).toBeHidden();
+  await expect(recent).toHaveCount(0);
   await page.reload();
   await expect(page.locator('#count')).not.toHaveText('Laden …');
   await showSearch(page);
   await search.focus();
-  await expect(page.locator('#search-dropdown')).toBeHidden();
+  await expect(page.locator('#search-examples')).toBeVisible();
+  await expect(page.locator('#search-history-heading')).toBeHidden();
+  await expect(recent).toHaveCount(0);
 });
 
 test('only selected venues are remembered and can be selected again', async ({ page }) => {
@@ -138,11 +149,14 @@ test('only selected venues are remembered and can be selected again', async ({ p
   await search.fill(name);
   await expect(page.locator('#search-suggestions').getByRole('option').first()).toContainText(name);
   await page.getByRole('button', { name: 'Suche löschen' }).click();
-  await expect(page.locator('#search-dropdown')).toBeHidden();
+  // Typing a name without choosing it leaves no history.
+  await expect(page.locator('#search-history-heading')).toBeHidden();
+  await expect(page.locator('#search-suggestions').getByRole('option')).toHaveCount(0);
   await search.fill(name);
   await search.press('Enter');
   await expect(page.locator('#detail')).toBeVisible();
   await page.getByRole('button', { name: 'Suche löschen' }).click();
+  await search.focus();
   await expect(page.locator('#search-suggestions').getByRole('option')).toHaveCount(1);
   await expect(page.locator('#search-suggestions').getByRole('option')).toContainText(name);
   await page.locator('#search-suggestions').getByRole('option').click();

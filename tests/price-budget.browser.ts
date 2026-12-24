@@ -38,6 +38,8 @@ for (const width of [320, 1280]) {
     await page.keyboard.press('ArrowRight');
     await expect(cheap).toHaveText('Bis CHF 5.00');
     await expect(page.locator('#results [data-bar="budget-1"]')).toHaveCount(0);
+    // The address follows with the next frame.
+    await expect(page).toHaveURL(/max=5(&|$)/);
     await page.reload();
     await expect(cheap).toHaveText('Bis CHF 5.00');
     // Another coffee type opens at its own cheap price.

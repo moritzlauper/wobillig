@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { translate } from '../src/i18n';
 import { cityIds, cityPath, guidePath, guideTypes, metadata } from '../src/seo';
 import { cities } from '../src/cities';
 import { captureAnalytics } from './analytics-browser-helper';
@@ -49,7 +50,7 @@ for (const width of [320, 1280]) {
       await expect(page.locator('#coffeeType')).toHaveValue('cappuccino');
       await expect(page.locator('#cheap')).toHaveAttribute('aria-pressed', 'true');
       await expect(page).toHaveURL(/cheap=1/);
-      await expect(page.locator('#map-title')).toHaveText(`wobillig ${city === 'geneva' ? 'Geneva' : city === 'luzern' ? 'Lucerne' : cities[city].name}`);
+      await expect(page.locator('#map-title')).toHaveText(`wobillig ${translate('en', cities[city].name)}`);
       await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeVisible();
     }
   });

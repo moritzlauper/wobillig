@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { showSearch } from './search-row-helper';
+import { showPizzaSearch } from './search-row-helper';
 import { readFileSync } from 'node:fs';
 import { isGlutenFreePizza, type Dataset } from '../src/data';
 
@@ -32,7 +32,7 @@ test('cheap prices follow pizza selection and search while the shortcut is activ
   await page.reload();
   await expect(page.locator('#cheap')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#price')).toHaveAttribute('aria-valuenow', '22');
-  await showSearch(page);
+  await showPizzaSearch(page);
   await page.locator('#pizza-query').fill('gorgonzola');
   await expect(page.locator('#cheap')).toHaveText('Bis CHF 20.00');
   await expect(page.locator('#price')).toHaveAttribute('aria-valuenow', '20');
@@ -91,7 +91,7 @@ for (const width of [320, 1280]) {
     await page.reload();
     await expect(page.locator('#pizza-selection')).toHaveValue('group:prosciutto');
     await expect(page.locator('#results .venue')).toHaveCount(1);
-    await showSearch(page);
+    await showPizzaSearch(page);
     await page.getByRole('searchbox', { name: 'Pizzaname oder Zutat' }).fill('proscuito');
     await expect(page.locator('#pizza-selection')).toHaveValue('all');
     const result = page.locator('#results .venue');
