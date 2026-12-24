@@ -22,7 +22,7 @@ const themeControl = (locale: Locale = 'de') => {
 };
 // A small menu with the games that live on wobillig.ch. «wo isch züri?» runs as its own Vercel project on a subdomain.
 const gamesMenu = (locale: Locale, base: string) => `<details class="games-menu"><summary>${translate(locale, 'Spiele')}</summary><ul>`
-  + `<li><a href="https://woischzueri.wobillig.ch">wo isch züri?</a></li>`
+  + `<li><a href="https://woischzueri.ch">wo isch züri?</a></li>`
   + `<li><a href="${localPath('/plaettli', base)}">Plättli</a></li>`
   + `<li><a href="${localPath('/canapesimulator', base)}">Canapé-Simulator</a></li></ul></details>`;
 // Every map page in every language; the German Zürich page is the root.
